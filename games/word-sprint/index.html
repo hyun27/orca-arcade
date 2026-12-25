@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>타자 속도전 · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" id="backLink" href="../../index.html">← 아케이드</a>
+      <div class="stat"><span class="label" id="lblScore">점수</span><span class="value" id="scoreVal">0000</span></div>
+      <div class="stat"><span class="label" id="lblCombo">콤보</span><span class="value" id="comboVal">0</span></div>
+      <div class="stat"><span class="label" id="lblSpeed">속도</span><span class="value" id="speedVal">0</span></div>
+      <div class="stat"><span class="label" id="lblTime">시간</span><span class="value" id="timeVal">45.0</span></div>
+      <div class="stat"><span class="label" id="lblBest">최고</span><span class="value" id="bestVal">0000</span></div>
+      <div class="buttons">
+        <button type="button" id="langBtn" aria-label="Word language toggle">KO</button>
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="restartBtn">다시 시작</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="timer" aria-hidden="true"><div class="timer-fill" id="timerFill"></div></div>
+
+      <div class="play-area">
+        <div class="next-row">
+          <span class="next-label" id="nextLabel">다음 단어</span>
+          <span class="next-word" id="nextWord">-</span>
+        </div>
+
+        <div class="word-card" id="wordCard">
+          <div class="target-word" id="targetWord" aria-live="polite"></div>
+          <div class="combo-badge" id="comboBadge" hidden></div>
+        </div>
+
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="wordInput"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Type the current word"
+          >
+        </div>
+
+        <div class="feed" id="feed" aria-live="off"></div>
+      </div>
+
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">타자 속도전</h1>
+        <p id="overlayText">45초 동안 제시되는 단어를 빠르고 정확하게 입력하세요. 연속으로 맞히면 콤보 보너스가 붙습니다!</p>
+        <button type="button" class="primary" id="overlayBtn">게임 시작</button>
+        <p class="hint" id="overlayHint">Space / Enter로 시작 · 입력 즉시 자동 판정</p>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>Enter</kbd> / <span id="ctrlAuto">일치 시 자동 통과</span></span>
+      <span><kbd>Esc</kbd> <span id="ctrlPause">일시정지</span></span>
+      <span><kbd>R</kbd> <span id="ctrlRestart">다시 시작 (대기 중)</span></span>
+      <span><kbd>M</kbd> <span id="ctrlMute">소리</span></span>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>

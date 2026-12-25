@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>낚시 타이밍 · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" id="backLink" href="../../index.html">← 아케이드</a>
+      <div class="stat"><span class="label" id="lblScore">점수</span><span class="value" id="scoreVal">0000</span></div>
+      <div class="stat"><span class="label" id="lblCast">시도</span><span class="value" id="castVal">0/5</span></div>
+      <div class="stat"><span class="label" id="lblBest">최고</span><span class="value" id="bestVal">0000</span></div>
+      <div class="buttons">
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="restartBtn">다시 시작</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <div class="stage" id="stage" tabindex="0" role="button" aria-label="Lake Cast game stage">
+      <canvas id="lakeCanvas" width="800" height="520" aria-label="Lake scene"></canvas>
+
+      <div class="status-pill" id="statusPill" hidden></div>
+
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">낚시 타이밍</h1>
+        <p id="overlayText">찌를 던지고 물보라가 튀는 순간 Space 또는 클릭으로 챔질하세요! 총 5번의 기회 안에 대어를 낚아보세요.</p>
+        <button type="button" class="primary" id="overlayBtn">낚시 시작</button>
+        <p class="hint" id="overlayHint">Space / Enter 또는 화면 클릭으로 시작</p>
+      </section>
+    </div>
+
+    <div class="basket" id="basket" aria-label="Catch log"></div>
+
+    <div class="tiers" id="tierLegend"></div>
+
+    <footer class="controls">
+      <span><kbd>Space</kbd> / <span id="ctrlClick">클릭·터치</span> <span id="ctrlAction">던지기·챔질</span></span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> <span id="ctrlPause">일시정지</span></span>
+      <span><kbd>R</kbd> <span id="ctrlRestart">다시 시작</span></span>
+      <span><kbd>M</kbd> <span id="ctrlMute">소리</span></span>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>

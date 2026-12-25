@@ -834,5 +834,109 @@
         'A correct pick pays 3× your bet.',
       ],
     },
+    'maze-escape': {
+      description: 'Navigate procedurally generated mazes (11×11 to 19×19) for your best time.',
+      controls: 'Arrow Keys / WASD',
+      goal: 'Escape the generated maze as fast as possible.',
+      steps: [
+        'Move with Arrow keys, WASD, or touch direction buttons.',
+        'Pick between 11×11, 15×15, and 19×19 maze sizes.',
+        'Reach the exit to save your best time.',
+      ],
+      tips: [
+        'Trace along one wall to eliminate dead ends quickly.',
+      ],
+    },
+    'lake-cast': {
+      description: 'Wait for the bobber splash and reel in fish tiers for your best score.',
+      controls: 'Space / Click',
+      goal: 'React quickly when a fish bites to land the biggest catch.',
+      steps: [
+        'Press Space or click to cast your line.',
+        'Wait for the bite splash, then press Space/click in time.',
+        'Too early or too late lets the fish get away.',
+      ],
+      tips: [
+        'Listen for the splash cue along with the bobber motion.',
+      ],
+    },
+    'word-sprint': {
+      description: '45-second typing speed sprint supporting both Korean and English words.',
+      controls: 'Type · Enter',
+      goal: 'Type as many words as you can in 45 seconds without mistakes.',
+      steps: [
+        'Type the displayed word into the input box.',
+        'Matching words advance automatically (or press Enter) to build combos.',
+        'Word list follows your KO/EN language setting or the in-game toggle.',
+      ],
+      tips: [
+        'Steady accuracy builds high combo multipliers.',
+      ],
+    },
+    'step-tower': {
+      description: 'Climb a 6-floor tower dodging 1 hidden bomb per floor (up to 8×).',
+      controls: '1·2·3 Tile · Space Cash Out',
+      goal: 'Climb floors safely and cash out before hitting a bomb.',
+      steps: [
+        'Select your bet and start climbing.',
+        'Pick one of 3 tiles per floor with clicks or keys 1, 2, 3.',
+        'Press Space or Cash Out anytime to lock in your payout.',
+      ],
+      tips: [
+        'Reaching floor 6 pays 8.0× your bet.',
+      ],
+    },
+    'over-under-seven': {
+      description: 'Roll two dice and call Under 7 (2×), Exact 7 (5×), or Over 7 (2×).',
+      controls: '1 Under · 2 Seven · 3 Over',
+      goal: 'Predict the two-dice total relative to 7.',
+      steps: [
+        'Select your bet chip amount.',
+        'Press 1 (Under 7), 2 (Exact 7), or 3 (Over 7) to roll.',
+        'Check recent results pills as you play.',
+      ],
+      tips: [
+        'Exact 7 is rarer but pays 5×.',
+      ],
+    },
+    'penalty-shot': {
+      description: 'Pick left, center, or right to beat the diving keeper for 2×.',
+      controls: '1 Left · 2 Center · 3 Right',
+      goal: 'Score past the keeper to win 2× and grow your streak.',
+      steps: [
+        'Select your bet chip amount.',
+        'Shoot with 1 (Left), 2 (Center), 3 (Right), or click a goal zone.',
+        'Beat the keeper to double your bet.',
+      ],
+      tips: [
+        'Keeper dives use pure Math.random().',
+      ],
+    },
+    'coin-flip': {
+      description: 'Quick Heads or Tails flip with 2× payout and streak counter.',
+      controls: '1 Heads · 2 Tails',
+      goal: 'Call the coin flip correctly for 2× payouts.',
+      steps: [
+        'Choose your bet chip amount.',
+        'Press 1 (Heads) or 2 (Tails) to flip.',
+        'Win consecutive flips to build your streak.',
+      ],
+      tips: [
+        'Fastest one-click round in the Secret Lounge.',
+      ],
+    },
+    'brew-stop': {
+      description: 'Stop the oscillating brew gauge in the gold zone to earn chips.',
+      controls: 'Space / Click Stop',
+      goal: 'Time the brew gauge to earn chips for the Secret Lounge.',
+      steps: [
+        'Watch the indicator sweep left and right.',
+        'Press Space or click inside the gold sweet spot.',
+        'Perfect +20 chips (+combo), Good +10 chips, Miss -5 chips.',
+      ],
+      tips: [
+        'Count the rhythm to chain back-to-back perfect brews.',
+      ],
+    },
   };
 })();

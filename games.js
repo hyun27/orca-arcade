@@ -662,6 +662,94 @@
       bestKey: 'orcaArcade.shellGame.chips',
       bestLabel: 'CHIP',
     },
+    {
+      id: 'maze-escape',
+      title: 'Maze Escape',
+      genre: '퍼즐',
+      bg: '#e0eee5',
+      url: 'games/maze-escape/',
+      controls: '←↑↓→ / WASD',
+      description: '매 판 새로 생성되는 미로(11×11~19×19)를 빠져나오는 최단 시간 퍼즐.',
+      bestKey: 'orcaArcade.mazeEscape.best',
+      bestLabel: 'SEC',
+    },
+    {
+      id: 'lake-cast',
+      title: 'Lake Cast',
+      genre: '액션',
+      bg: '#d9ecf7',
+      url: 'games/lake-cast/',
+      controls: 'Space / 클릭',
+      description: '찌가 물에 잠길 때 맞춰 낚아채 다양한 어종을 낚는 타이밍 게임.',
+      bestKey: 'orcaArcade.lakeCast.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'word-sprint',
+      title: 'Word Sprint',
+      genre: '액션',
+      bg: '#f7ecc8',
+      url: 'games/word-sprint/',
+      controls: '타자 입력 · Enter',
+      description: '45초 동안 한국어/영어 단어를 빠르고 정확하게 입력하는 타자 속도전.',
+      bestKey: 'orcaArcade.wordSprint.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'step-tower',
+      title: 'Step Tower',
+      genre: '퍼즐',
+      bg: '#efe5d8',
+      url: 'games/step-tower/',
+      controls: '1·2·3 칸 · Space 챙기기',
+      description: '6층×3칸 탑에서 폭탄 1칸을 피해 올라가 최대 8× 배율을 노리는 게임.',
+      bestKey: 'orcaArcade.stepTower.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'over-under-seven',
+      title: 'Over Under 7',
+      genre: '카드',
+      bg: '#f2e4df',
+      url: 'games/over-under-seven/',
+      controls: '1 미만 · 2 딱7 · 3 초과',
+      description: '주사위 두 개 합이 7 미만(2×), 딱 7(5×), 7 초과(2×)인지 맞히는 게임.',
+      bestKey: 'orcaArcade.overUnderSeven.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'penalty-shot',
+      title: 'Penalty Shot',
+      genre: '액션',
+      bg: '#dfece2',
+      url: 'games/penalty-shot/',
+      controls: '1 좌 · 2 중 · 3 우',
+      description: '골키퍼의 다이빙을 피해 3방향으로 차는 2× 승부차기 게임.',
+      bestKey: 'orcaArcade.penaltyShot.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'coin-flip',
+      title: 'Coin Flip',
+      genre: '카드',
+      bg: '#f5e8d4',
+      url: 'games/coin-flip/',
+      controls: '1 앞 · 2 뒤',
+      description: '앞/뒤를 골라 2× 배당과 연승에 도전하는 초스피드 동전 던지기.',
+      bestKey: 'orcaArcade.coinFlip.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'brew-stop',
+      title: 'Brew Stop',
+      genre: '액션',
+      bg: '#efe3d1',
+      url: 'games/brew-stop/',
+      controls: 'Space / 클릭 멈추기',
+      description: '추출 게이지를 황금 구간에 정확히 멈춰 칩을 버는 커피 내리기 게임.',
+      bestKey: 'orcaArcade.earnedChips',
+      bestLabel: 'CHIP',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -1301,6 +1389,68 @@
         });
         break;
       }
+      case 'maze-escape': {
+        svgEl('rect', { x: 46, y: 20, width: 148, height: 110, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('polyline', { points: '46,56 120,56 120,92 162,92', fill: 'none', stroke: '#141414', 'stroke-width': 4 }, s);
+        svgEl('polyline', { points: '86,20 86,40', fill: 'none', stroke: '#141414', 'stroke-width': 4 }, s);
+        svgEl('polyline', { points: '158,20 158,64', fill: 'none', stroke: '#141414', 'stroke-width': 4 }, s);
+        svgEl('circle', { cx: 64, cy: 38, r: 9, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('rect', { x: 168, y: 102, width: 18, height: 18, fill: '#166534', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'lake-cast': {
+        svgEl('rect', { x: 0, y: 78, width: 240, height: 72, fill: '#60a5fa' }, s);
+        svgEl('line', { x1: 28, y1: 18, x2: 146, y2: 78, stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 146, cy: 78, r: 12, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 136, y: 78, width: 20, height: 10, fill: '#fffdf8' }, s);
+        svgEl('ellipse', { cx: 146, cy: 90, rx: 34, ry: 8, fill: 'none', stroke: '#fffdf8', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'word-sprint': {
+        svgEl('rect', { x: 36, y: 34, width: 168, height: 82, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        const tw = svgEl('text', { x: 120, y: 74, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#141414' }, s);
+        tw.textContent = 'ABC';
+        svgEl('rect', { x: 64, y: 88, width: 112, height: 10, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'step-tower': {
+        [0, 1, 2].forEach((r) => {
+          [0, 1, 2].forEach((c) => {
+            const x = 66 + c * 38;
+            const y = 96 - r * 32;
+            const fill = (r === 1 && c === 1) ? '#d93b2b' : (r === 0 && c === 0 ? '#166534' : '#2b241d');
+            svgEl('rect', { x, y, width: 32, height: 24, fill, stroke: '#d4a644', 'stroke-width': 2 }, s);
+          });
+        });
+        break;
+      }
+      case 'over-under-seven': {
+        svgEl('rect', { x: 46, y: 40, width: 52, height: 52, rx: 7, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 142, y: 40, width: 52, height: 52, rx: 7, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        const t7 = svgEl('text', { x: 120, y: 82, 'text-anchor': 'middle', 'font-size': 36, 'font-weight': 900, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 1.5 }, s);
+        t7.textContent = '7';
+        break;
+      }
+      case 'penalty-shot': {
+        svgEl('rect', { x: 42, y: 26, width: 156, height: 74, fill: 'none', stroke: '#141414', 'stroke-width': 5 }, s);
+        svgEl('rect', { x: 108, y: 48, width: 24, height: 42, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('circle', { cx: 120, cy: 118, r: 12, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'coin-flip': {
+        svgEl('circle', { cx: 120, cy: 76, r: 42, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 4 }, s);
+        svgEl('circle', { cx: 120, cy: 76, r: 30, fill: 'none', stroke: '#141414', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, s);
+        const tc = svgEl('text', { x: 120, y: 86, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#141414' }, s);
+        tc.textContent = 'H';
+        break;
+      }
+      case 'brew-stop': {
+        svgEl('rect', { x: 78, y: 42, width: 64, height: 58, rx: 6, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('rect', { x: 84, y: 62, width: 52, height: 32, fill: '#7c4a26' }, s);
+        svgEl('rect', { x: 46, y: 114, width: 148, height: 14, fill: '#e5e7eb', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('rect', { x: 106, y: 114, width: 28, height: 14, fill: '#f5b82e' }, s);
+        break;
+      }
       default:
         break;
     }
@@ -1322,13 +1472,14 @@
   const I18N = {
     ko: {
       title: 'Orca Arcade — 고전 미니게임 모음집',
-      metaCatalog: '오리지널 아케이드 카탈로그 · 총 60종',
+      metaCatalog: '오리지널 아케이드 카탈로그 · 총 68종',
       loungeBtn: '비밀 라운지',
       loungeTitle: '비밀 라운지',
       loungeDesc: '기본 500칩 제공. 게임을 진행하여 칩을 벌고 테이블에 앉으세요!',
       loungeOre: '⛏ 광석 부수기',
       loungeDish: '🫧 설거지',
       loungeParcel: '📦 택배 분류',
+      loungeBrew: '☕ 커피 내리기',
       loungeExit: '나가기',
       alleyCategory: '비밀 라운지',
       chipJobsTitle: '칩 벌기',
@@ -1372,13 +1523,14 @@
     },
     en: {
       title: 'Orca Arcade — Classic Minigame Collection',
-      metaCatalog: 'Original Arcade Catalog · 60 Games',
+      metaCatalog: 'Original Arcade Catalog · 68 Games',
       loungeBtn: 'Secret Lounge',
       loungeTitle: 'Secret Lounge',
       loungeDesc: 'Start with 500 chips. Play games to earn more and take a seat!',
       loungeOre: '⛏ Mine Chips',
       loungeDish: '🫧 Dish Dash',
       loungeParcel: '📦 Parcel Sort',
+      loungeBrew: '☕ Brew Stop',
       loungeExit: 'Exit',
       alleyCategory: 'Secret Lounge',
       chipJobsTitle: 'Earn Chips',
@@ -1444,6 +1596,7 @@
   const loungeOreLink = document.getElementById('loungeOreLink');
   const loungeDishLink = document.getElementById('loungeDishLink');
   const loungeParcelLink = document.getElementById('loungeParcelLink');
+  const loungeBrewLink = document.getElementById('loungeBrewLink');
   const loungeExitBtn = document.getElementById('loungeExitBtn');
   const chipJobsSection = document.getElementById('chipJobsSection');
   const chipJobsTitle = document.getElementById('chipJobsTitle');
@@ -1455,8 +1608,9 @@
     'twenty-one', 'blind-duel', 'draw-poker', 'high-low', 'point-nine',
     'odd-even', 'track-race', 'spin-wheel',
     'crash-rocket', 'mine-gems', 'triple-reels', 'shell-game',
+    'step-tower', 'over-under-seven', 'penalty-shot', 'coin-flip',
   ]);
-  const CHIP_JOB_IDS = new Set(['ore-break', 'dish-wash', 'parcel-sort']);
+  const CHIP_JOB_IDS = new Set(['ore-break', 'dish-wash', 'parcel-sort', 'brew-stop']);
   const HIDDEN_BY_DEFAULT = new Set([...BETTING_IDS, ...CHIP_JOB_IDS]);
   let loungeMode = (() => {
     try { return localStorage.getItem(STORAGE.lounge) === '1'; }
@@ -1574,6 +1728,7 @@
       loungeOreLink.textContent = dict.loungeOre;
       loungeDishLink.textContent = dict.loungeDish;
       if (loungeParcelLink) loungeParcelLink.textContent = dict.loungeParcel;
+      if (loungeBrewLink) loungeBrewLink.textContent = dict.loungeBrew;
       loungeExitBtn.textContent = dict.loungeExit;
     }
     if (chipJobsTitle) {

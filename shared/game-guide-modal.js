@@ -10,6 +10,7 @@
     'twenty-one', 'blind-duel', 'draw-poker', 'high-low', 'point-nine',
     'odd-even', 'track-race', 'spin-wheel',
     'crash-rocket', 'mine-gems', 'triple-reels', 'shell-game',
+    'step-tower', 'over-under-seven', 'penalty-shot', 'coin-flip',
   ]);
   const IS_BETTING = BETTING_IDS.has(GAME_ID);
 
@@ -317,7 +318,11 @@
       parcelLink.className = 'orca-ig-link';
       parcelLink.href = '../parcel-sort/index.html';
       parcelLink.textContent = isEn ? '📦 Parcel Sort' : '📦 택배 분류';
-      jobs.append(oreLink, dishLink, parcelLink);
+      const brewLink = document.createElement('a');
+      brewLink.className = 'orca-ig-link';
+      brewLink.href = '../brew-stop/index.html';
+      brewLink.textContent = isEn ? '☕ Brew Stop' : '☕ 커피 내리기';
+      jobs.append(oreLink, dishLink, parcelLink, brewLink);
     }
     const okBtn = document.createElement('button');
     okBtn.type = 'button';

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>미로 탈출 · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" id="backLink" href="../../index.html">← 아케이드</a>
+      <div class="stat"><span class="label" id="lblTime">시간</span><span class="value" id="timeVal">00.0</span></div>
+      <div class="stat"><span class="label" id="lblMoves">이동</span><span class="value" id="movesVal">0</span></div>
+      <div class="stat"><span class="label" id="lblBest">최고</span><span class="value" id="bestVal">--.-</span></div>
+      <div class="buttons">
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="restartBtn">다시 시작</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <div class="stage-bar" role="group" aria-label="Maze size">
+      <button type="button" class="size-btn active" data-size="11">11×11</button>
+      <button type="button" class="size-btn" data-size="15">15×15</button>
+      <button type="button" class="size-btn" data-size="19">19×19</button>
+      <span class="stage-tag" id="stageTag">초급 미로</span>
+    </div>
+
+    <div class="stage">
+      <canvas id="mazeCanvas" width="600" height="600" aria-label="Maze board"></canvas>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">미로 탈출</h1>
+        <p id="overlayText">출발점(파랑)에서 출구 깃발(초록)까지 가장 빠르게 이동하세요. 난이도별로 미로가 새로 생성됩니다.</p>
+        <button type="button" class="primary" id="overlayBtn">게임 시작</button>
+        <p class="hint" id="overlayHint">Space / Enter 또는 방향키로 시작</p>
+      </section>
+    </div>
+
+    <div class="dpad" id="dpad" aria-label="Touch controls">
+      <button type="button" class="pad-btn pad-up" data-dir="up" aria-label="Up">▲</button>
+      <button type="button" class="pad-btn pad-left" data-dir="left" aria-label="Left">◀</button>
+      <button type="button" class="pad-btn pad-down" data-dir="down" aria-label="Down">▼</button>
+      <button type="button" class="pad-btn pad-right" data-dir="right" aria-label="Right">▶</button>
+    </div>
+
+    <footer class="controls" id="controlsBar">
+      <span><kbd>↑↓←→</kbd> / <kbd>WASD</kbd> <span id="ctrlMove">이동</span></span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> <span id="ctrlPause">일시정지</span></span>
+      <span><kbd>R</kbd> <span id="ctrlRestart">다시 시작</span></span>
+      <span><kbd>M</kbd> <span id="ctrlMute">소리</span></span>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>

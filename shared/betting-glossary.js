@@ -66,6 +66,20 @@
       'shell-game': [
         ['3× 배당', '3개 컵 중 공이 든 컵을 맞히면 베팅의 3배를 받습니다.'],
       ],
+      'step-tower': [
+        ['층 배율', '1층 1.3× → 2층 1.8× → 3층 2.6× → 4층 3.8× → 5층 5.5× → 6층 8.0×'],
+        ['챙기기', '언제든 Space 또는 챙기기 버튼으로 현재 배율을 확정할 수 있습니다.'],
+      ],
+      'over-under-seven': [
+        ['7 미만 / 7 초과', '주사위 두 개 합이 2~6 또는 8~12일 때 2× 배당입니다.'],
+        ['딱 7', '합이 정확히 7이면 5× 배당을 받습니다.'],
+      ],
+      'penalty-shot': [
+        ['3방향 슛', '1(좌) · 2(중) · 3(우) 중 한 곳으로 찹니다. 골키퍼가 다른 곳으로 뛰면 2× 배당!'],
+      ],
+      'coin-flip': [
+        ['앞 / 뒤', '1(앞) 또는 2(뒤)를 선택해 2× 배당과 연승에 도전하세요.'],
+      ],
     },
     en: {
       'twenty-one': [
@@ -129,6 +143,20 @@
       ],
       'shell-game': [
         ['3× Payout', 'Find the hidden ball among 3 cups to win 3× your bet.'],
+      ],
+      'step-tower': [
+        ['Floor Multipliers', 'F1 1.3× → F2 1.8× → F3 2.6× → F4 3.8× → F5 5.5× → F6 8.0×'],
+        ['Cash Out', 'Press Space or click Cash Out anytime to claim your winnings.'],
+      ],
+      'over-under-seven': [
+        ['Under / Over 7', 'Two-dice sum of 2–6 or 8–12 pays 2×.'],
+        ['Exact 7', 'Hitting exactly 7 pays 5×!'],
+      ],
+      'penalty-shot': [
+        ['3-Way Shot', 'Shoot 1 (Left), 2 (Center), or 3 (Right). Beat the keeper for 2×!'],
+      ],
+      'coin-flip': [
+        ['Heads / Tails', 'Pick 1 (Heads) or 2 (Tails) for a quick 2× flip and streak.'],
       ],
     },
   };

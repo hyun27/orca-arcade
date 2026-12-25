@@ -139,6 +139,86 @@ button:disabled {
   color: #141414;
 }
 
+/* 칩 벌기 4종(Ore Break, Dish Dash, Parcel Sort, Brew Stop) 공통 톤 */
+.stage,
+.plate,
+.ore-cell,
+.legend,
+.gauge-wrap,
+.job-link {
+  background-color: var(--lounge-surface);
+  border-color: var(--lounge-brass);
+  color: var(--lounge-text);
+}
+
+.stage {
+  box-shadow: 6px 6px 0 var(--lounge-shadow);
+}
+
+.plate,
+.ore-cell {
+  background-color: var(--lounge-surface-alt);
+  box-shadow: 3px 3px 0 var(--lounge-shadow);
+}
+
+.ore-cell:hover {
+  background-color: #3a3026;
+}
+
+.ore-cell[data-tier="gold"] {
+  background-color: #3f3119;
+}
+
+.ore-cell[data-tier="diamond"] {
+  background-color: #1c2f3b;
+}
+
+.ore-top,
+.cell-hp-text,
+.finish-hint,
+.legend,
+.cup-label {
+  color: var(--lounge-muted);
+}
+
+.ore-chip,
+.badge {
+  background: var(--lounge-surface-alt) !important;
+  color: var(--lounge-gold) !important;
+  border-color: var(--lounge-brass) !important;
+}
+
+.arrow-key {
+  background: var(--lounge-surface);
+  color: var(--lounge-gold);
+  border-color: var(--lounge-brass);
+  box-shadow: 3px 3px 0 var(--lounge-shadow);
+}
+
+.arrow-key.current {
+  background: var(--lounge-brass);
+  color: #141414;
+}
+
+.arrow-key.done {
+  background: #166534;
+  color: #fff;
+}
+
+.job-link {
+  background: var(--lounge-surface-alt);
+  color: var(--lounge-gold);
+  border-color: var(--lounge-brass);
+}
+
+.job-link:hover {
+  background: var(--lounge-brass);
+  color: #141414;
+}
+
+.status-msg.gain { color: #4ade80 !important; }
+.status-msg.loss { color: #f87171 !important; }
+
 /* 카드 앞면은 선명한 크림/잉크 가독성 유지 */
 .playing-card,
 .card-face {

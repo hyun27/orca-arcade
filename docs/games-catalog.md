@@ -1,18 +1,19 @@
-# Orca Arcade 전체 60종 게임 카탈로그
+# Orca Arcade 전체 68종 게임 카탈로그
 
-이 문서는 **Orca AI 테스트** 및 순수 재미/개인 연구 목적으로 제작된 `Orca Arcade`의 전체 **60종 게임** 공식 참조 목록입니다. `games.js`의 실제 메타데이터를 기준으로 생성되었습니다.
+이 문서는 **Orca AI 테스트** 및 순수 재미/개인 연구 목적으로 제작된 `Orca Arcade`의 전체 **68종 게임** 공식 참조 목록입니다. `games.js`의 실제 메타데이터를 기준으로 생성되었습니다.
 
-## 구분 및 장르별 요약
+## 구분 및 장르별 요약 (4배수 구성)
 
 | 구분 | 장르 | 게임 수 |
 | --- | --- | ---: |
-| 일반 | 액션 | 12종 |
+| 일반 | 액션 | 14종 |
 | 일반 | 슈팅 | 10종 |
-| 일반 | 퍼즐 | 20종 |
+| 일반 | 퍼즐 | 21종 |
 | 일반 | 카드 | 3종 |
-| 비밀 라운지 | 비밀 라운지 | 12종 |
-| 비밀 라운지 | 칩 벌기 | 3종 |
-| **합계** | | **60종** |
+| **일반 소계** | | **48종** |
+| 비밀 라운지 | 비밀 라운지 | 16종 |
+| 비밀 라운지 | 칩 벌기 | 4종 |
+| **전체 합계** | | **68종** |
 
 ## 전체 게임 상세 목록
 
@@ -78,6 +79,14 @@
 | 58 | **Mine Gems** | 비밀 라운지 | 퍼즐 | `games/mine-gems/` | 타일 클릭 · 챙기기 | `orcaArcade.mineGems.chips` (CHIP) | 5×5 판에 숨은 폭탄 4개를 피해 보석을 열고 배율을 챙기는 게임. |
 | 59 | **Triple Reels** | 비밀 라운지 | 카드 | `games/triple-reels/` | Space / 돌리기! | `orcaArcade.tripleReels.chips` (CHIP) | 기호 2~3개를 맞춰 2×~20× 배당을 노리는 3릴 레트로 슬롯. |
 | 60 | **Shell Game** | 비밀 라운지 | 액션 | `games/shell-game/` | 컵 클릭 / 1~3 키 | `orcaArcade.shellGame.chips` (CHIP) | 섞이는 3개 컵 중 공이 숨은 컵을 찾아내는 3× 야바위 게임. |
+| 61 | **Maze Escape** | 일반 | 퍼즐 | `games/maze-escape/` | ←↑↓→ / WASD | `orcaArcade.mazeEscape.best` (SEC) | 매 판 새로 생성되는 미로(11×11~19×19)를 빠져나오는 최단 시간 퍼즐. |
+| 62 | **Lake Cast** | 일반 | 액션 | `games/lake-cast/` | Space / 클릭 | `orcaArcade.lakeCast.best` (BEST) | 찌가 물에 잠길 때 맞춰 낚아채 다양한 어종을 낚는 타이밍 게임. |
+| 63 | **Word Sprint** | 일반 | 액션 | `games/word-sprint/` | 타자 입력 · Enter | `orcaArcade.wordSprint.best` (BEST) | 45초 동안 한국어/영어 단어를 빠르고 정확하게 입력하는 타자 속도전. |
+| 64 | **Step Tower** | 비밀 라운지 | 퍼즐 | `games/step-tower/` | 1·2·3 칸 · Space 챙기기 | `orcaArcade.stepTower.chips` (CHIP) | 6층×3칸 탑에서 폭탄 1칸을 피해 올라가 최대 8× 배율을 노리는 게임. |
+| 65 | **Over Under 7** | 비밀 라운지 | 카드 | `games/over-under-seven/` | 1 미만 · 2 딱7 · 3 초과 | `orcaArcade.overUnderSeven.chips` (CHIP) | 주사위 두 개 합이 7 미만(2×), 딱 7(5×), 7 초과(2×)인지 맞히는 게임. |
+| 66 | **Penalty Shot** | 비밀 라운지 | 액션 | `games/penalty-shot/` | 1 좌 · 2 중 · 3 우 | `orcaArcade.penaltyShot.chips` (CHIP) | 골키퍼의 다이빙을 피해 3방향으로 차는 2× 승부차기 게임. |
+| 67 | **Coin Flip** | 비밀 라운지 | 카드 | `games/coin-flip/` | 1 앞 · 2 뒤 | `orcaArcade.coinFlip.chips` (CHIP) | 앞/뒤를 골라 2× 배당과 연승에 도전하는 초스피드 동전 던지기. |
+| 68 | **Brew Stop** | 칩 벌기 | 액션 | `games/brew-stop/` | Space / 클릭 멈추기 | `orcaArcade.earnedChips` (CHIP) | 추출 게이지를 황금 구간에 정확히 멈춰 칩을 버는 커피 내리기 게임. |
 
 ## 공통 규칙 및 안내
 

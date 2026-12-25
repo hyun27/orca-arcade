@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Step Tower · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html" id="backLink">← 아케이드</a>
+      <h1 class="game-title">Step Tower</h1>
+      <div class="stats">
+        <div class="stat"><span class="label" id="chipsLabel">보유 칩</span><span class="value" id="chips">500</span></div>
+        <div class="stat"><span class="label" id="streakLabel">연승</span><span class="value" id="streak">0</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="badge" id="notice">6층 × 3칸 · 최고 8.0×</span>
+      <div class="buttons">
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </div>
+
+    <section class="stage">
+      <div class="tower" id="tower" aria-label="스텝 타워"></div>
+
+      <div class="status-text" id="statusText">베팅을 고르고 등반을 시작하세요.</div>
+
+      <div class="bet-row" id="betChips">
+        <button type="button" class="chip-btn" data-bet="10">10</button>
+        <button type="button" class="chip-btn active" data-bet="25">25</button>
+        <button type="button" class="chip-btn" data-bet="50">50</button>
+        <button type="button" class="chip-btn" data-bet="100">100</button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="action-btn primary" id="startBtn">등반 시작</button>
+        <button type="button" class="action-btn cashout" id="cashoutBtn" disabled>정산하기</button>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <span id="keyHint"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 칸 선택 · <kbd>Space</kbd> 시작/정산 · <kbd>M</kbd> 소리</span>
+      <div class="job-links">
+        <a class="job-link" href="../ore-break/index.html" id="oreLink">⛏ 광석 부수기</a>
+        <a class="job-link" href="../dish-wash/index.html" id="dishLink">🫧 설거지</a>
+        <a class="job-link" href="../parcel-sort/index.html" id="parcelLink">📦 택배 분류</a>
+        <a class="job-link" href="../brew-stop/index.html" id="brewLink">☕ 커피 추출</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../shared/chip-bank.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/betting-glossary.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>
