@@ -139,6 +139,78 @@ button:disabled {
   color: #141414;
 }
 
+/* Blind Duel 플레이 액션·배지 고대비 */
+.actions {
+  background: var(--lounge-surface) !important;
+  border-top-color: var(--lounge-brass) !important;
+}
+
+.actions button {
+  background: var(--lounge-surface-alt) !important;
+  color: var(--lounge-gold) !important;
+  border-color: var(--lounge-brass) !important;
+}
+
+.actions button:hover:not(:disabled) {
+  background: var(--lounge-brass) !important;
+  color: #141414 !important;
+}
+
+.actions .fold {
+  background: #7f1d1d !important;
+  color: #fecaca !important;
+  border-color: #f87171 !important;
+}
+
+.actions .fold:hover:not(:disabled) {
+  background: #b91c1c !important;
+  color: #ffffff !important;
+}
+
+.actions button:disabled {
+  background: #1a1612 !important;
+  color: #7d7465 !important;
+  border-color: #5c4b2d !important;
+}
+
+.pot {
+  background: var(--lounge-surface-alt) !important;
+  color: var(--lounge-text) !important;
+  border-color: var(--lounge-brass) !important;
+}
+
+.pot .label,
+.bets dt,
+.bets dd {
+  color: var(--lounge-gold) !important;
+}
+
+.tag {
+  background: var(--lounge-surface-alt) !important;
+  color: var(--lounge-gold) !important;
+  border-color: var(--lounge-brass) !important;
+}
+
+.tally {
+  background: var(--lounge-surface-alt) !important;
+  border-color: var(--lounge-brass) !important;
+}
+
+.tally > div {
+  background: var(--lounge-surface) !important;
+  color: var(--lounge-muted) !important;
+}
+
+.tally [data-seen="1"] {
+  background: var(--lounge-brass) !important;
+  color: #141414 !important;
+}
+
+.tally [data-seen="2"] {
+  background: #0d0b09 !important;
+  color: var(--lounge-gold) !important;
+}
+
 /* 칩 벌기 4종(Ore Break, Dish Dash, Parcel Sort, Brew Stop) 공통 톤 */
 .stage,
 .plate,
