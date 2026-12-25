@@ -7,7 +7,7 @@
 - **아케이드 허브 (GitHub Pages)**: https://hyun27.github.io/orca-arcade/
 - **로컬 실행**: 저장소를 받은 뒤 `index.html`을 브라우저에서 바로 열면 오프라인으로도 동작합니다.
 
-## 포함된 게임 (총 34종)
+## 포함된 게임 (총 37종)
 
 ### 우선순위 1 (기본 클래식)
 1. **Prism Breaker** (`games/prism-breaker/`) — 벽돌깨기, 각도 반사, 멀티볼/패들 확장/슬로우 파워업
@@ -60,6 +60,11 @@
 ### 다양성 아케이드 1차 (탄도 방어 슈팅 · 물리 착륙 액션)
 33. **Sky Shield** (`games/sky-shield/`) — 충격파 요격 탄도 방어 슈팅 (4개 신호탑 보호, 연쇄 폭발, 잔탄 관리)
 34. **Soft Drop** (`games/soft-drop/`) — 중력·회전·속도·연료 물리 착륙 액션 (착륙 배율 패드)
+
+### 다양성 아케이드 2차 (솔리테어 · 360° 방어 슈팅 · 3레인 러너)
+35. **Deck Solitaire** (`games/deck-solitaire/`) — 7열 클래식 솔리테어 (1장/3장 뽑기, 드래그·더블클릭, 자동 정리)
+36. **Core Turret** (`games/core-turret/`) — 360° 중앙 회전 포탑 방어 슈팅
+37. **Rail Dash** (`games/rail-dash/`) — 3레인 고속 장애물 회피 & 점프 러너 액션
 
 다양성 배치 설계 및 검증 기록은 [docs/variety-games-architecture.md](docs/variety-games-architecture.md)에서 확인할 수 있습니다.
 
