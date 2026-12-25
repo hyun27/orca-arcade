@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Echo Pad · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← Arcade</a>
+      <div class="stat"><span class="label">Round</span><span class="value" id="round">0</span></div>
+      <div class="stat"><span class="label">Best</span><span class="value" id="best">0</span></div>
+      <div class="buttons">
+        <button type="button" id="pauseBtn">Pause</button>
+        <button type="button" id="restartBtn">Restart</button>
+        <button type="button" id="muteBtn" aria-pressed="false">Sound: on</button>
+      </div>
+    </header>
+
+    <div class="pad-wrap">
+      <div class="pads" id="pads">
+        <button type="button" class="pad p0" data-id="0" aria-label="Amber pad (1)">1</button>
+        <button type="button" class="pad p1" data-id="1" aria-label="Teal pad (2)">2</button>
+        <button type="button" class="pad p2" data-id="2" aria-label="Rose pad (3)">3</button>
+        <button type="button" class="pad p3" data-id="3" aria-label="Indigo pad (4)">4</button>
+      </div>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">Echo Pad</h1>
+        <p id="overlayText">Watch and listen to the glowing sequence, then repeat it back in order.</p>
+        <button type="button" class="primary" id="overlayBtn">Start game</button>
+        <p class="hint" id="overlayHint">Press Space or Enter to start</p>
+      </section>
+    </div>
+
+    <p class="status" id="status">Keys 1–4 or click pads to replay the pattern.</p>
+
+    <footer class="controls">
+      <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> or click</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+      <span><kbd>M</kbd> mute</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

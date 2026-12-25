@@ -7,7 +7,7 @@
 - **아케이드 허브 (GitHub Pages)**: https://hyun27.github.io/orca-arcade/
 - **로컬 실행**: 저장소를 받은 뒤 `index.html`을 브라우저에서 바로 열면 오프라인으로도 동작합니다.
 
-## 포함된 게임 (총 11종)
+## 포함된 게임 (총 16종)
 
 ### 우선순위 1 (기본 클래식)
 1. **Prism Breaker** (`games/prism-breaker/`) — 벽돌깨기, 각도 반사, 멀티볼/패들 확장/슬로우 파워업
@@ -25,6 +25,13 @@
 ### 통합된 기존 게임
 10. **Star Swarm** (`games/star-swarm/`) — 파괴 가능한 방어벽 기반 고정 슈팅 게임
 11. **Tetris** (`games/tetris/`) — 홀드, SRS/T-Spin, Web Audio SFX 지원 단일 파일 테트리스
+
+### 우선순위 3 (클래식 미로·분열 슈팅·캐주얼)
+12. **Dot Runner** (`games/dot-runner/`) — 4종 추격자 AI, 파워 오브 역전 미로 추격전
+13. **Spore Crawler** (`games/spore-crawler/`) — 장애물 필드 + 몸통 분열 다중 마디 크롤러 슈팅
+14. **Echo Pad** (`games/echo-pad/`) — Web Audio 음정 + 색상 기억력 시퀀스 게임
+15. **Stack Tower** (`games/stack-tower/`) — 타이밍 블록 슬라이스 & 퍼펙트 콤보 쌓기
+16. **Air Flit** (`games/air-flit/`) — 원버튼 중력 비행 & 게이트 통과
 
 ## 공통 조작
 
