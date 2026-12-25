@@ -3,24 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Orca Arcade</title>
+  <title>Orca Arcade — 고전 미니게임 모음집</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="hub">
-    <header class="hero">
-      <p class="eyebrow">오리지널 · 무의존성 · 오프라인 지원</p>
-      <h1>Orca Arcade</h1>
-      <p class="subtitle">순수 HTML5 Canvas, 바닐라 JavaScript, Web Audio 합성음으로 만든 라이선스 클린 고전 미니게임 모음입니다.</p>
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span class="issue-tag">ISSUE 01</span>
+        <span>오리지널 아케이드 카탈로그 · 총 16종</span>
+        <span class="offline-tag">OFFLINE READY</span>
+      </div>
+      <div class="masthead-main">
+        <h1>ORCA ARCADE</h1>
+        <div class="masthead-note">
+          <p>설치도, 광고도, 외부 에셋도 없는<br>순수 브라우저 고전 미니게임 16선.</p>
+          <p class="key-line">공통 조작 <kbd>Esc</kbd> <kbd>P</kbd> 정지 · <kbd>R</kbd> 재시작 · <kbd>M</kbd> 음소거</p>
+        </div>
+      </div>
     </header>
 
-    <nav class="filters" id="filters" aria-label="장르별 필터"></nav>
+    <section class="toolbar" aria-label="장르 필터">
+      <nav class="filters" id="filters"></nav>
+      <div class="count-label" id="countLabel"></div>
+    </section>
 
     <section class="grid" id="grid" aria-label="게임 목록"></section>
 
     <footer class="footer">
-      <span>공통 조작: <kbd>Esc</kbd> / <kbd>P</kbd> 일시정지 · <kbd>R</kbd> 재시작 · <kbd>M</kbd> 음소거</span>
+      <span><strong>ORCA ARCADE</strong> · 순수 HTML5 Canvas / DOM &amp; Web Audio API</span>
       <span>MIT License · Copyright (c) 2026 hyun27</span>
     </footer>
   </main>

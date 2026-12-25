@@ -1,153 +1,365 @@
 (() => {
   'use strict';
 
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
   const GAMES = [
     {
+      id: 'prism-breaker',
       title: 'Prism Breaker',
       genre: '액션',
+      bg: '#f8e6d5',
       url: 'games/prism-breaker/',
-      controls: '방향키 / 마우스 · Space 발사',
+      controls: '←→ / 마우스 · Space',
       description: '각도 반사와 멀티볼·패들 확장·슬로우 파워업을 활용한 벽돌깨기 게임입니다.',
       bestKey: 'orcaArcade.prismBreaker.best',
-      bestLabel: '최고',
+      bestLabel: 'BEST',
     },
     {
+      id: 'grid-serpent',
       title: 'Grid Serpent',
       genre: '액션',
+      bg: '#d9f2ea',
       url: 'games/grid-serpent/',
-      controls: '방향키 / WASD',
-      description: '조각을 먹어 속도를 높이고 황금 코어를 노리는 스네이크 게임입니다. 벽 통과 토글을 지원합니다.',
+      controls: '←↑↓→ / WASD',
+      description: '조각을 먹어 속도를 높이고 황금 코어를 노리는 스네이크 게임입니다. 벽 통과 토글 지원.',
       bestKey: 'orcaArcade.gridSerpent.best',
-      bestLabel: '최고',
+      bestLabel: 'BEST',
     },
     {
+      id: 'orbit-shatter',
       title: 'Orbit Shatter',
       genre: '슈팅',
+      bg: '#dbe6fa',
       url: 'games/orbit-shatter/',
-      controls: '방향키 / WASD · Space 발사',
+      controls: '←→ 회전 · ↑ 추진 · Space',
       description: '관성 회전·추진과 화면 워프를 활용해 3단계로 분열하는 소행성을 격추합니다.',
       bestKey: 'orcaArcade.orbitShatter.best',
-      bestLabel: '최고',
+      bestLabel: 'BEST',
     },
     {
+      id: 'pulse-volley',
       title: 'Pulse Volley',
       genre: '액션',
+      bg: '#fae0df',
       url: 'games/pulse-volley/',
-      controls: 'W/S 또는 방향키 · 1P/2P 토글',
-      description: '랠리가 길어질수록 빨라지는 공을 주고받는 대전 게임입니다. AI 대전과 2인 로컬을 지원합니다.',
+      controls: 'W/S · ↑↓ · 1P/2P',
+      description: '랠리가 길어질수록 빨라지는 공을 주고받는 대전 게임입니다. AI 대전과 2인 로컬 지원.',
       bestKey: 'orcaArcade.pulseVolley.best',
-      bestLabel: '최고 랠리',
+      bestLabel: 'RALLY',
     },
     {
+      id: 'safe-grid',
       title: 'Safe Grid',
       genre: '퍼즐',
+      bg: '#e2ecd8',
       url: 'games/safe-grid/',
-      controls: '좌클릭 열기/초드 · 우클릭 깃발',
-      description: '첫 클릭 안전 보장, 깃발, 숫자 초드, 3종 난이도와 최단시간 기록을 지원하는 그리드 퍼즐입니다.',
+      controls: '좌클릭 열기 · 우클릭 깃발',
+      description: '첫 클릭 안전 보장, 깃발, 숫자 초드, 3종 난이도와 최단시간 기록을 지원하는 그리드 퍼즐.',
       bestKey: 'orcaArcade.safeGrid.bestTime',
-      bestLabel: '최단(초)',
+      bestLabel: 'SEC',
     },
     {
+      id: 'tile-surge',
       title: 'Tile Surge',
       genre: '퍼즐',
+      bg: '#f7ecc8',
       url: 'games/tile-surge/',
-      controls: '방향키 / WASD · Z 되돌리기',
-      description: '같은 숫자 타일을 밀어 합치는 슬라이딩 퍼즐입니다. 1회 되돌리기(Undo)를 지원합니다.',
+      controls: '←↑↓→ · Z 되돌리기',
+      description: '같은 숫자 타일을 밀어 합치는 슬라이딩 퍼즐입니다. 1회 되돌리기(Undo) 지원.',
       bestKey: 'orcaArcade.tileSurge.best',
-      bestLabel: '최고',
+      bestLabel: 'BEST',
     },
     {
+      id: 'orb-pop',
       title: 'Orb Pop',
       genre: '퍼즐',
+      bg: '#ebe0fa',
       url: 'games/orb-pop/',
-      controls: '마우스 조준/클릭 · 방향키/Space',
-      description: '벽 반사 조준선을 활용해 같은 색 구슬 3개 이상을 터뜨리고 고립된 묶음을 떨어뜨립니다.',
+      controls: '마우스 조준/클릭 · Space',
+      description: '벽 반사 조준선을 활용해 같은 색 구슬 3개 이상을 터뜨리고 고립 묶음을 떨어뜨립니다.',
       bestKey: 'orcaArcade.orbPop.best',
-      bestLabel: '최고',
+      bestLabel: 'BEST',
     },
     {
+      id: 'lane-hop',
       title: 'Lane Hop',
       genre: '액션',
+      bg: '#d9edf5',
       url: 'games/lane-hop/',
-      controls: '방향키 / WASD',
+      controls: '←↑↓→ / WASD',
       description: '차량 차선을 피해 달리고 강 위 통나무를 밟아 건너는 타이밍 아케이드 게임입니다.',
       bestKey: 'orcaArcade.laneHop.best',
-      bestLabel: '최고',
+      bestLabel: 'BEST',
     },
     {
+      id: 'sky-wing',
       title: 'Sky Wing',
       genre: '슈팅',
+      bg: '#dce4fa',
       url: 'games/sky-wing/',
-      controls: '방향키 / AD · Space 발사',
+      controls: '←→ / AD · Space',
       description: '곡선으로 진입해 편대를 이루고 다이빙 공격을 펼치는 적을 요격하는 슈팅 게임입니다.',
       bestKey: 'orcaArcade.skyWing.best',
-      bestLabel: '최고',
+      bestLabel: 'BEST',
     },
     {
+      id: 'star-swarm',
       title: 'Star Swarm',
       genre: '슈팅',
+      bg: '#23283d',
       url: 'games/star-swarm/',
-      controls: '방향키 / AD · Space 발사',
+      controls: '←→ / AD · Space',
       description: '파괴 가능한 방어벽 뒤에서 내려오는 드론 편대를 막아내는 고정 슈팅 게임입니다.',
       bestKey: 'starSwarm.highScore',
-      bestLabel: '최고',
+      bestLabel: 'BEST',
     },
     {
+      id: 'tetris',
       title: 'Tetris',
       genre: '퍼즐',
+      bg: '#212536',
       url: 'games/tetris/',
-      controls: '방향키 · Space 드롭 · C 홀드',
-      description: '홀드, SRS/T-Spin, Web Audio 효과음, Esc 일시정지를 지원하는 단일 파일 테트리스입니다.',
+      controls: '←→↑ · Space · C 홀드',
+      description: '홀드, SRS/T-Spin, Web Audio 효과음, Esc 일시정지를 지원하는 단일 파일 테트리스.',
     },
     {
+      id: 'dot-runner',
       title: 'Dot Runner',
       genre: '액션',
+      bg: '#1c2340',
       url: 'games/dot-runner/',
-      controls: '방향키 / WASD',
-      description: '4가지 성격의 추격자 AI를 피해 점을 모두 모으고 파워 오브로 역전하는 미로 추격전입니다.',
+      controls: '←↑↓→ / WASD',
+      description: '4가지 성격의 추격자 AI를 피해 점을 모두 모으고 파워 오브로 역전하는 미로 추격전.',
       bestKey: 'orcaArcade.dotRunner.best',
-      bestLabel: '최고',
+      bestLabel: 'BEST',
     },
     {
+      id: 'spore-crawler',
       title: 'Spore Crawler',
       genre: '슈팅',
+      bg: '#23362b',
       url: 'games/spore-crawler/',
-      controls: '방향키 / WASD · Space 발사',
-      description: '중간을 쏘면 둘로 분열하는 다중 마디 크롤러와 장애물 필드를 공략하는 슈팅 게임입니다.',
+      controls: '←↑↓→ · Space',
+      description: '중간을 쏘면 둘로 분열하는 다중 마디 크롤러와 장애물 필드를 공략하는 슈팅 게임.',
       bestKey: 'orcaArcade.sporeCrawler.best',
-      bestLabel: '최고',
+      bestLabel: 'BEST',
     },
     {
+      id: 'echo-pad',
       title: 'Echo Pad',
       genre: '퍼즐',
+      bg: '#f2e8dc',
       url: 'games/echo-pad/',
       controls: '1~4 키 / 클릭',
       description: '빛과 Web Audio 음정으로 재생되는 시퀀스를 순서대로 따라 누르는 기억력 게임입니다.',
       bestKey: 'orcaArcade.echoPad.best',
-      bestLabel: '최고 라운드',
+      bestLabel: 'RND',
     },
     {
+      id: 'stack-tower',
       title: 'Stack Tower',
       genre: '액션',
+      bg: '#f7e5cf',
       url: 'games/stack-tower/',
       controls: 'Space / 클릭 드롭',
       description: '타이밍에 맞춰 움직이는 블록을 쌓고 튀어나온 부분을 잘라내는 콤보 아케이드입니다.',
       bestKey: 'orcaArcade.stackTower.best',
-      bestLabel: '최고 층',
+      bestLabel: 'FLR',
     },
     {
+      id: 'air-flit',
       title: 'Air Flit',
       genre: '액션',
+      bg: '#d7ecfa',
       url: 'games/air-flit/',
-      controls: 'Space / ↑ / 클릭 부스트',
+      controls: 'Space / ↑ / 클릭',
       description: '중력을 거슬러 점프하며 좁은 게이트를 연속으로 통과하는 원버튼 비행 게임입니다.',
       bestKey: 'orcaArcade.airFlit.best',
-      bestLabel: '최고 게이트',
+      bestLabel: 'GATE',
     },
   ];
 
+  // Safe SVG builder (no innerHTML)
+  function svgEl(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function makeArt(game) {
+    const s = svgEl('svg', { viewBox: '0 0 240 150', 'aria-hidden': 'true' });
+    svgEl('rect', { width: 240, height: 150, fill: game.bg }, s);
+
+    switch (game.id) {
+      case 'prism-breaker': {
+        const cols = ['#d93b2b', '#f59e0b', '#16a34a', '#1d4ed8'];
+        cols.forEach((c, r) => {
+          for (let i = 0; i < 5; i++) {
+            if (r === 2 && i === 3) continue;
+            svgEl('rect', { x: 24 + i * 39, y: 24 + r * 14, width: 35, height: 11, fill: c, stroke: '#141414', 'stroke-width': 2 }, s);
+          }
+        });
+        svgEl('line', { x1: 112, y1: 118, x2: 146, y2: 74, stroke: '#141414', 'stroke-width': 2, 'stroke-dasharray': '4 4' }, s);
+        svgEl('circle', { cx: 146, cy: 74, r: 7, fill: '#141414' }, s);
+        svgEl('rect', { x: 80, y: 124, width: 66, height: 11, fill: '#141414' }, s);
+        break;
+      }
+      case 'grid-serpent': {
+        const pts = [[46, 102], [70, 102], [94, 102], [94, 78], [94, 54], [118, 54], [142, 54], [142, 78]];
+        pts.forEach(([x, y], i) => {
+          svgEl('rect', { x: x - 10, y: y - 10, width: 20, height: 20, fill: i === pts.length - 1 ? '#141414' : '#166534', stroke: '#141414', 'stroke-width': 2 }, s);
+        });
+        svgEl('polygon', { points: '188,64 199,78 188,92 177,78', fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 174, cy: 42, r: 9, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'orbit-shatter': {
+        svgEl('polygon', { points: '52,38 78,30 92,52 80,74 54,70 42,54', fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polygon', { points: '166,42 186,34 198,54 184,68 164,60', fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polygon', { points: '154,104 170,98 178,116 160,124', fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polygon', { points: '116,74 100,108 116,100 132,108', fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('circle', { cx: 142, cy: 56, r: 3.5, fill: '#141414' }, s);
+        break;
+      }
+      case 'pulse-volley': {
+        svgEl('line', { x1: 120, y1: 14, x2: 120, y2: 136, stroke: '#141414', 'stroke-width': 2.5, 'stroke-dasharray': '7 6' }, s);
+        svgEl('rect', { x: 26, y: 42, width: 14, height: 56, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 200, y: 66, width: 14, height: 56, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('line', { x1: 48, y1: 68, x2: 158, y2: 92, stroke: '#141414', 'stroke-width': 2, 'stroke-dasharray': '4 4' }, s);
+        svgEl('circle', { cx: 158, cy: 92, r: 9, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'safe-grid': {
+        const vals = [['1', '1', '', ''], ['2', 'F', '1', ''], ['B', '2', '1', ''], ['1', '1', '', '']];
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const x = 64 + c * 29;
+            const y = 18 + r * 29;
+            const v = vals[r][c];
+            const open = v === '1' || v === '2' || v === '';
+            svgEl('rect', { x, y, width: 26, height: 26, fill: v === 'B' ? '#d93b2b' : (v === 'F' ? '#f5b82e' : (open ? '#fffdf8' : '#b7ccb0')), stroke: '#141414', 'stroke-width': 2 }, s);
+            if (v === '1' || v === '2') {
+              const t = svgEl('text', { x: x + 13, y: y + 18, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: v === '1' ? '#1d4ed8' : '#166534' }, s);
+              t.textContent = v;
+            } else if (v === 'F') {
+              svgEl('polygon', { points: `${x + 9},${y + 6} ${x + 20},${y + 11} ${x + 9},${y + 16}`, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 1.5 }, s);
+              svgEl('line', { x1: x + 9, y1: y + 6, x2: x + 9, y2: y + 21, stroke: '#141414', 'stroke-width': 2 }, s);
+            } else if (v === 'B') {
+              svgEl('circle', { cx: x + 13, cy: y + 13, r: 6, fill: '#141414' }, s);
+            }
+          }
+        }
+        break;
+      }
+      case 'tile-surge': {
+        const tiles = [[62, 22, '2', '#fffdf8', '#141414'], [122, 22, '4', '#f5b82e', '#141414'], [62, 82, '8', '#1d4ed8', '#fffdf8'], [122, 82, '16', '#d93b2b', '#fffdf8']];
+        tiles.forEach(([x, y, txt, bg, fg]) => {
+          svgEl('rect', { x, y, width: 52, height: 52, fill: bg, stroke: '#141414', 'stroke-width': 2.5 }, s);
+          const t = svgEl('text', { x: x + 26, y: y + 34, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 900, fill: fg }, s);
+          t.textContent = txt;
+        });
+        break;
+      }
+      case 'orb-pop': {
+        const orbs = [
+          [78, 38, '#d93b2b'], [104, 38, '#d93b2b'], [130, 38, '#f5b82e'], [156, 38, '#1d4ed8'],
+          [91, 60, '#d93b2b'], [117, 60, '#16a34a'], [143, 60, '#f5b82e'],
+        ];
+        orbs.forEach(([x, y, c]) => svgEl('circle', { cx: x, cy: y, r: 12, fill: c, stroke: '#141414', 'stroke-width': 2 }, s));
+        svgEl('polyline', { points: '120,126 178,94 148,74', fill: 'none', stroke: '#141414', 'stroke-width': 2, 'stroke-dasharray': '4 4' }, s);
+        svgEl('circle', { cx: 120, cy: 126, r: 12, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'lane-hop': {
+        svgEl('rect', { x: 0, y: 24, width: 240, height: 42, fill: '#1d4ed8' }, s);
+        svgEl('rect', { x: 26, y: 31, width: 72, height: 14, fill: '#d97706', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('rect', { x: 132, y: 47, width: 82, height: 14, fill: '#b45309', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('rect', { x: 0, y: 66, width: 240, height: 18, fill: '#84cc16' }, s);
+        svgEl('rect', { x: 0, y: 84, width: 240, height: 44, fill: '#27272a' }, s);
+        svgEl('rect', { x: 40, y: 92, width: 42, height: 16, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('rect', { x: 146, y: 108, width: 48, height: 16, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 120, cy: 75, r: 9, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'sky-wing': {
+        const foes = [[76, 42, '#d93b2b'], [120, 32, '#f5b82e'], [164, 42, '#d93b2b'], [98, 66, '#1d4ed8'], [142, 66, '#1d4ed8']];
+        foes.forEach(([x, y, c]) => {
+          svgEl('polygon', { points: `${x},${y + 12} ${x + 14},${y - 4} ${x + 6},${y - 10} ${x},${y - 3} ${x - 6},${y - 10} ${x - 14},${y - 4}`, fill: c, stroke: '#141414', 'stroke-width': 2 }, s);
+        });
+        svgEl('polygon', { points: '120,104 136,132 120,125 104,132', fill: '#166534', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 118, y: 80, width: 4, height: 18, fill: '#141414' }, s);
+        break;
+      }
+      case 'star-swarm': {
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 5; c++) {
+            const x = 44 + c * 38;
+            const y = 32 + r * 26;
+            svgEl('polygon', { points: `${x},${y - 8} ${x + 10},${y} ${x},${y + 8} ${x - 10},${y}`, fill: r === 0 ? '#ff6f91' : '#5fd4c4' }, s);
+          }
+        }
+        [52, 108, 164].forEach((x) => svgEl('rect', { x, y: 88, width: 24, height: 12, fill: '#e6b765' }, s));
+        svgEl('polygon', { points: '120,112 136,132 104,132', fill: '#ffc14d' }, s);
+        svgEl('rect', { x: 118, y: 74, width: 4, height: 12, fill: '#fff3d6' }, s);
+        break;
+      }
+      case 'tetris': {
+        const blocks = [
+          [78, 98, '#5b8cff'], [98, 98, '#5b8cff'], [118, 98, '#5b8cff'], [98, 78, '#5b8cff'],
+          [138, 98, '#f5b82e'], [158, 98, '#f5b82e'], [138, 78, '#f5b82e'], [158, 78, '#f5b82e'],
+          [58, 118, '#5fd4c4'], [78, 118, '#5fd4c4'], [98, 118, '#5fd4c4'], [118, 118, '#5fd4c4'],
+          [118, 42, '#ff6f91'], [138, 42, '#ff6f91'], [138, 62, '#ff6f91'], [158, 62, '#ff6f91'],
+        ];
+        blocks.forEach(([x, y, c]) => svgEl('rect', { x, y, width: 19, height: 19, fill: c, stroke: '#141414', 'stroke-width': 2 }, s));
+        break;
+      }
+      case 'dot-runner': {
+        svgEl('rect', { x: 24, y: 24, width: 192, height: 102, fill: 'none', stroke: '#5b8cff', 'stroke-width': 4 }, s);
+        svgEl('line', { x1: 68, y1: 52, x2: 172, y2: 52, stroke: '#5b8cff', 'stroke-width': 4 }, s);
+        [44, 68, 92, 116].forEach((x) => svgEl('circle', { cx: x, cy: 96, r: 4, fill: '#f5b82e' }, s));
+        svgEl('circle', { cx: 146, cy: 96, r: 12, fill: '#ffc14d' }, s);
+        svgEl('polygon', { points: '146,96 160,88 160,104', fill: '#1c2340' }, s);
+        svgEl('circle', { cx: 186, cy: 96, r: 10, fill: '#ff6f91' }, s);
+        break;
+      }
+      case 'spore-crawler': {
+        const segs = [[46, 38], [66, 38], [86, 38], [106, 38], [126, 56], [106, 56], [86, 56]];
+        segs.forEach(([x, y], i) => svgEl('circle', { cx: x, cy: y, r: 10, fill: i === segs.length - 1 ? '#ffc14d' : '#5fd4c4', stroke: '#141414', 'stroke-width': 2 }, s));
+        [[164, 48], [62, 86], [148, 86], [182, 104]].forEach(([x, y]) => {
+          svgEl('rect', { x: x - 8, y: y - 6, width: 16, height: 12, rx: 4, fill: '#ff6f91', stroke: '#141414', 'stroke-width': 2 }, s);
+        });
+        svgEl('polygon', { points: '120,114 134,132 106,132', fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'echo-pad': {
+        const pads = [[70, 26, '#f5b82e'], [124, 26, '#16a34a'], [70, 80, '#d93b2b'], [124, 80, '#1d4ed8']];
+        pads.forEach(([x, y, c]) => svgEl('rect', { x, y, width: 46, height: 46, rx: 6, fill: c, stroke: '#141414', 'stroke-width': 2.5 }, s));
+        break;
+      }
+      case 'stack-tower': {
+        const slabs = [[52, 112, 136, '#166534'], [62, 90, 116, '#1d4ed8'], [72, 68, 96, '#d93b2b'], [96, 46, 78, '#f5b82e']];
+        slabs.forEach(([x, y, w, c]) => svgEl('rect', { x, y, width: w, height: 19, fill: c, stroke: '#141414', 'stroke-width': 2.5 }, s));
+        break;
+      }
+      case 'air-flit': {
+        svgEl('rect', { x: 144, y: 0, width: 28, height: 50, fill: '#166534', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 144, y: 98, width: 28, height: 52, fill: '#166534', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('circle', { cx: 82, cy: 76, r: 12, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polygon', { points: '92,72 104,76 92,80', fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      default:
+        break;
+    }
+
+    return s;
+  }
+
   const filtersEl = document.getElementById('filters');
   const gridEl = document.getElementById('grid');
+  const countEl = document.getElementById('countLabel');
   const genres = ['전체', ...new Set(GAMES.map((g) => g.genre))];
   let activeGenre = '전체';
 
@@ -164,10 +376,11 @@
   function renderFilters() {
     filtersEl.textContent = '';
     for (const genre of genres) {
+      const count = genre === '전체' ? GAMES.length : GAMES.filter((g) => g.genre === genre).length;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'filter-btn';
-      btn.textContent = genre;
+      btn.textContent = `${genre} (${count})`;
       btn.setAttribute('aria-pressed', String(genre === activeGenre));
       btn.addEventListener('click', () => {
         activeGenre = genre;
@@ -181,46 +394,66 @@
   function renderGrid() {
     gridEl.textContent = '';
     const visible = activeGenre === '전체' ? GAMES : GAMES.filter((g) => g.genre === activeGenre);
-    for (const game of visible) {
+    countEl.textContent = `SHOWING ${visible.length} / ${GAMES.length}`;
+
+    visible.forEach((game) => {
+      const catalogIndex = GAMES.indexOf(game) + 1;
       const card = document.createElement('article');
       card.className = 'card';
+      card.setAttribute('data-genre', game.genre);
 
-      const top = document.createElement('div');
-      top.className = 'card-top';
+      const thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      thumb.appendChild(makeArt(game));
+
+      const num = document.createElement('span');
+      num.className = 'card-num';
+      num.textContent = `NO.${String(catalogIndex).padStart(2, '0')}`;
+      thumb.appendChild(num);
 
       const badge = document.createElement('span');
-      badge.className = 'badge';
+      badge.className = 'card-genre';
       badge.textContent = game.genre;
-      top.appendChild(badge);
+      thumb.appendChild(badge);
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'card-title-row';
 
       const title = document.createElement('h2');
       title.textContent = game.title;
+      titleRow.appendChild(title);
+
+      const bestVal = loadBest(game.bestKey);
+      if (bestVal !== null) {
+        const pill = document.createElement('span');
+        pill.className = 'best-pill';
+        pill.textContent = `${game.bestLabel} ${bestVal}`;
+        titleRow.appendChild(pill);
+      }
 
       const desc = document.createElement('p');
       desc.textContent = game.description;
 
-      const meta = document.createElement('div');
-      meta.className = 'meta';
-      const ctrl = document.createElement('span');
-      ctrl.textContent = game.controls;
-      meta.appendChild(ctrl);
+      const foot = document.createElement('div');
+      foot.className = 'card-foot';
 
-      const bestVal = loadBest(game.bestKey);
-      if (bestVal !== null) {
-        const best = document.createElement('span');
-        best.className = 'best';
-        best.textContent = `${game.bestLabel}: ${bestVal}`;
-        meta.appendChild(best);
-      }
+      const ctrl = document.createElement('span');
+      ctrl.className = 'ctrl-text';
+      ctrl.textContent = game.controls;
 
       const link = document.createElement('a');
       link.className = 'play-link';
       link.href = game.url;
-      link.textContent = '플레이';
+      link.textContent = 'PLAY →';
 
-      card.append(top, title, desc, meta, link);
+      foot.append(ctrl, link);
+      body.append(titleRow, desc, foot);
+      card.append(thumb, body);
       gridEl.appendChild(card);
-    }
+    });
   }
 
   renderFilters();
