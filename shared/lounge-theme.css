@@ -1,0 +1,152 @@
+/* 비밀 라운지 공통 테마: 에스프레소 갈색 + 브라스 노란색 */
+:root {
+  --lounge-bg: #241f1a;
+  --lounge-surface: #1f1b17;
+  --lounge-surface-alt: #2b241d;
+  --lounge-gold: #f6d57a;
+  --lounge-brass: #d4a644;
+  --lounge-text: #f5efe2;
+  --lounge-muted: #d7ccb8;
+  --lounge-shadow: #0d0b09;
+}
+
+body {
+  background-color: var(--lounge-bg) !important;
+  background-image: radial-gradient(rgba(246, 213, 122, 0.08) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+  color: var(--lounge-text) !important;
+}
+
+.hud {
+  border-bottom-color: var(--lounge-brass) !important;
+}
+
+.game-title,
+.stat .value,
+.pot-value,
+.rules h2,
+.rules h3,
+.notes h2,
+.seat-head h2 {
+  color: var(--lounge-gold) !important;
+}
+
+.label,
+.notice,
+.hint,
+.controls,
+.tally-note,
+.overlay .hint {
+  color: var(--lounge-muted) !important;
+}
+
+.back-link,
+.btn,
+button,
+kbd {
+  background: var(--lounge-surface-alt);
+  color: var(--lounge-gold);
+  border-color: var(--lounge-brass);
+  box-shadow: 2px 2px 0 var(--lounge-shadow);
+}
+
+.back-link:hover,
+.btn:hover:not(:disabled),
+button:hover:not(:disabled) {
+  background: var(--lounge-brass);
+  color: #141414;
+}
+
+.btn.primary,
+button.primary {
+  background: var(--lounge-brass);
+  color: #141414;
+  border-color: var(--lounge-gold);
+}
+
+.btn:disabled,
+button:disabled {
+  border-color: #5c4b2d;
+  background: #1a1612;
+  color: #7d7465;
+  box-shadow: none;
+}
+
+.board,
+.table,
+.notes section,
+.rules,
+.overlay,
+.message,
+.message.result,
+.desk,
+.seat,
+.pot,
+.payout-table,
+.paytable,
+.card-area {
+  background-color: var(--lounge-surface);
+  border-color: var(--lounge-brass);
+  color: var(--lounge-text);
+  box-shadow: 5px 5px 0 var(--lounge-shadow);
+}
+
+.message,
+.message-bar,
+.status-bar {
+  background: var(--lounge-surface-alt) !important;
+  color: var(--lounge-gold) !important;
+  border-color: var(--lounge-brass) !important;
+}
+
+.message.win {
+  background: var(--lounge-gold) !important;
+  color: #141414 !important;
+  border-color: var(--lounge-brass) !important;
+}
+
+.message.lose {
+  background: var(--lounge-surface-alt) !important;
+  color: #fca5a5 !important;
+  border-color: #7f1d1d !important;
+}
+
+.rank-cell,
+.tally > div,
+.tally-cell {
+  background: var(--lounge-surface-alt) !important;
+  color: var(--lounge-gold) !important;
+  border-color: #5c4b2d !important;
+}
+
+.controls {
+  border-top-color: #5c4b2d;
+}
+
+.rules table,
+.rules th,
+.rules td {
+  border-color: #5c4b2d;
+  color: var(--lounge-text);
+}
+
+.rules th {
+  background: var(--lounge-surface-alt);
+  color: var(--lounge-gold);
+}
+
+.side {
+  color: #141414;
+}
+
+/* 카드 앞면은 선명한 크림/잉크 가독성 유지 */
+.playing-card,
+.card-face {
+  color: #141414;
+}
+
+/* 칩 버튼은 원래 선명한 색상 유지 */
+.chip-btn,
+.chip {
+  color: #141414;
+}
