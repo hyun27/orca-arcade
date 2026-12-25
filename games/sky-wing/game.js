@@ -84,7 +84,7 @@
     bolts = [];
     const cols = 8;
     const rows = 4;
-    const palette = ['#ff6f91', '#ffc14d', '#5fd4c4', '#8fa8ff'];
+    const palette = ['#d93b2b', '#6d28d9', '#166534', '#1d4ed8'];
     const pts = [120, 80, 60, 40];
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
@@ -179,7 +179,7 @@
   function losePlayer() {
     lives -= 1;
     updateHud();
-    burst(player.x, PLAYER_Y, '#ffc14d', 28);
+    burst(player.x, PLAYER_Y, '#d93b2b', 28);
     sfx.playerHit();
     bolts = [];
     if (lives <= 0) {
@@ -301,11 +301,15 @@
   }
 
   function render() {
-    ctx.fillStyle = '#07090f';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = '#c9d6f5';
+    ctx.fillStyle = 'rgba(20, 20, 20, 0.22)';
     for (const s of stars) ctx.fillRect(s.x, s.y, s.size, s.size);
+
+    ctx.strokeStyle = '#141414';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 2;
 
     for (const f of foes) {
       ctx.save();
@@ -320,25 +324,27 @@
       ctx.lineTo(-15, -4);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = '#fff3d6';
+      ctx.stroke();
+      ctx.fillStyle = '#fffdf8';
       ctx.fillRect(-3, -3, 6, 6);
       ctx.restore();
     }
 
-    ctx.fillStyle = '#fff3d6';
+    ctx.fillStyle = '#141414';
     for (const s of shots) ctx.fillRect(s.x - 2, s.y - 8, 4, 14);
 
-    ctx.fillStyle = '#ff6f91';
+    ctx.fillStyle = '#d93b2b';
     for (const b of bolts) {
       ctx.beginPath();
       ctx.arc(b.x, b.y, 4, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
     }
 
     if (mode !== 'gameover' && !(player.shield > 0 && Math.floor(clock * 12) % 2)) {
       ctx.save();
       ctx.translate(player.x, PLAYER_Y);
-      ctx.fillStyle = '#5fd4c4';
+      ctx.fillStyle = '#f5b82e';
       ctx.beginPath();
       ctx.moveTo(0, -18);
       ctx.lineTo(18, 12);
@@ -347,7 +353,8 @@
       ctx.lineTo(-18, 12);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = '#ffc14d';
+      ctx.stroke();
+      ctx.fillStyle = '#141414';
       ctx.fillRect(-3, -6, 6, 10);
       ctx.restore();
     }

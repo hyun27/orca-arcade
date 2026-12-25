@@ -17,9 +17,9 @@
   const SHIP_R = 13;
 
   const ROCK_SIZES = {
-    3: { r: 44, speed: 68, score: 20, color: '#8fa8ff' },
-    2: { r: 26, speed: 108, score: 50, color: '#5fd4c4' },
-    1: { r: 14, speed: 155, score: 100, color: '#ff9f43' },
+    3: { r: 44, speed: 68, score: 20, color: '#1d4ed8' },
+    2: { r: 26, speed: 108, score: 50, color: '#166534' },
+    1: { r: 14, speed: 155, score: 100, color: '#d93b2b' },
   };
 
   const $ = (id) => document.getElementById(id);
@@ -265,7 +265,7 @@
         if (Math.hypot(ship.x - r.x, ship.y - r.y) < r.r + SHIP_R - 4) {
           lives -= 1;
           updateHud();
-          burst(ship.x, ship.y, '#ffc14d', 28, 220);
+          burst(ship.x, ship.y, '#d93b2b', 28, 220);
           sfx.hit();
           if (lives <= 0) {
             setMode('gameover');
@@ -292,10 +292,10 @@
   }
 
   function render() {
-    ctx.fillStyle = '#07090f';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = '#c9d6f5';
+    ctx.fillStyle = '#52504a';
     for (const s of stars) {
       ctx.globalAlpha = s.a;
       ctx.fillRect(s.x, s.y, s.r, s.r);
@@ -307,17 +307,19 @@
       ctx.save();
       ctx.translate(r.x, r.y);
       ctx.rotate(r.rot);
-      ctx.strokeStyle = r.color;
-      ctx.lineWidth = 2;
+      ctx.fillStyle = r.color;
+      ctx.strokeStyle = '#141414';
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
       r.shape.forEach((pt, i) => (i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)));
       ctx.closePath();
+      ctx.fill();
       ctx.stroke();
       ctx.restore();
     }
 
     // Shots
-    ctx.fillStyle = '#fff3d6';
+    ctx.fillStyle = '#141414';
     for (const s of shots) {
       ctx.beginPath();
       ctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2);
@@ -329,17 +331,19 @@
       ctx.save();
       ctx.translate(ship.x, ship.y);
       ctx.rotate(ship.angle);
-      ctx.strokeStyle = '#ffc14d';
-      ctx.lineWidth = 2;
+      ctx.fillStyle = '#f5b82e';
+      ctx.strokeStyle = '#141414';
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.moveTo(15, 0);
       ctx.lineTo(-11, 10);
       ctx.lineTo(-6, 0);
       ctx.lineTo(-11, -10);
       ctx.closePath();
+      ctx.fill();
       ctx.stroke();
       if (keys.thrust && mode === 'playing') {
-        ctx.strokeStyle = '#ff6f91';
+        ctx.strokeStyle = '#d93b2b';
         ctx.beginPath();
         ctx.moveTo(-9, 4);
         ctx.lineTo(-17 - Math.random() * 6, 0);

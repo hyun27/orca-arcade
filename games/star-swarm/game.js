@@ -26,9 +26,9 @@
   const DROP = 16;
 
   const DRONES = {
-    prism: { points: 50, color: '#ff6f91' },
-    rotor: { points: 30, color: '#5fd4c4' },
-    hauler: { points: 10, color: '#8fa8ff' },
+    prism: { points: 50, color: '#d93b2b' },
+    rotor: { points: 30, color: '#166534' },
+    hauler: { points: 10, color: '#1d4ed8' },
   };
 
   const CELL = 6;
@@ -337,7 +337,7 @@
       const distance = Math.hypot(cell.x - struck.x, cell.y - struck.y);
       return !(distance < CELL * 0.5 || (distance < CELL * 1.6 && Math.random() < 0.55));
     });
-    burst(struck.x + CELL / 2, struck.y + CELL / 2, '#d9a552', 5, 70);
+    burst(struck.x + CELL / 2, struck.y + CELL / 2, '#52504a', 5, 70);
     sfx.barrierHit();
     return true;
   }
@@ -374,7 +374,7 @@
   function losePlayer() {
     lives -= 1;
     updateHud();
-    burst(player.x + player.w / 2, player.y + player.h / 2, '#ffc14d', 34, 230);
+    burst(player.x + player.w / 2, player.y + player.h / 2, '#d93b2b', 34, 230);
     sfx.playerHit();
     bolts = [];
     if (lives <= 0) { endGame('Your last craft was lost.'); return; }
@@ -425,9 +425,10 @@
     points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
     ctx.closePath();
     ctx.fill();
+    ctx.stroke();
   }
 
-  const DARK = '#0a0d16';
+  const DARK = '#141414';
 
   // Each drone is drawn around its own centre inside a 32 x 24 box.
   const drawDrone = {
@@ -436,7 +437,7 @@
       const open = 2 + Math.sin(t * 4) * 1.5;
       polygon([[-open, -12], [-open, 12], [-13 - open, 0]]);
       polygon([[open, -12], [open, 12], [13 + open, 0]]);
-      ctx.fillStyle = '#fff3d6';
+      ctx.fillStyle = DARK;
       ctx.fillRect(-1.5, -5, 3, 10);
     },
     // Ring hub with three swept blades that spin.
@@ -451,6 +452,7 @@
       ctx.beginPath();
       ctx.arc(0, 0, 6, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
       ctx.fillStyle = DARK;
       ctx.beginPath();
       ctx.arc(0, 0, 3, 0, Math.PI * 2);
@@ -464,7 +466,7 @@
       ctx.fillRect(6, 6, 5, flame);
       ctx.fillStyle = DARK;
       ctx.fillRect(-9, -4, 18, 4);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#fffdf8';
       ctx.fillRect(-2 + Math.sin(t * 2.5) * 6, -4, 4, 4);
     },
   };
@@ -473,28 +475,32 @@
     if (player.shield > 0 && Math.floor(clock * 10) % 2) return;
     ctx.save();
     ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
-    ctx.fillStyle = '#ffc14d';
+    ctx.fillStyle = '#f5b82e';
     polygon([[0, -13], [5, 0], [20, 11], [6, 8], [-6, 8], [-20, 11], [-5, 0]]);
     ctx.fillStyle = DARK;
     polygon([[0, -5], [3, 3], [-3, 3]]);
-    ctx.fillStyle = '#ff7a45';
+    ctx.fillStyle = '#d93b2b';
     ctx.fillRect(-3, 9, 6, 3 + Math.abs(Math.sin(clock * 18)) * 4);
     ctx.restore();
   }
 
   function render() {
-    ctx.fillStyle = '#07090f';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle = '#c9d6f5';
+    ctx.fillStyle = 'rgba(20, 20, 20, 0.4)';
     for (const s of stars) {
       ctx.globalAlpha = s.alpha;
       ctx.fillRect(s.x, s.y, s.size, s.size);
     }
     ctx.globalAlpha = 1;
 
+    ctx.strokeStyle = DARK;
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 1.5;
+
     for (const cell of barriers) {
-      ctx.fillStyle = cell.row < 2 ? '#e6b765' : cell.row < 5 ? '#c08d45' : '#93682f';
+      ctx.fillStyle = cell.row < 2 ? '#141414' : cell.row < 5 ? '#52504a' : '#8c8577';
       ctx.fillRect(cell.x, cell.y, CELL - 1, CELL - 1);
     }
 
@@ -506,7 +512,7 @@
       ctx.restore();
     }
 
-    ctx.fillStyle = '#fff3d6';
+    ctx.fillStyle = DARK;
     for (const s of shots) ctx.fillRect(s.x, s.y, s.w, s.h);
     for (const b of bolts) {
       const x = b.x + b.w / 2;
@@ -523,11 +529,11 @@
     }
     ctx.globalAlpha = 1;
 
-    ctx.fillStyle = '#26304a';
+    ctx.fillStyle = DARK;
     ctx.fillRect(MARGIN, 580, W - MARGIN * 2, 2);
 
     if (waveDelay > 0) {
-      ctx.fillStyle = '#e8edf7';
+      ctx.fillStyle = DARK;
       ctx.font = '700 30px ui-monospace, Consolas, Menlo, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`Wave ${wave} cleared`, W / 2, 260);

@@ -184,13 +184,13 @@ function kickTable(...pairs) {
 }
 
 const PIECES = {
-  I: { color: '#35d0e6', shape: ['....', 'XXXX', '....', '....'] },
-  O: { color: '#f5cf3d', shape: ['XX', 'XX'] },
-  T: { color: '#b06bf0', shape: ['.X.', 'XXX', '...'] },
-  S: { color: '#55d176', shape: ['.XX', 'XX.', '...'] },
-  Z: { color: '#f2596b', shape: ['XX.', '.XX', '...'] },
-  J: { color: '#4f7df5', shape: ['X..', 'XXX', '...'] },
-  L: { color: '#f79a3e', shape: ['..X', 'XXX', '...'] },
+  I: { color: '#0e9aa7', shape: ['....', 'XXXX', '....', '....'] },
+  O: { color: '#f5b82e', shape: ['XX', 'XX'] },
+  T: { color: '#6d28d9', shape: ['.X.', 'XXX', '...'] },
+  S: { color: '#166534', shape: ['.XX', 'XX.', '...'] },
+  Z: { color: '#d93b2b', shape: ['XX.', '.XX', '...'] },
+  J: { color: '#1d4ed8', shape: ['X..', 'XXX', '...'] },
+  L: { color: '#ee7d22', shape: ['..X', 'XXX', '...'] },
 };
 
 // ---------- DOM ----------
@@ -516,16 +516,17 @@ function scoreLock(cleared, spin) {
 function drawCell(ctx, x, y, size, color) {
   ctx.fillStyle = color;
   ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
-  ctx.fillStyle = 'rgb(255 255 255 / .22)';
-  ctx.fillRect(x + 1, y + 1, size - 2, 3);
+  ctx.strokeStyle = '#141414';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x + 1.5, y + 1.5, size - 3, size - 3);
 }
 
 function drawBoard() {
   const ctx = boardCtx;
-  ctx.fillStyle = '#12141c';
+  ctx.fillStyle = '#fffdf8';
   ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
 
-  ctx.strokeStyle = '#1e222e';
+  ctx.strokeStyle = 'rgba(20, 20, 20, 0.08)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (let x = 1; x < COLS; x++) { ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, ROWS * CELL); }
@@ -538,13 +539,15 @@ function drawBoard() {
   if (!piece || state === 'over') return;
 
   const { color } = PIECES[piece.type];
-  ctx.strokeStyle = color;
+  ctx.strokeStyle = '#52504a';
   ctx.lineWidth = 2;
-  ctx.globalAlpha = 0.55;
+  ctx.fillStyle = color;
   for (const [x, y] of cellsOf(piece.shape, piece.x, ghostY())) {
+    ctx.globalAlpha = 0.22;
+    ctx.fillRect(x * CELL + 3, y * CELL + 3, CELL - 6, CELL - 6);
+    ctx.globalAlpha = 1;
     ctx.strokeRect(x * CELL + 3, y * CELL + 3, CELL - 6, CELL - 6);
   }
-  ctx.globalAlpha = 1;
   for (const [x, y] of cellsOf(piece.shape, piece.x, piece.y)) {
     drawCell(ctx, x * CELL, y * CELL, CELL, color);
   }

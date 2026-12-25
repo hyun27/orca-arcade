@@ -120,9 +120,9 @@ button:disabled { opacity: 0.45; cursor: default; }
   box-shadow: 4px 4px 0 var(--ink);
 }
 .p0 { --tint: #fbe9bd; --solid: #f5b82e; --lit-text: #141414; }
-.p1 { --tint: #cfe6e0; --solid: #0f766e; --lit-text: #fffdf8; }
-.p2 { --tint: #f6d3d6; --solid: #d62f55; --lit-text: #fffdf8; }
-.p3 { --tint: #d5dbf5; --solid: #3743b8; --lit-text: #fffdf8; }
+.p1 { --tint: #cfe3d4; --solid: #166534; --lit-text: #fffdf8; }
+.p2 { --tint: #f7d3cc; --solid: #d93b2b; --lit-text: #fffdf8; }
+.p3 { --tint: #d3defa; --solid: #1d4ed8; --lit-text: #fffdf8; }
 .pad,
 .pad:hover:not(:disabled) { background: var(--tint); }
 .pad:hover:not(:disabled) { box-shadow: 5px 5px 0 var(--ink); }

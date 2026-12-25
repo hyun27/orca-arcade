@@ -186,40 +186,56 @@
     gates = gates.filter((g) => g.x + GATE_W > -20);
   }
 
+  // Flat forest block with its ink border kept inside the solid area.
+  function gateBox(x, y, w, h) {
+    ctx.fillStyle = '#166534';
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(x + 1.25, y + 1.25, w - 2.5, h - 2.5);
+  }
+
   function render() {
-    ctx.fillStyle = '#07090f';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(20, 20, 20, 0.14)';
+    for (let y = 20; y < H; y += 20) {
+      for (let x = 20; x < W; x += 20) ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+    }
 
     // Subtle drifting bars
-    ctx.fillStyle = 'rgba(143, 168, 255, 0.08)';
+    ctx.fillStyle = 'rgba(20, 20, 20, 0.12)';
     for (const c of clouds) ctx.fillRect(c.x, c.y, c.w, 10);
 
     // Gates
     for (const g of gates) {
-      ctx.fillStyle = '#26304a';
-      ctx.fillRect(g.x, 0, GATE_W, g.topH);
-      ctx.fillRect(g.x, g.topH + g.gap, GATE_W, H - (g.topH + g.gap));
-      ctx.fillStyle = '#5fd4c4';
-      ctx.fillRect(g.x - 4, g.topH - 12, GATE_W + 8, 12);
-      ctx.fillRect(g.x - 4, g.topH + g.gap, GATE_W + 8, 12);
+      gateBox(g.x, -4, GATE_W, g.topH + 4);
+      gateBox(g.x, g.topH + g.gap, GATE_W, H + 4 - (g.topH + g.gap));
+      gateBox(g.x - 4, g.topH - 12, GATE_W + 8, 12);
+      gateBox(g.x - 4, g.topH + g.gap, GATE_W + 8, 12);
     }
 
     // Flyer
     ctx.save();
     ctx.translate(BIRD_X, birdY);
     ctx.rotate(Math.max(-0.55, Math.min(0.85, birdVy / 520)));
-    ctx.fillStyle = '#ffc14d';
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 2;
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = '#f5b82e';
     ctx.beginPath();
     ctx.arc(0, 0, BIRD_R, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#ff6f91';
+    ctx.stroke();
+    ctx.fillStyle = '#d93b2b';
     ctx.beginPath();
     ctx.moveTo(10, -4);
     ctx.lineTo(20, 0);
     ctx.lineTo(10, 4);
     ctx.closePath();
     ctx.fill();
-    ctx.fillStyle = '#07090f';
+    ctx.stroke();
+    ctx.fillStyle = '#141414';
     ctx.beginPath();
     ctx.arc(5, -4, 3, 0, Math.PI * 2);
     ctx.fill();

@@ -250,7 +250,7 @@
     const clear = Math.abs(centre(seg.c) - player.x) > CELL || Math.abs(centre(seg.r) - player.y) > CELL;
     if (inField(seg.c, seg.r) && clear) pods.set(keyOf(seg.c, seg.r), POD_HP);
     addScore(i === 0 ? 100 : 20);
-    burst(x, y, i === 0 ? '#ffc14d' : '#5fd4c4', 12);
+    burst(x, y, i === 0 ? '#d93b2b' : '#166534', 12);
     if (parts.length === 2) sfx.split();
     else sfx.segment();
   }
@@ -273,7 +273,7 @@
     } else {
       pods.delete(key);
       addScore(5);
-      burst(centre(c), centre(r), '#b58cff', 8);
+      burst(centre(c), centre(r), '#6d28d9', 8);
       sfx.podGone();
     }
     return true;
@@ -289,7 +289,7 @@
   function losePlayer() {
     lives -= 1;
     updateHud();
-    burst(player.x, player.y, '#ffc14d', 30);
+    burst(player.x, player.y, '#d93b2b', 30);
     sfx.lost();
     shots = [];
     phase = 'dying';
@@ -430,7 +430,7 @@
     const x = centre(c);
     const y = centre(r);
     const size = 5 + hp * 2;
-    ctx.fillStyle = ['#5a4a80', '#8468bd', '#b58cff'][hp - 1];
+    ctx.fillStyle = ['#d9c8f7', '#a57bea', '#6d28d9'][hp - 1];
     ctx.beginPath();
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * Math.PI * 2 + (c * 7 + r * 3) % 6;
@@ -438,7 +438,10 @@
     }
     ctx.closePath();
     ctx.fill();
-    ctx.fillStyle = '#07090f';
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#141414';
+    ctx.stroke();
+    ctx.fillStyle = '#141414';
     ctx.beginPath();
     ctx.arc(x, y, size * 0.4, 0, Math.PI * 2);
     ctx.fill();
@@ -449,18 +452,19 @@
       const s = cr.segs[i];
       const { x, y } = segPos(cr, s);
       const wiggle = Math.sin(clock * 18 + i) * 3;
-      ctx.strokeStyle = '#2f8a7e';
+      ctx.strokeStyle = '#141414';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(x + wiggle, y - 13);
       ctx.lineTo(x - wiggle, y + 13);
       ctx.stroke();
-      ctx.fillStyle = i === 0 ? '#ff7a59' : i % 2 ? '#5fd4c4' : '#46b3a5';
+      ctx.fillStyle = i === 0 ? '#d93b2b' : i % 2 ? '#166534' : '#3f9a5f';
       ctx.beginPath();
       ctx.roundRect(x - 11, y - 9, 22, 18, 7);
       ctx.fill();
+      ctx.stroke();
       if (i === 0) {
-        ctx.fillStyle = '#fff3d6';
+        ctx.fillStyle = '#fffdf8';
         ctx.fillRect(x + s.dx * 5 - 2, y - 6, 4, 4);
         ctx.fillRect(x + s.dx * 5 - 2, y + 2, 4, 4);
       }
@@ -468,24 +472,28 @@
   }
 
   function render() {
-    ctx.fillStyle = '#07090f';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#0e131f';
+    ctx.fillStyle = '#efe8d8';
     ctx.fillRect(0, ZONE_ROW * CELL, W, H - ZONE_ROW * CELL);
-    ctx.fillStyle = '#26304a';
-    ctx.fillRect(0, ZONE_ROW * CELL, W, 1);
+    ctx.fillStyle = 'rgba(20, 20, 20, 0.14)';
+    for (let y = CELL; y < H; y += CELL) {
+      for (let x = CELL; x < W; x += CELL) ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+    }
+    ctx.fillStyle = '#141414';
+    ctx.fillRect(0, ZONE_ROW * CELL, W, 2);
 
     for (const [key, hp] of pods) drawPod(key % COLS, Math.floor(key / COLS), hp);
     for (const cr of crawlers) drawCrawler(cr);
 
-    ctx.fillStyle = '#fff3d6';
+    ctx.fillStyle = '#141414';
     for (const s of shots) ctx.fillRect(s.x - 2, s.y - 7, 4, 13);
 
     const visible = phase !== 'dying' && mode !== 'gameover';
     if (visible && !(player.shield > 0 && Math.floor(clock * 12) % 2)) {
       ctx.save();
       ctx.translate(player.x, player.y);
-      ctx.fillStyle = '#ffc14d';
+      ctx.fillStyle = '#f5b82e';
       ctx.beginPath();
       ctx.moveTo(0, -14);
       ctx.lineTo(5, -3);
@@ -496,7 +504,11 @@
       ctx.lineTo(-5, -3);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = '#07090f';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#141414';
+      ctx.stroke();
+      ctx.fillStyle = '#141414';
       ctx.fillRect(-3, 1, 6, 6);
       ctx.restore();
     }
@@ -504,8 +516,12 @@
     drawParticles();
     if (mode === 'playing' && phase === 'clear') {
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffc14d';
+      ctx.fillStyle = '#141414';
+      ctx.strokeStyle = '#fffdf8';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 6;
       ctx.font = '700 24px ui-monospace, Consolas, Menlo, monospace';
+      ctx.strokeText(`WAVE ${stage + 1}`, W / 2, H / 2);
       ctx.fillText(`WAVE ${stage + 1}`, W / 2, H / 2);
     }
   }

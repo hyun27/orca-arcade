@@ -239,11 +239,11 @@
   }
 
   function render() {
-    ctx.fillStyle = '#07090f';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
 
     // Grid
-    ctx.strokeStyle = 'rgba(38, 48, 74, 0.35)';
+    ctx.strokeStyle = 'rgba(20, 20, 20, 0.08)';
     ctx.lineWidth = 1;
     for (let x = 0; x <= COLS; x++) {
       ctx.beginPath(); ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, H); ctx.stroke();
@@ -253,16 +253,20 @@
     }
 
     // Wall accent
-    ctx.strokeStyle = wrapWalls ? '#5fd4c4' : '#ff6f91';
+    ctx.strokeStyle = wrapWalls ? '#166534' : '#d93b2b';
     ctx.lineWidth = 3;
     ctx.strokeRect(1.5, 1.5, W - 3, H - 3);
+
+    // Ink outline shared by every piece
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 2;
 
     // Food shard
     if (food) {
       const cx = food.x * CELL + CELL / 2;
       const cy = food.y * CELL + CELL / 2;
       const r = 8 + Math.sin(clock * 7) * 1.5;
-      ctx.fillStyle = '#ff6f91';
+      ctx.fillStyle = '#d93b2b';
       ctx.beginPath();
       ctx.moveTo(cx, cy - r);
       ctx.lineTo(cx + r, cy);
@@ -270,6 +274,7 @@
       ctx.lineTo(cx - r, cy);
       ctx.closePath();
       ctx.fill();
+      ctx.stroke();
     }
 
     // Bonus golden core
@@ -277,11 +282,12 @@
       const cx = bonus.x * CELL + CELL / 2;
       const cy = bonus.y * CELL + CELL / 2;
       const pulse = 9 + Math.sin(clock * 14) * 2;
-      ctx.fillStyle = '#ffc14d';
+      ctx.fillStyle = '#f5b82e';
       ctx.beginPath();
       ctx.arc(cx, cy, pulse, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#07090f';
+      ctx.stroke();
+      ctx.fillStyle = '#141414';
       ctx.font = '700 10px ui-monospace, Consolas, Menlo, monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -291,8 +297,9 @@
     // Snake
     snake.forEach((seg, i) => {
       const pad = i === 0 ? 2 : 3;
-      ctx.fillStyle = i === 0 ? '#ffc14d' : `rgba(95, 212, 196, ${Math.max(0.42, 1 - i * 0.02)})`;
+      ctx.fillStyle = i === 0 ? '#f5b82e' : '#166534';
       ctx.fillRect(seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2);
+      ctx.strokeRect(seg.x * CELL + pad + 1, seg.y * CELL + pad + 1, CELL - pad * 2 - 2, CELL - pad * 2 - 2);
     });
   }
 

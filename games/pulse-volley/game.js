@@ -234,15 +234,15 @@
   }
 
   function render() {
-    ctx.fillStyle = '#07090f';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
 
     // Center dashed net
-    ctx.fillStyle = '#26304a';
+    ctx.fillStyle = '#8c8577';
     for (let y = 14; y < H - 14; y += 26) ctx.fillRect(W / 2 - 2, y, 4, 14);
 
     // Big background score
-    ctx.fillStyle = 'rgba(232, 237, 247, 0.08)';
+    ctx.fillStyle = 'rgba(20, 20, 20, 0.1)';
     ctx.font = '700 120px ui-monospace, Consolas, Menlo, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -250,13 +250,17 @@
     ctx.fillText(String(p2Score), W * 0.75, H * 0.5);
 
     // Paddles
-    ctx.fillStyle = '#ffc14d';
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 2.5;
+    ctx.fillStyle = '#f5b82e';
     ctx.fillRect(p1.x, p1.y, PADDLE_W, PADDLE_H);
-    ctx.fillStyle = '#5fd4c4';
+    ctx.strokeRect(p1.x + 1.25, p1.y + 1.25, PADDLE_W - 2.5, PADDLE_H - 2.5);
+    ctx.fillStyle = '#1d4ed8';
     ctx.fillRect(p2.x, p2.y, PADDLE_W, PADDLE_H);
+    ctx.strokeRect(p2.x + 1.25, p2.y + 1.25, PADDLE_W - 2.5, PADDLE_H - 2.5);
 
     // Ball
-    ctx.fillStyle = serveTimer > 0 ? '#ff6f91' : '#fff3d6';
+    ctx.fillStyle = serveTimer > 0 ? '#d93b2b' : '#141414';
     ctx.beginPath();
     ctx.arc(ball.x, ball.y, BALL_R, 0, Math.PI * 2);
     ctx.fill();

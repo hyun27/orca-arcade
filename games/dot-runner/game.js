@@ -56,10 +56,10 @@
 
   // Each chaser picks targets differently; see chooseTarget().
   const CHASERS = [
-    { ai: 'hunter', color: '#ff7a59', denX: 14, release: 0, corner: { c: 27, r: 1 } },
-    { ai: 'ambusher', color: '#b58cff', denX: 12, release: 2, corner: { c: 1, r: 1 } },
-    { ai: 'flanker', color: '#9be564', denX: 16, release: 5, corner: { c: 27, r: 19 } },
-    { ai: 'drifter', color: '#f3a6d0', denX: 14, release: 9, corner: { c: 1, r: 19 } },
+    { ai: 'hunter', color: '#d93b2b', denX: 14, release: 0, corner: { c: 27, r: 1 } },
+    { ai: 'ambusher', color: '#6d28d9', denX: 12, release: 2, corner: { c: 1, r: 1 } },
+    { ai: 'flanker', color: '#166534', denX: 16, release: 5, corner: { c: 27, r: 19 } },
+    { ai: 'drifter', color: '#141414', denX: 14, release: 9, corner: { c: 1, r: 19 } },
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -439,7 +439,7 @@
         addScore(pts);
         ch.scared = false;
         popups.push({ x: toX(ch.x), y: toY(ch.y), text: String(pts), life: 0.9 });
-        burst(toX(ch.x), toY(ch.y), '#8fb8ff', 14);
+        burst(toX(ch.x), toY(ch.y), '#1d4ed8', 14);
         sfx.capture();
         freeze = 0.25;
         if (ch.state === 'roam') {
@@ -454,7 +454,7 @@
         updateHud();
         phase = 'dying';
         phaseTime = 1.2;
-        burst(toX(player.x), toY(player.y), '#ffc14d', 26);
+        burst(toX(player.x), toY(player.y), '#d93b2b', 26);
         sfx.caught();
         return;
       }
@@ -596,16 +596,19 @@
       ctx.rotate(Math.atan2(player.face.y, player.face.x) + (1 - size) * 9);
       ctx.scale(size, size);
       const stride = player.dir && phase === 'run' ? Math.sin(clock * 22) * 3 : 0;
-      ctx.fillStyle = '#c98a1c';
+      ctx.fillStyle = '#141414';
       ctx.fillRect(-7 + stride, -12, 7, 4);
       ctx.fillRect(-7 - stride, 8, 7, 4);
-      ctx.fillStyle = '#ffc14d';
+      ctx.fillStyle = '#f5b82e';
       ctx.beginPath();
       ctx.roundRect(-10, -9, 20, 18, 6);
       ctx.fill();
-      ctx.fillStyle = '#07090f';
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#141414';
+      ctx.stroke();
+      ctx.fillStyle = '#141414';
       ctx.fillRect(2, -6, 5, 12);
-      ctx.fillStyle = '#5fd4c4';
+      ctx.fillStyle = '#fffdf8';
       ctx.fillRect(3, -5, 3, 10);
     });
   }
@@ -622,28 +625,31 @@
     drawWrapped(ch.x, ch.y, () => {
       if (!gone) {
         const flash = ch.scared && fright < 2 && Math.floor(fright * 7) % 2 === 0;
-        ctx.fillStyle = ch.scared ? (flash ? '#e8edf7' : '#3d66e0') : ch.color;
+        ctx.fillStyle = ch.scared ? (flash ? '#fffdf8' : '#1d4ed8') : ch.color;
         ctx.beginPath();
         for (const [x, y] of SHAPES[ch.ai]) ctx.lineTo(x, y);
         ctx.closePath();
         ctx.fill();
         ctx.lineJoin = 'round';
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = ctx.fillStyle;
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#141414';
         ctx.stroke();
       }
       const look = ch.dir || DIRS.up;
       for (const side of [-4, 4]) {
-        ctx.fillStyle = '#f5f8ff';
+        ctx.fillStyle = '#fffdf8';
         ctx.fillRect(side - 3, -2, 6, 7);
-        ctx.fillStyle = '#07090f';
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#141414';
+        ctx.strokeRect(side - 3, -2, 6, 7);
+        ctx.fillStyle = '#141414';
         ctx.fillRect(side - 1.5 + look.x * 1.5, look.y * 1.5, 3, 3);
       }
     });
   }
 
   function render() {
-    ctx.fillStyle = '#07090f';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
 
     ctx.save();
@@ -651,23 +657,26 @@
     ctx.rect(OX, OY, COLS * TILE, ROWS * TILE);
     ctx.clip();
 
-    ctx.fillStyle = '#0e131f';
+    ctx.fillStyle = '#d3defa';
     ctx.fill(wallFill);
     const blink = phase === 'clear' && Math.floor(phaseTime * 6) % 2 === 0;
-    ctx.strokeStyle = blink ? '#ffc14d' : '#3a5a8c';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = blink ? '#d93b2b' : '#1d4ed8';
+    ctx.lineWidth = 3;
     ctx.lineCap = 'round';
     ctx.stroke(wallEdge);
-    ctx.fillStyle = '#5fd4c4';
+    ctx.fillStyle = '#166534';
     ctx.fillRect(toX(14) - TILE / 2, toY(8) - 2, TILE, 4);
 
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 2;
     for (const [key, kind] of dots) {
       const x = toX(key % COLS);
       const y = toY(Math.floor(key / COLS));
-      ctx.fillStyle = kind === 'o' ? '#5fd4c4' : '#d9c9a0';
+      ctx.fillStyle = kind === 'o' ? '#f5b82e' : '#141414';
       ctx.beginPath();
       ctx.arc(x, y, kind === 'o' ? 7 + Math.sin(clock * 6) * 1.5 : 2.5, 0, Math.PI * 2);
       ctx.fill();
+      if (kind === 'o') ctx.stroke();
     }
 
     if (phase !== 'clear') for (const ch of chasers) drawChaser(ch);
@@ -677,12 +686,17 @@
     drawParticles();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#ffc14d';
+    // Ink text with a paper halo so it stays readable over walls.
+    const label = (text, x, y) => { ctx.strokeText(text, x, y); ctx.fillText(text, x, y); };
+    ctx.fillStyle = '#141414';
+    ctx.strokeStyle = '#fffdf8';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 5;
     ctx.font = '700 15px ui-monospace, Consolas, Menlo, monospace';
-    for (const p of popups) ctx.fillText(p.text, p.x, p.y);
+    for (const p of popups) label(p.text, p.x, p.y);
     if (mode === 'playing' && phase === 'ready') {
       ctx.font = '700 20px ui-monospace, Consolas, Menlo, monospace';
-      ctx.fillText('READY', toX(14), toY(13));
+      label('READY', toX(14), toY(13));
     }
   }
 

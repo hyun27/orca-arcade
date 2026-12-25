@@ -72,17 +72,17 @@
 
     lanes = [
       // River logs (rows 1..5)
-      { row: 1, kind: 'river', speed: 85 * mult, color: '#9c6b3b', items: makeItems(3, 130, 140, 0) },
-      { row: 2, kind: 'river', speed: -105 * mult, color: '#875a30', items: makeItems(3, 110, 155, 70) },
-      { row: 3, kind: 'river', speed: 120 * mult, color: '#9c6b3b', items: makeItems(2, 175, 220, 20) },
-      { row: 4, kind: 'river', speed: -78 * mult, color: '#875a30', items: makeItems(3, 125, 145, 90) },
-      { row: 5, kind: 'river', speed: 95 * mult, color: '#9c6b3b', items: makeItems(3, 115, 150, 40) },
+      { row: 1, kind: 'river', speed: 85 * mult, color: '#d97706', items: makeItems(3, 130, 140, 0) },
+      { row: 2, kind: 'river', speed: -105 * mult, color: '#b45309', items: makeItems(3, 110, 155, 70) },
+      { row: 3, kind: 'river', speed: 120 * mult, color: '#d97706', items: makeItems(2, 175, 220, 20) },
+      { row: 4, kind: 'river', speed: -78 * mult, color: '#b45309', items: makeItems(3, 125, 145, 90) },
+      { row: 5, kind: 'river', speed: 95 * mult, color: '#d97706', items: makeItems(3, 115, 150, 40) },
       // Road vehicles (rows 7..11)
-      { row: 7, kind: 'road', speed: -155 * mult, color: '#ff6f91', items: makeItems(3, 72, 200, 10) },
-      { row: 8, kind: 'road', speed: 190 * mult, color: '#ffc14d', items: makeItems(2, 86, 300, 80) },
-      { row: 9, kind: 'road', speed: -120 * mult, color: '#8fa8ff', items: makeItems(3, 66, 210, 140) },
-      { row: 10, kind: 'road', speed: 145 * mult, color: '#a78bfa', items: makeItems(3, 64, 215, 40) },
-      { row: 11, kind: 'road', speed: -105 * mult, color: '#ff9f43', items: makeItems(3, 76, 195, 110) },
+      { row: 7, kind: 'road', speed: -155 * mult, color: '#d93b2b', items: makeItems(3, 72, 200, 10) },
+      { row: 8, kind: 'road', speed: 190 * mult, color: '#166534', items: makeItems(2, 86, 300, 80) },
+      { row: 9, kind: 'road', speed: -120 * mult, color: '#1d4ed8', items: makeItems(3, 66, 210, 140) },
+      { row: 10, kind: 'road', speed: 145 * mult, color: '#6d28d9', items: makeItems(3, 64, 215, 40) },
+      { row: 11, kind: 'road', speed: -105 * mult, color: '#d93b2b', items: makeItems(3, 76, 195, 110) },
     ];
   }
 
@@ -223,19 +223,25 @@
 
   function render() {
     // Zones
-    ctx.fillStyle = '#14332a';
+    ctx.fillStyle = '#84a955';
     ctx.fillRect(0, 0, W, CELL); // goal row
-    ctx.fillStyle = '#0e223d';
+    ctx.fillStyle = '#2563eb';
     ctx.fillRect(0, CELL, W, CELL * 5); // river
-    ctx.fillStyle = '#182436';
+    ctx.fillStyle = '#a3b86c';
     ctx.fillRect(0, CELL * 6, W, CELL); // median
-    ctx.fillStyle = '#141722';
+    ctx.fillStyle = '#d8d2c5';
     ctx.fillRect(0, CELL * 7, W, CELL * 5); // road
-    ctx.fillStyle = '#182436';
+    ctx.fillStyle = '#a3b86c';
     ctx.fillRect(0, CELL * 12, W, CELL); // start
 
+    // Ink edges between zones
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 2;
+    for (const r of [1, 6, 7, 12]) {
+      ctx.beginPath(); ctx.moveTo(0, r * CELL); ctx.lineTo(W, r * CELL); ctx.stroke();
+    }
+
     // Road lane dividers
-    ctx.strokeStyle = 'rgba(232, 237, 247, 0.16)';
     ctx.setLineDash([14, 16]);
     for (let r = 8; r <= 11; r++) {
       ctx.beginPath(); ctx.moveTo(0, r * CELL); ctx.lineTo(W, r * CELL); ctx.stroke();
@@ -243,9 +249,10 @@
     ctx.setLineDash([]);
 
     // Goal markers
-    ctx.fillStyle = 'rgba(95, 212, 196, 0.25)';
+    ctx.fillStyle = '#166534';
     for (let c = 1; c < COLS; c += 3) {
       ctx.fillRect(c * CELL + 6, 6, CELL * 2 - 12, CELL - 12);
+      ctx.strokeRect(c * CELL + 7, 7, CELL * 2 - 14, CELL - 14);
     }
 
     // Logs and vehicles
@@ -255,8 +262,9 @@
         const h = CELL - (lane.kind === 'river' ? 14 : 16);
         ctx.fillStyle = lane.color;
         ctx.fillRect(item.x, y, item.w, h);
+        ctx.strokeRect(item.x + 1, y + 1, item.w - 2, h - 2);
         if (lane.kind === 'road') {
-          ctx.fillStyle = '#07090f';
+          ctx.fillStyle = '#fffdf8';
           const wx = lane.speed > 0 ? item.x + item.w - 16 : item.x + 8;
           ctx.fillRect(wx, y + 4, 8, h - 8);
         }
@@ -266,11 +274,13 @@
     // Player hopper
     const cx = player.x + CELL / 2;
     const cy = player.y + CELL / 2;
-    ctx.fillStyle = '#5fd4c4';
+    ctx.fillStyle = '#f5b82e';
+    ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.arc(cx, cy, 14, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#ffc14d';
+    ctx.stroke();
+    ctx.fillStyle = '#141414';
     ctx.beginPath();
     ctx.arc(cx - 5, cy - 5, 3, 0, Math.PI * 2);
     ctx.arc(cx + 5, cy - 5, 3, 0, Math.PI * 2);

@@ -12,7 +12,7 @@
   const SHOOTER_X = W / 2;
   const SHOOTER_Y = H - 54;
   const ORB_SPEED = 690;
-  const COLORS = ['#ff6f91', '#5fd4c4', '#ffc14d', '#8fa8ff', '#a78bfa'];
+  const COLORS = ['#d93b2b', '#166534', '#f5b82e', '#1d4ed8', '#6d28d9'];
 
   const BEST_KEY = 'orcaArcade.orbPop.best';
   const MUTE_KEY = 'orcaArcade.muted';
@@ -352,8 +352,11 @@
     const color = COLORS[colorIdx];
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.arc(x, y, R - 1.5, 0, Math.PI * 2);
+    ctx.arc(x, y, R - 2, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 2;
+    ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.35)';
     ctx.beginPath();
     ctx.arc(x - 6, y - 6, 5, 0, Math.PI * 2);
@@ -361,16 +364,16 @@
   }
 
   function render() {
-    ctx.fillStyle = '#07090f';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
 
     // Side rails
-    ctx.strokeStyle = '#26304a';
+    ctx.strokeStyle = '#141414';
     ctx.lineWidth = 2;
     ctx.strokeRect(16, 16, W - 32, H - 32);
 
     // Danger line
-    ctx.strokeStyle = 'rgba(255, 111, 145, 0.45)';
+    ctx.strokeStyle = '#d93b2b';
     ctx.setLineDash([8, 8]);
     ctx.beginPath();
     ctx.moveTo(18, DANGER_Y);
@@ -393,7 +396,7 @@
       let y = SHOOTER_Y;
       let dx = Math.cos(aimAngle);
       let dy = Math.sin(aimAngle);
-      ctx.fillStyle = 'rgba(232, 237, 247, 0.45)';
+      ctx.fillStyle = '#141414';
       for (let i = 0; i < 24; i++) {
         x += dx * 18;
         y += dy * 18;
@@ -408,7 +411,7 @@
 
     // Shooter orbs
     drawOrb(SHOOTER_X, SHOOTER_Y, currentColor);
-    ctx.fillStyle = '#94a1bd';
+    ctx.fillStyle = '#141414';
     ctx.font = '700 11px ui-monospace, Consolas, Menlo, monospace';
     ctx.textAlign = 'center';
     ctx.fillText('NEXT', SHOOTER_X - 78, SHOOTER_Y + 30);
@@ -418,6 +421,8 @@
 
     for (const p of particles) {
       ctx.globalAlpha = Math.max(0, p.life / p.max);
+      ctx.fillStyle = '#141414';
+      ctx.fillRect(p.x - p.size / 2 - 1, p.y - p.size / 2 - 1, p.size + 2, p.size + 2);
       ctx.fillStyle = p.color;
       ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
     }

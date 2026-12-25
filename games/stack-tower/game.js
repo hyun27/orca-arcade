@@ -7,7 +7,7 @@
   const SLAB_H = 28;
   const BASE_W = 240;
   const PERFECT_TOL = 5;
-  const COLORS = ['#5fd4c4', '#8fa8ff', '#a78bfa', '#ff6f91', '#ff9f43', '#ffc14d'];
+  const COLORS = ['#166534', '#1d4ed8', '#6d28d9', '#d93b2b', '#ee7d22', '#f5b82e'];
   const BEST_KEY = 'orcaArcade.stackTower.best';
   const MUTE_KEY = 'orcaArcade.muted';
 
@@ -199,37 +199,35 @@
     debris = debris.filter((d) => d.y - camY < H + 80);
   }
 
+  function drawSlab(s) {
+    ctx.fillStyle = s.color;
+    ctx.fillRect(s.x, s.y, s.w, SLAB_H - 2);
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(s.x + 1, s.y + 1, s.w - 2, SLAB_H - 4);
+  }
+
   function render() {
-    ctx.fillStyle = '#07090f';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(20, 20, 20, 0.14)';
+    for (let y = 20; y < H; y += 20) {
+      for (let x = 20; x < W; x += 20) ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+    }
 
     if (flash > 0) {
-      ctx.fillStyle = `rgba(255, 193, 77, ${flash * 0.35})`;
+      ctx.fillStyle = `rgba(245, 184, 46, ${flash * 1.6})`;
       ctx.fillRect(0, 0, W, H);
     }
 
     ctx.save();
     ctx.translate(0, camY);
 
-    for (const s of stack) {
-      ctx.fillStyle = s.color;
-      ctx.fillRect(s.x, s.y, s.w, SLAB_H - 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      ctx.fillRect(s.x, s.y, s.w, 4);
-    }
+    for (const s of stack) drawSlab(s);
+    if (moving && mode !== 'gameover') drawSlab(moving);
 
-    if (moving && mode !== 'gameover') {
-      ctx.fillStyle = moving.color;
-      ctx.fillRect(moving.x, moving.y, moving.w, SLAB_H - 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.32)';
-      ctx.fillRect(moving.x, moving.y, moving.w, 4);
-    }
-
-    for (const d of debris) {
-      ctx.fillStyle = d.color;
-      ctx.globalAlpha = 0.78;
-      ctx.fillRect(d.x, d.y, d.w, SLAB_H - 2);
-    }
+    ctx.globalAlpha = 0.78;
+    for (const d of debris) drawSlab(d);
     ctx.globalAlpha = 1;
     ctx.restore();
   }
