@@ -376,6 +376,39 @@
       bestKey: 'orcaArcade.softDrop.best',
       bestLabel: 'BEST',
     },
+    {
+      id: 'deck-solitaire',
+      title: 'Deck Solitaire',
+      genre: '카드',
+      bg: '#dfeede',
+      url: 'games/deck-solitaire/',
+      controls: '클릭/드래그 · D 뽑기 · A 정리',
+      description: '7열 클래식 솔리테어 카드 게임입니다. 1장/3장 뽑기, 자동 정리, 드래그·더블클릭, Undo 지원.',
+      bestKey: 'orcaArcade.deckSolitaire.best',
+      bestLabel: 'WIN',
+    },
+    {
+      id: 'core-turret',
+      title: 'Core Turret',
+      genre: '슈팅',
+      bg: '#dce6f5',
+      url: 'games/core-turret/',
+      controls: '마우스/←→ 조준 · Space 발사',
+      description: '360° 모든 방향에서 몰려오는 기하 적군을 중앙 회전 포탑으로 막아내는 방어 슈팅입니다.',
+      bestKey: 'orcaArcade.coreTurret.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'rail-dash',
+      title: 'Rail Dash',
+      genre: '액션',
+      bg: '#f7e6d5',
+      url: 'games/rail-dash/',
+      controls: '←→ 레인 · ↑/Space 점프',
+      description: '3레인 고속 트랙에서 장애물을 피하고 점프하며 코인을 모으는 원근 러너 액션 게임입니다.',
+      bestKey: 'orcaArcade.railDash.best',
+      bestLabel: 'BEST',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -755,6 +788,34 @@
         svgEl('line', { x1: 96, y1: 70, x2: 90, y2: 82, stroke: '#141414', 'stroke-width': 2.5 }, s);
         svgEl('line', { x1: 120, y1: 70, x2: 126, y2: 82, stroke: '#141414', 'stroke-width': 2.5 }, s);
         svgEl('polygon', { points: '102,72 108,92 114,72', fill: '#d93b2b' }, s);
+        break;
+      }
+      case 'deck-solitaire': {
+        [[48, '#141414', 'K'], [88, '#d93b2b', 'Q'], [128, '#141414', 'J'], [168, '#d93b2b', '10']].forEach(([x, c, rank], i) => {
+          const y = 26 + i * 14;
+          svgEl('rect', { x, y, width: 42, height: 64, rx: 4, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.2 }, s);
+          const t = svgEl('text', { x: x + 21, y: y + 39, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: c }, s);
+          t.textContent = rank;
+        });
+        break;
+      }
+      case 'core-turret': {
+        svgEl('circle', { cx: 120, cy: 75, r: 52, fill: 'none', stroke: '#141414', 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }, s);
+        svgEl('circle', { cx: 120, cy: 75, r: 18, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('line', { x1: 120, y1: 75, x2: 158, y2: 42, stroke: '#141414', 'stroke-width': 7, 'stroke-linecap': 'square' }, s);
+        svgEl('polygon', { points: '188,36 172,44 180,58', fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('rect', { x: 42, y: 88, width: 20, height: 20, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 184, cy: 112, r: 10, fill: '#6d28d9', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'rail-dash': {
+        svgEl('polygon', { points: '96,18 144,18 220,150 20,150', fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('line', { x1: 112, y1: 18, x2: 86, y2: 150, stroke: '#141414', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, s);
+        svgEl('line', { x1: 128, y1: 18, x2: 154, y2: 150, stroke: '#141414', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, s);
+        svgEl('rect', { x: 64, y: 74, width: 32, height: 18, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('rect', { x: 132, y: 98, width: 40, height: 12, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 120, cy: 62, r: 8, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 120, cy: 124, r: 12, fill: '#166534', stroke: '#141414', 'stroke-width': 2.5 }, s);
         break;
       }
       default:
