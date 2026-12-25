@@ -7,7 +7,7 @@
 - **아케이드 허브 (GitHub Pages)**: https://hyun27.github.io/orca-arcade/
 - **로컬 실행**: 저장소를 받은 뒤 `index.html`을 브라우저에서 바로 열면 오프라인으로도 동작합니다.
 
-## 포함된 게임 (총 43종)
+## 포함된 게임 (총 46종)
 
 ### 우선순위 1 (기본 클래식)
 1. **Prism Breaker** (`games/prism-breaker/`) — 벽돌깨기, 각도 반사, 멀티볼/패들 확장/슬로우 파워업
@@ -75,6 +75,11 @@
 41. **Flip Reversi** (`games/flip-reversi/`) — 8×8 리버시 전략 보드 (1P AI / 2P 로컬, 유효수 표시, `Z` Undo)
 42. **Tank Arena** (`games/tank-arena/`) — 벽 반사 포탄 탱크 듀얼 (5개 아레나)
 43. **Mini Hockey** (`games/mini-hockey/`) — 테이블 에어하키 듀얼 (1P AI / 2P 로컬, 7점 선승)
+
+### 다양성 아케이드 5차 (프리셀 카드 · 중력 사목 · 생존 슈팅)
+44. **Cell Deck** (`games/cell-deck/`) — 8열·프리셀 4칸 오픈 카드 퍼즐 (슈퍼무브, 자동 정리 `A`, Undo)
+45. **Four Row** (`games/four-row/`) — 7×6 중력 사목 보드 (1P AI / 2P 로컬, Undo)
+46. **Swarm Dodge** (`games/swarm-dodge/`) — 아레나 서바이벌 트윈 액션 슈팅 (경험치/업그레이드)
 
 다양성 배치 설계 및 검증 기록은 [docs/variety-games-architecture.md](docs/variety-games-architecture.md)에서 확인할 수 있습니다.
 

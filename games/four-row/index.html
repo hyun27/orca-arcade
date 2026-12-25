@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>포 로우 · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <div class="modes" role="group" aria-label="대전 방식">
+        <button type="button" id="soloBtn">1P vs AI</button>
+        <button type="button" id="duoBtn">2P 대전</button>
+      </div>
+      <div class="buttons">
+        <button type="button" id="undoBtn">무르기</button>
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="restartBtn">다시 시작</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <div class="table">
+      <aside class="panel">
+        <div class="plates">
+          <div class="plate" id="redPlate">
+            <span class="chip red" aria-hidden="true"></span>
+            <span class="plate-name" id="redName">주홍</span>
+            <span class="plate-score"><b id="redScore">0</b>승</span>
+          </div>
+          <div class="plate" id="bluePlate">
+            <span class="chip blue" aria-hidden="true"></span>
+            <span class="plate-name" id="blueName">파랑</span>
+            <span class="plate-score"><b id="blueScore">0</b>승</span>
+          </div>
+        </div>
+        <div class="status" id="statusBox">
+          <p id="status" role="status"></p>
+          <button type="button" class="primary" id="againBtn" hidden>한 판 더</button>
+        </div>
+        <p class="wins">AI전 누적 승리 <b id="best">0</b></p>
+      </aside>
+
+      <div class="stage">
+        <div class="board" id="board" role="group" aria-label="가로 7칸, 세로 6칸 게임판">
+          <div class="backing"></div>
+          <div class="discs" id="discs"></div>
+          <div class="face"></div>
+          <div class="columns" id="columns"></div>
+        </div>
+        <section class="overlay" id="overlay" aria-live="polite">
+          <h1 id="overlayTitle">포 로우</h1>
+          <p id="overlayText"></p>
+          <button type="button" class="primary" id="overlayBtn">게임 시작</button>
+          <p class="hint" id="overlayHint"></p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="controls">
+      <span>열 클릭 또는 <kbd>1</kbd> ~ <kbd>7</kbd> 놓기</span>
+      <span><kbd>T</kbd> 1P/2P 전환</span>
+      <span><kbd>Z</kbd> 무르기</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>R</kbd> 다시 시작</span>
+      <span><kbd>M</kbd> 소리</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
