@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blind Duel · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <h1 class="game-title">Blind Duel</h1>
+      <div class="stats">
+        <div class="stat"><span class="label">내 칩</span><span class="value" id="chips">500</span></div>
+        <div class="stat"><span class="label">최고 칩</span><span class="value" id="best">500</span></div>
+        <div class="stat"><span class="label">남은 카드</span><span class="value" id="deck">20</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="label">무료 연습 칩 전용 · 현금 가치 없음</span>
+      <div class="buttons">
+        <button type="button" id="restartBtn">다시</button>
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </div>
+
+    <div class="board-wrap" id="boardWrap">
+      <div class="board">
+        <div class="seats">
+          <section class="seat" aria-label="AI">
+            <span class="seat-name">AI 카드</span>
+            <div class="card-slot" id="aiCard"></div>
+            <span class="tag" id="aiTag"></span>
+          </section>
+          <div class="pot">
+            <span class="label">판돈</span>
+            <span class="pot-value" id="pot">0</span>
+            <dl class="bets">
+              <dt>AI</dt><dd id="aiBet">0</dd>
+              <dt>나</dt><dd id="myBet">0</dd>
+            </dl>
+          </div>
+          <section class="seat" aria-label="나">
+            <span class="seat-name">내 카드</span>
+            <div class="card-slot" id="myCard"></div>
+            <span class="tag" id="myTag"></span>
+          </section>
+        </div>
+        <p class="message" id="message" aria-live="polite"></p>
+      </div>
+      <div class="actions" id="actions">
+        <button type="button" id="callBtn">체크</button>
+        <button type="button" class="fold" id="foldBtn">폴드</button>
+        <button type="button" class="primary" id="nextBtn" hidden>다음 라운드</button>
+      </div>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h2 id="overlayTitle">Blind Duel</h2>
+        <p id="overlayText"></p>
+        <button type="button" class="primary" id="overlayBtn">시작</button>
+        <p class="hint" id="overlayHint"></p>
+      </section>
+    </div>
+
+    <div class="notes">
+      <section>
+        <h2>이미 나온 카드</h2>
+        <div class="tally" id="tally"></div>
+        <p class="tally-note">노랑 1장, 검정 2장 모두 나옴</p>
+      </section>
+      <section class="rules">
+        <h2>규칙</h2>
+        <ul id="rules"></ul>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>C</kbd> 체크/콜</span>
+      <span><kbd>1</kbd> <kbd>2</kbd> 레이즈</span>
+      <span><kbd>F</kbd> 폴드</span>
+      <span><kbd>Space</kbd> 다음 라운드</span>
+      <span><kbd>R</kbd> 다시 (진행 중이면 폴드)</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>M</kbd> 소리</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

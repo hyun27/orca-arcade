@@ -310,6 +310,39 @@
       bestKey: 'orcaArcade.pairMatch.best',
       bestLabel: 'CLR',
     },
+    {
+      id: 'twenty-one',
+      title: 'Twenty-One',
+      genre: '카드',
+      bg: '#e1eee5',
+      url: 'games/twenty-one/',
+      controls: 'D 딜 · H 히트 · S 스탠드',
+      description: 'Hit/Stand/Double Down과 내추럴 21(3:2)을 지원하는 클래식 21 카드 게임입니다. 무료 가상 칩 전용.',
+      bestKey: 'orcaArcade.twentyOne.best',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'blind-duel',
+      title: 'Blind Duel',
+      genre: '카드',
+      bg: '#efe2f2',
+      url: 'games/blind-duel/',
+      controls: '콜 / 레이즈 / 폴드',
+      description: '상대 카드 1장만 보고 베팅하는 심리전 듀얼입니다. 10 폴드 페널티·블러핑 AI·무료 가상 칩.',
+      bestKey: 'orcaArcade.blindDuel.best',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'draw-poker',
+      title: 'Draw Poker',
+      genre: '카드',
+      bg: '#e4e8f5',
+      url: 'games/draw-poker/',
+      controls: '1~5 홀드 · Space 드로우',
+      description: '5장 중 원하는 카드를 홀드해 1회 교체하는 5카드 드로우 포커입니다. 로열 플러시~원페어 판정.',
+      bestKey: 'orcaArcade.drawPoker.best',
+      bestLabel: 'CHIP',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -621,6 +654,45 @@
             svgEl('circle', { cx: x + 18, cy: y + 23, r: 9, fill: c }, s);
           } else {
             svgEl('rect', { x: x + 9, y: y + 12, width: 18, height: 22, fill: '#f5b82e' }, s);
+          }
+        });
+        break;
+      }
+      case 'twenty-one': {
+        svgEl('rect', { x: 64, y: 26, width: 58, height: 84, rx: 6, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        const ta = svgEl('text', { x: 93, y: 66, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#141414' }, s);
+        ta.textContent = 'A';
+        svgEl('polygon', { points: '93,76 101,88 93,96 85,88', fill: '#141414' }, s);
+        svgEl('rect', { x: 118, y: 40, width: 58, height: 84, rx: 6, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        const tk = svgEl('text', { x: 147, y: 80, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#d93b2b' }, s);
+        tk.textContent = 'K';
+        svgEl('polygon', { points: '147,90 155,100 147,110 139,100', fill: '#d93b2b' }, s);
+        break;
+      }
+      case 'blind-duel': {
+        svgEl('rect', { x: 54, y: 30, width: 58, height: 88, rx: 6, fill: '#141414', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        const tq = svgEl('text', { x: 83, y: 85, 'text-anchor': 'middle', 'font-size': 34, 'font-weight': 900, fill: '#f5b82e' }, s);
+        tq.textContent = '?';
+        svgEl('rect', { x: 128, y: 30, width: 58, height: 88, rx: 6, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        const t10 = svgEl('text', { x: 157, y: 84, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#d93b2b' }, s);
+        t10.textContent = '10';
+        break;
+      }
+      case 'draw-poker': {
+        const specs = [
+          [34, '#141414', 'A', false],
+          [70, '#d93b2b', 'K', true],
+          [106, '#d93b2b', 'Q', true],
+          [142, '#d93b2b', 'J', true],
+          [178, '#141414', '9', false],
+        ];
+        specs.forEach(([x, c, rank, held]) => {
+          const y = held ? 24 : 38;
+          svgEl('rect', { x, y, width: 32, height: 82, rx: 4, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.2 }, s);
+          const t = svgEl('text', { x: x + 16, y: y + 48, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: c }, s);
+          t.textContent = rank;
+          if (held) {
+            svgEl('rect', { x: x + 2, y: y - 10, width: 28, height: 11, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 1.5 }, s);
           }
         });
         break;
