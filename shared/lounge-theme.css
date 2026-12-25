@@ -135,6 +135,41 @@ button:disabled {
   color: var(--lounge-gold);
 }
 
+/* Draw Poker 배당표 고대비 */
+.payouts,
+.payouts li,
+.paytable,
+.paytable li,
+.payout-table,
+.payout-table li,
+.payout {
+  background: var(--lounge-surface) !important;
+  color: var(--lounge-text) !important;
+  border-color: #5c4b2d !important;
+}
+
+.payouts .active,
+.payouts [aria-current="true"],
+.payouts .hit,
+.payouts .win,
+.paytable .active,
+.paytable [aria-current="true"],
+.paytable .hit {
+  background: var(--lounge-brass) !important;
+  color: #141414 !important;
+}
+
+.payouts li span,
+.paytable li span,
+.payout span {
+  color: inherit !important;
+}
+
+.payouts li span:first-child,
+.paytable li span:first-child {
+  color: var(--lounge-gold) !important;
+}
+
 .side {
   color: #141414;
 }
