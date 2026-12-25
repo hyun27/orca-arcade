@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe Grid · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← Arcade</a>
+      <div class="stat"><span class="label">Hazards</span><span class="value" id="minesLeft">10</span></div>
+      <div class="stat"><span class="label">Time</span><span class="value" id="timer">000</span></div>
+      <div class="stat"><span class="label">Best (s)</span><span class="value" id="best">--</span></div>
+      <div class="buttons">
+        <button type="button" id="diffBtn">9×9 (10)</button>
+        <button type="button" id="pauseBtn">Pause</button>
+        <button type="button" id="restartBtn">Restart</button>
+        <button type="button" id="muteBtn" aria-pressed="false">Sound: on</button>
+      </div>
+    </header>
+
+    <div class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="Safe Grid board"></div>
+      <section class="overlay" id="overlay" hidden aria-live="polite">
+        <h1 id="overlayTitle">Paused</h1>
+        <p id="overlayText">Timer halted. Grid cells are hidden while paused.</p>
+        <button type="button" class="primary" id="overlayBtn">Resume</button>
+        <p class="hint" id="overlayHint">Press Esc or P to resume, or R to restart</p>
+      </section>
+    </div>
+
+    <p class="status" id="status">First click is always safe. Right-click to flag. Click a revealed number to chord.</p>
+
+    <footer class="controls">
+      <span>Left-click reveal / chord</span>
+      <span>Right-click flag</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+      <span><kbd>M</kbd> mute</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid Serpent · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← Arcade</a>
+      <div class="stat"><span class="label">Score</span><span class="value" id="score">000000</span></div>
+      <div class="stat"><span class="label">Best</span><span class="value" id="best">000000</span></div>
+      <div class="stat"><span class="label">Length</span><span class="value" id="length">3</span></div>
+      <div class="buttons">
+        <button type="button" id="wrapBtn" aria-pressed="false">Walls: solid</button>
+        <button type="button" id="pauseBtn">Pause</button>
+        <button type="button" id="restartBtn">Restart</button>
+        <button type="button" id="muteBtn" aria-pressed="false">Sound: on</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <canvas id="game" width="720" height="540" aria-label="Grid Serpent playfield"></canvas>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">Grid Serpent</h1>
+        <p id="overlayText">Collect glowing shards to grow faster. Chase rare golden cores for bonus points.</p>
+        <button type="button" class="primary" id="overlayBtn">Start game</button>
+        <p class="hint" id="overlayHint">Press Space or Enter to start</p>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>WASD</kbd> turn</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+      <span><kbd>M</kbd> mute</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

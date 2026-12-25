@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse Volley · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← Arcade</a>
+      <div class="stat"><span class="label">Left</span><span class="value" id="p1Score">0</span></div>
+      <div class="stat"><span class="label">Right</span><span class="value" id="p2Score">0</span></div>
+      <div class="stat"><span class="label">Rally</span><span class="value" id="rally">0</span></div>
+      <div class="stat"><span class="label">Best Rally</span><span class="value" id="best">0</span></div>
+      <div class="buttons">
+        <button type="button" id="modeBtn" aria-pressed="false">Mode: 1P vs AI</button>
+        <button type="button" id="pauseBtn">Pause</button>
+        <button type="button" id="restartBtn">Restart</button>
+        <button type="button" id="muteBtn" aria-pressed="false">Sound: on</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <canvas id="game" width="800" height="540" aria-label="Pulse Volley playfield"></canvas>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">Pulse Volley</h1>
+        <p id="overlayText">First to 7 points wins. Hit near the paddle edge for sharper angles and faster volleys.</p>
+        <button type="button" class="primary" id="overlayBtn">Start match</button>
+        <p class="hint" id="overlayHint">Press Space or Enter to start</p>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>W</kbd> <kbd>S</kbd> left paddle</span>
+      <span><kbd>↑</kbd> <kbd>↓</kbd> right paddle (2P) or left (1P)</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+      <span><kbd>M</kbd> mute</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
