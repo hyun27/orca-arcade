@@ -30,13 +30,55 @@
     const style = document.createElement('style');
     style.id = 'orca-bet-mult-style';
     style.textContent = `
+      .bet-row {
+        gap: 10px !important;
+        align-items: center !important;
+      }
+      .chip-btn[data-bet] {
+        --chip-tone: #1d4ed8;
+        position: relative;
+        width: 58px;
+        height: 58px;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        border: 3px solid #141414 !important;
+        background:
+          radial-gradient(circle, #fffdf8 0 54%, transparent 55%),
+          repeating-conic-gradient(from -10deg, var(--chip-tone) 0 20deg, #fffdf8 20deg 40deg) !important;
+        color: #141414 !important;
+        font-family: ui-monospace, Consolas, Menlo, monospace !important;
+        font-size: 13px !important;
+        font-weight: 900 !important;
+        display: inline-grid !important;
+        place-items: center !important;
+        box-shadow: 0 3px 0 #0d0b09 !important;
+        transition: transform 90ms ease, box-shadow 90ms ease !important;
+      }
+      .chip-btn[data-bet]:nth-child(1) { --chip-tone: #1d4ed8; }
+      .chip-btn[data-bet]:nth-child(2) { --chip-tone: #166534; }
+      .chip-btn[data-bet]:nth-child(3) { --chip-tone: #d93b2b; }
+      .chip-btn[data-bet]:nth-child(4) { --chip-tone: #141414; }
+      .chip-btn[data-bet]:hover:not(:disabled) {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 6px 0 #0d0b09 !important;
+      }
+      .chip-btn[data-bet].active {
+        transform: translateY(-4px) scale(1.06) !important;
+        outline: 3px solid #f6d57a !important;
+        outline-offset: 2px !important;
+        box-shadow: 0 7px 0 #0d0b09 !important;
+      }
+      .chip-btn[data-bet]:disabled {
+        opacity: 0.42 !important;
+        cursor: not-allowed !important;
+      }
       .orca-mult-row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        margin-top: -4px;
+        margin-top: 2px;
       }
       .orca-mult-label {
         font-size: 11.5px;
