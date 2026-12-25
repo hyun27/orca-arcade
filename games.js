@@ -409,6 +409,39 @@
       bestKey: 'orcaArcade.railDash.best',
       bestLabel: 'BEST',
     },
+    {
+      id: 'dice-vault',
+      title: 'Dice Vault',
+      genre: '카드',
+      bg: '#efe5f2',
+      url: 'games/dice-vault/',
+      controls: '1~5 고정 · Space 굴리기',
+      description: '주사위 5개를 최대 3회 굴려 13개 점수 항목을 채우는 클래식 다이스 보드 게임입니다.',
+      bestKey: 'orcaArcade.diceVault.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'jet-scroll',
+      title: 'Jet Scroll',
+      genre: '슈팅',
+      bg: '#d9e7f5',
+      url: 'games/jet-scroll/',
+      controls: '방향키/드래그 · Space 발사',
+      description: '스크롤되는 협곡 지형을 돌파하며 드론과 포탑을 격추하는 횡스크롤 슈팅 게임입니다.',
+      bestKey: 'orcaArcade.jetScroll.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'pop-mole',
+      title: 'Pop Mole',
+      genre: '액션',
+      bg: '#f7e9cf',
+      url: 'games/pop-mole/',
+      controls: '클릭 / 1~9 넘패드',
+      description: '60초 동안 황금 타깃과 함정을 구분해 빠르게 두드리는 3×3 반사신경 액션 게임입니다.',
+      bestKey: 'orcaArcade.popMole.best',
+      bestLabel: 'BEST',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -816,6 +849,38 @@
         svgEl('rect', { x: 132, y: 98, width: 40, height: 12, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
         svgEl('circle', { cx: 120, cy: 62, r: 8, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
         svgEl('circle', { cx: 120, cy: 124, r: 12, fill: '#166534', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'dice-vault': {
+        const dice = [
+          { x: 54, y: 42, bg: '#fffdf8', pips: [[14, 14], [34, 34]] },
+          { x: 102, y: 28, bg: '#f5b82e', pips: [[14, 14], [34, 14], [24, 24], [14, 34], [34, 34]] },
+          { x: 144, y: 66, bg: '#fffdf8', pips: [[14, 14], [24, 24], [34, 34]] },
+        ];
+        dice.forEach(({ x, y, bg, pips }) => {
+          svgEl('rect', { x, y, width: 48, height: 48, rx: 7, fill: bg, stroke: '#141414', 'stroke-width': 2.5 }, s);
+          pips.forEach(([px, py]) => svgEl('circle', { cx: x + px, cy: y + py, r: 4, fill: '#141414' }, s));
+        });
+        break;
+      }
+      case 'jet-scroll': {
+        svgEl('polygon', { points: '0,0 240,0 240,34 180,22 120,38 60,18 0,32', fill: '#d6cebe', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polygon', { points: '0,150 240,150 240,118 190,128 126,112 66,130 0,118', fill: '#d6cebe', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polygon', { points: '42,64 82,76 42,88 52,76', fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 92, y: 74, width: 22, height: 5, fill: '#141414' }, s);
+        svgEl('rect', { x: 148, y: 58, width: 22, height: 22, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 196, cy: 90, r: 10, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'pop-mole': {
+        [[72, 54, '#1d4ed8'], [120, 54, '#ebe3d3'], [168, 54, '#f5b82e'], [72, 102, '#ebe3d3'], [120, 102, '#d93b2b'], [168, 102, '#166534']].forEach(([x, y, c]) => {
+          svgEl('ellipse', { cx: x, cy: y + 12, rx: 18, ry: 7, fill: '#141414' }, s);
+          if (c !== '#ebe3d3') {
+            svgEl('circle', { cx: x, cy: y, r: 12, fill: c, stroke: '#141414', 'stroke-width': 2.5 }, s);
+            svgEl('circle', { cx: x - 4, cy: y - 2, r: 2, fill: '#fffdf8' }, s);
+            svgEl('circle', { cx: x + 4, cy: y - 2, r: 2, fill: '#fffdf8' }, s);
+          }
+        });
         break;
       }
       default:

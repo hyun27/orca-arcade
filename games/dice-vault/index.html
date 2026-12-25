@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>다이스 볼트 · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <div class="stat"><span class="label">턴</span><span class="value" id="turn">1/13</span></div>
+      <div class="stat"><span class="label">점수</span><span class="value" id="score">0</span></div>
+      <div class="stat"><span class="label">최고</span><span class="value" id="best">0</span></div>
+      <div class="buttons">
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="restartBtn">새 게임</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <div class="stage" id="stage">
+      <section class="table" id="table" aria-label="주사위">
+        <p class="message" id="message" role="status"></p>
+        <div class="dice" id="dice"></div>
+        <div class="roll-row">
+          <button type="button" class="primary" id="rollBtn">굴리기</button>
+          <div class="rolls">
+            <span class="label" id="rollsLabel">남은 굴림 3회</span>
+            <span class="roll-marks" id="rollMarks" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="sheet" aria-label="점수표">
+        <div class="section" id="upper"></div>
+        <div class="section" id="lower"></div>
+      </section>
+
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle"></h1>
+        <p id="overlayText"></p>
+        <button type="button" class="primary" id="overlayBtn"></button>
+        <p class="hint" id="overlayHint"></p>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>R</kbd> / <kbd>Space</kbd> 굴리기</span>
+      <span><kbd>1</kbd> ~ <kbd>5</kbd> 주사위 고정</span>
+      <span>점수 칸 클릭 = 기록</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>M</kbd> 소리</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
