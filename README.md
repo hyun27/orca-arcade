@@ -7,7 +7,7 @@
 - **아케이드 허브 (GitHub Pages)**: https://hyun27.github.io/orca-arcade/
 - **로컬 실행**: 저장소를 받은 뒤 `index.html`을 브라우저에서 바로 열면 오프라인으로도 동작합니다.
 
-## 포함된 게임 (총 24종)
+## 포함된 게임 (총 28종)
 
 ### 우선순위 1 (기본 클래식)
 1. **Prism Breaker** (`games/prism-breaker/`) — 벽돌깨기, 각도 반사, 멀티볼/패들 확장/슬로우 파워업
@@ -44,6 +44,12 @@
 22. **Mono Pixel** (`games/mono-pixel/`) — 행/열 숫자 힌트 논리 그림 퍼즐 (자체 13도안, 줄 논리 100% 검증)
 23. **Pipe Loop** (`games/pipe-loop/`) — 회전 파이프 네트워크 연결 (5×5~7×7, 무한 생성)
 24. **Crate Push** (`games/crate-push/`) — 창고 상자 밀기 퍼즐 (자체 8스테이지, BFS 최소 이동수 검증)
+
+### 퍼즐 컬렉션 3차 (수학·그래프·기억력 퍼즐)
+25. **Num Grid** (`games/num-grid/`) — 9×9 숫자 배치 논리 퍼즐 (메모 모드, 충돌 강조, 유일 해 검증)
+26. **Tile Fifteen** (`games/tile-fifteen/`) — 3×3~5×5 슬라이딩 숫자 타일 (패리티 풀이 보장)
+27. **Node Untangle** (`games/node-untangle/`) — 평면 그래프 선 꼬임 풀기 (6~20노드)
+28. **Pair Match** (`games/pair-match/`) — 자체 기하 SVG 심볼 기억력 카드 짝 맞추기 (4×3~6×4)
 
 자세한 라이선스 검토·구조 설계·검증 기록은 [docs/puzzle-games-architecture.md](docs/puzzle-games-architecture.md)에서 확인할 수 있습니다.
 
