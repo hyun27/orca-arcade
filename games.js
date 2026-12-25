@@ -1915,7 +1915,8 @@
 
   randomBtn.addEventListener('click', () => {
     const pool = getVisibleGames();
-    const list = pool.length ? pool : GAMES;
+    const fallbackPool = getCatalogGames();
+    const list = pool.length ? pool : fallbackPool;
     const pick = list[Math.floor(Math.random() * list.length)];
     recordRecent(pick.id);
     window.location.href = pick.url;
