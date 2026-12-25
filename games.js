@@ -222,6 +222,50 @@
       bestKey: 'orcaArcade.boltUnwind.best',
       bestLabel: 'STG',
     },
+    {
+      id: 'glow-grid',
+      title: 'Glow Grid',
+      genre: '퍼즐',
+      bg: '#f7ecc8',
+      url: 'games/glow-grid/',
+      controls: '타일 클릭 · Z 되돌리기',
+      description: '타일과 상하좌우 이웃 전등을 함께 토글해 모두 끄는 논리 퍼즐(4×4~6×6, 최소 이동수 표시)입니다.',
+      bestKey: 'orcaArcade.glowGrid.best',
+      bestLabel: 'STG',
+    },
+    {
+      id: 'mono-pixel',
+      title: 'Mono Pixel',
+      genre: '퍼즐',
+      bg: '#e5e8f0',
+      url: 'games/mono-pixel/',
+      controls: '좌클릭 칠하기 · 우클릭 ×',
+      description: '행/열 숫자 힌트로 숨겨진 도안을 완성하는 논리 그림 퍼즐(13도안, 줄 논리 100% 풀이 검증)입니다.',
+      bestKey: 'orcaArcade.monoPixel.best',
+      bestLabel: 'CLR',
+    },
+    {
+      id: 'pipe-loop',
+      title: 'Pipe Loop',
+      genre: '퍼즐',
+      bg: '#dceaf5',
+      url: 'games/pipe-loop/',
+      controls: '타일 클릭 90° 회전',
+      description: '파이프 타일을 돌려 중앙 수원에서 모든 칸까지 끊김 없이 연결하는 네트워크 퍼즐(5×5~7×7)입니다.',
+      bestKey: 'orcaArcade.pipeLoop.best',
+      bestLabel: 'STG',
+    },
+    {
+      id: 'crate-push',
+      title: 'Crate Push',
+      genre: '퍼즐',
+      bg: '#efe3d1',
+      url: 'games/crate-push/',
+      controls: '방향키 / 드래그 · Z 되돌리기',
+      description: '상자를 밀어 목표 패드에 모두 올리는 창고 논리 퍼즐(8스테이지, BFS 최소 이동수 검증)입니다.',
+      bestKey: 'orcaArcade.cratePush.best',
+      bestLabel: 'STG',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -435,6 +479,43 @@
           svgEl('circle', { cx: x, cy: y, r: 9, fill: c, stroke: '#141414', 'stroke-width': 2 }, s);
           svgEl('line', { x1: x - 4, y1: y, x2: x + 4, y2: y, stroke: '#fffdf8', 'stroke-width': 2 }, s);
         });
+        break;
+      }
+      case 'glow-grid': {
+        const lit = [[0, 1], [1, 0], [1, 1], [1, 2], [2, 1]];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const on = lit.some(([lr, lc]) => lr === r && lc === c);
+            const x = 68 + c * 36;
+            const y = 23 + r * 36;
+            svgEl('rect', { x, y, width: 32, height: 32, fill: on ? '#f5b82e' : '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+            svgEl('circle', { cx: x + 16, cy: y + 16, r: 8, fill: on ? '#d93b2b' : '#ebe3d3', stroke: '#141414', 'stroke-width': 2 }, s);
+          }
+        }
+        break;
+      }
+      case 'mono-pixel': {
+        const heart = ['.#.#.', '#####', '#####', '.###.', '..#..'];
+        heart.forEach((row, r) => {
+          [...row].forEach((ch, c) => {
+            svgEl('rect', { x: 74 + c * 19, y: 28 + r * 19, width: 19, height: 19, fill: ch === '#' ? '#141414' : '#fffdf8', stroke: '#141414', 'stroke-width': 1.5 }, s);
+          });
+        });
+        break;
+      }
+      case 'pipe-loop': {
+        svgEl('rect', { x: 52, y: 18, width: 136, height: 114, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polyline', { points: '78,44 120,44 120,76 162,76 162,108', fill: 'none', stroke: '#1d4ed8', 'stroke-width': 14, 'stroke-linecap': 'square', 'stroke-linejoin': 'miter' }, s);
+        svgEl('polyline', { points: '120,76 78,76 78,108', fill: 'none', stroke: '#9aa5b1', 'stroke-width': 14, 'stroke-linecap': 'square', 'stroke-linejoin': 'miter' }, s);
+        svgEl('circle', { cx: 120, cy: 76, r: 11, fill: '#0e9aa7', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'crate-push': {
+        svgEl('rect', { x: 46, y: 24, width: 148, height: 102, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 64, y: 40, width: 112, height: 70, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 152, cy: 75, r: 10, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('rect', { x: 104, y: 60, width: 30, height: 30, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('circle', { cx: 84, cy: 75, r: 11, fill: '#6d28d9', stroke: '#141414', 'stroke-width': 2.5 }, s);
         break;
       }
       default:
