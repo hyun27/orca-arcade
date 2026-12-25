@@ -343,6 +343,39 @@
       bestKey: 'orcaArcade.drawPoker.best',
       bestLabel: 'CHIP',
     },
+    {
+      id: 'high-low',
+      title: 'High-Low',
+      genre: '카드',
+      bg: '#f7edd5',
+      url: 'games/high-low/',
+      controls: '↑ 높음 · ↓ 낮음 · C 캐시아웃',
+      description: '다음 카드가 높을지 낮을지 맞히며 잔여 덱 확률 기반 배율을 쌓는 연속 예측 카드 게임입니다.',
+      bestKey: 'orcaArcade.highLow.best',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'sky-shield',
+      title: 'Sky Shield',
+      genre: '슈팅',
+      bg: '#dce6f5',
+      url: 'games/sky-shield/',
+      controls: '클릭 / Space 요격 발사',
+      description: '낙하하는 유성탄을 충격파로 요격해 4개의 신호탑을 지키는 탄도 방어 슈팅 게임입니다.',
+      bestKey: 'orcaArcade.skyShield.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'soft-drop',
+      title: 'Soft Drop',
+      genre: '액션',
+      bg: '#eae4d7',
+      url: 'games/soft-drop/',
+      controls: '←→ 회전 · ↑/Space 추진',
+      description: '중력·속도·기울기·연료를 조절해 평탄한 착륙 패드에 안전하게 안착하는 물리 액션 게임입니다.',
+      bestKey: 'orcaArcade.softDrop.best',
+      bestLabel: 'BEST',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -695,6 +728,33 @@
             svgEl('rect', { x: x + 2, y: y - 10, width: 28, height: 11, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 1.5 }, s);
           }
         });
+        break;
+      }
+      case 'high-low': {
+        svgEl('rect', { x: 64, y: 28, width: 64, height: 92, rx: 6, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        const t7 = svgEl('text', { x: 96, y: 84, 'text-anchor': 'middle', 'font-size': 36, 'font-weight': 900, fill: '#141414' }, s);
+        t7.textContent = '7';
+        svgEl('polygon', { points: '162,36 184,68 140,68', fill: '#166534', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polygon', { points: '162,114 184,82 140,82', fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'sky-shield': {
+        svgEl('line', { x1: 30, y1: 18, x2: 96, y2: 74, stroke: '#d93b2b', 'stroke-width': 3 }, s);
+        svgEl('line', { x1: 204, y1: 14, x2: 148, y2: 66, stroke: '#d93b2b', 'stroke-width': 3 }, s);
+        svgEl('circle', { cx: 102, cy: 68, r: 22, fill: '#f5b82e', 'fill-opacity': 0.45, stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('circle', { cx: 148, cy: 66, r: 16, fill: '#1d4ed8', 'fill-opacity': 0.35, stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('line', { x1: 16, y1: 126, x2: 224, y2: 126, stroke: '#141414', 'stroke-width': 3 }, s);
+        [36, 76, 164, 204].forEach((x) => svgEl('rect', { x: x - 10, y: 106, width: 20, height: 20, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2 }, s));
+        svgEl('polygon', { points: '120,104 134,126 106,126', fill: '#166534', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'soft-drop': {
+        svgEl('polyline', { points: '0,126 38,94 68,116 146,116 184,82 240,118 240,150 0,150', fill: '#d6cebe', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('line', { x1: 72, y1: 116, x2: 142, y2: 116, stroke: '#166534', 'stroke-width': 5 }, s);
+        svgEl('polygon', { points: '108,42 124,70 92,70', fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('line', { x1: 96, y1: 70, x2: 90, y2: 82, stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('line', { x1: 120, y1: 70, x2: 126, y2: 82, stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polygon', { points: '102,72 108,92 114,72', fill: '#d93b2b' }, s);
         break;
       }
       default:

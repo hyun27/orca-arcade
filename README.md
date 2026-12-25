@@ -7,7 +7,7 @@
 - **아케이드 허브 (GitHub Pages)**: https://hyun27.github.io/orca-arcade/
 - **로컬 실행**: 저장소를 받은 뒤 `index.html`을 브라우저에서 바로 열면 오프라인으로도 동작합니다.
 
-## 포함된 게임 (총 31종)
+## 포함된 게임 (총 34종)
 
 ### 우선순위 1 (기본 클래식)
 1. **Prism Breaker** (`games/prism-breaker/`) — 벽돌깨기, 각도 반사, 멀티볼/패들 확장/슬로우 파워업
@@ -55,6 +55,13 @@
 29. **Twenty-One** (`games/twenty-one/`) — 21 (블랙잭), Hit/Stand/Double Down, 내추럴 21 3:2 지급
 30. **Blind Duel** (`games/blind-duel/`) — 상대 카드 1장만 보고 베팅하는 심리전 듀얼, `10` 폴드 페널티
 31. **Draw Poker** (`games/draw-poker/`) — 5카드 드로우 포커, Hold 토글(`1`~`5`), 1회 교체, 족보 판정
+32. **High-Low** (`games/high-low/`) — 잔여 덱 확률 기반 배율 연속 높음/낮음 예측 & 캐시아웃
+
+### 다양성 아케이드 1차 (탄도 방어 슈팅 · 물리 착륙 액션)
+33. **Sky Shield** (`games/sky-shield/`) — 충격파 요격 탄도 방어 슈팅 (4개 신호탑 보호, 연쇄 폭발, 잔탄 관리)
+34. **Soft Drop** (`games/soft-drop/`) — 중력·회전·속도·연료 물리 착륙 액션 (착륙 배율 패드)
+
+다양성 배치 설계 및 검증 기록은 [docs/variety-games-architecture.md](docs/variety-games-architecture.md)에서 확인할 수 있습니다.
 
 카드 게임 설계 및 건전성 원칙은 [docs/card-games-architecture.md](docs/card-games-architecture.md)에서 확인할 수 있습니다.
 
