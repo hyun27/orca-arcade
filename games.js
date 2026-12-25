@@ -442,6 +442,39 @@
       bestKey: 'orcaArcade.popMole.best',
       bestLabel: 'BEST',
     },
+    {
+      id: 'flip-reversi',
+      title: 'Flip Reversi',
+      genre: '퍼즐',
+      bg: '#dff0e4',
+      url: 'games/flip-reversi/',
+      controls: '칸 클릭 · Z 되돌리기',
+      description: '8×8 보드에서 상대 돌을 사이에 끼워 뒤집는 전략 보드 게임(1P AI / 2P 로컬)입니다.',
+      bestKey: 'orcaArcade.flipReversi.best',
+      bestLabel: 'AI승',
+    },
+    {
+      id: 'tank-arena',
+      title: 'Tank Arena',
+      genre: '슈팅',
+      bg: '#e6e4d8',
+      url: 'games/tank-arena/',
+      controls: 'WASD/방향키 · 마우스/Space',
+      description: '벽에 반사되는 포탄으로 AI 탱크를 격파하는 5아레나 탑다운 도탄 슈팅 게임입니다.',
+      bestKey: 'orcaArcade.tankArena.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'mini-hockey',
+      title: 'Mini Hockey',
+      genre: '액션',
+      bg: '#dceaf7',
+      url: 'games/mini-hockey/',
+      controls: '마우스/터치 · T 1P/2P',
+      description: '속도 기반 물리 퍽을 주고받는 테이블 에어하키 듀얼(1P AI / 2P 로컬, 7점 선승)입니다.',
+      bestKey: 'orcaArcade.miniHockey.best',
+      bestLabel: 'AI승',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -881,6 +914,36 @@
             svgEl('circle', { cx: x + 4, cy: y - 2, r: 2, fill: '#fffdf8' }, s);
           }
         });
+        break;
+      }
+      case 'flip-reversi': {
+        svgEl('rect', { x: 56, y: 18, width: 128, height: 114, fill: '#166534', stroke: '#141414', 'stroke-width': 3 }, s);
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            svgEl('rect', { x: 56 + c * 32, y: 18 + r * 28.5, width: 32, height: 28.5, fill: 'none', stroke: '#141414', 'stroke-width': 1.5 }, s);
+          }
+        }
+        [[104, 61, '#141414'], [136, 61, '#fffdf8'], [104, 89, '#fffdf8'], [136, 89, '#141414']].forEach(([x, y, c]) => {
+          svgEl('circle', { cx: x, cy: y, r: 10, fill: c, stroke: '#141414', 'stroke-width': 2 }, s);
+        });
+        break;
+      }
+      case 'tank-arena': {
+        svgEl('rect', { x: 26, y: 18, width: 188, height: 114, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('rect', { x: 108, y: 42, width: 24, height: 66, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 50, y: 82, width: 30, height: 22, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('line', { x1: 65, y1: 93, x2: 88, y2: 78, stroke: '#141414', 'stroke-width': 4 }, s);
+        svgEl('polyline', { points: '88,78 120,24 176,62', fill: 'none', stroke: '#d93b2b', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }, s);
+        svgEl('rect', { x: 162, y: 54, width: 30, height: 22, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'mini-hockey': {
+        svgEl('rect', { x: 30, y: 20, width: 180, height: 110, rx: 14, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('line', { x1: 120, y1: 20, x2: 120, y2: 130, stroke: '#1d4ed8', 'stroke-width': 2.5 }, s);
+        svgEl('circle', { cx: 120, cy: 75, r: 18, fill: 'none', stroke: '#d93b2b', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 68, cy: 75, r: 13, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('circle', { cx: 172, cy: 75, r: 13, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('circle', { cx: 120, cy: 75, r: 7, fill: '#141414' }, s);
         break;
       }
       default:

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>탱크 아레나 · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <div class="stat"><span class="label">점수</span><span class="value" id="score">000000</span></div>
+      <div class="stat"><span class="label">최고</span><span class="value" id="best">000000</span></div>
+      <div class="stat"><span class="label">스테이지</span><span class="value" id="stage">1/5</span></div>
+      <div class="stat"><span class="label">목숨</span><span class="value" id="lives">3/3</span></div>
+      <div class="buttons">
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="restartBtn">다시 시작</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <canvas id="game" width="800" height="600" aria-label="탱크 아레나 게임 화면"></canvas>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">탱크 아레나</h1>
+        <p id="overlayText">포탄은 벽에 한 번 튕깁니다. 도탄 각을 노려 적 전차를 모두 격파하세요. 튕긴 내 포탄에 맞으면 나도 터집니다.</p>
+        <button type="button" class="primary" id="overlayBtn">게임 시작</button>
+        <p class="hint" id="overlayHint">Space 또는 Enter로 시작</p>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> 이동</span>
+      <span>마우스 조준</span>
+      <span>클릭 / <kbd>Space</kbd> 발사</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>R</kbd> 다시 시작</span>
+      <span><kbd>M</kbd> 소리</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

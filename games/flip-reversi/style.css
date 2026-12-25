@@ -1,0 +1,268 @@
+:root {
+  --paper: #f5f0e6;
+  --card: #fffdf8;
+  --ink: #141414;
+  --muted: #52504a;
+  --ochre: #f5b82e;
+  --accent: #d93b2b;
+  --felt: #166534;
+  --felt-hover: #1d7a40;
+  --panel-width: 236px;
+  /* 상단 버튼과 하단 안내까지 한 화면에 들어오도록 판 크기를 제한한다. */
+  --board-size: clamp(300px, min(100vw - var(--panel-width) - 60px, 100vh - 146px), 680px);
+  --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, Consolas, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 12px 16px;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(20, 20, 20, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-family: var(--sans);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cabinet { width: fit-content; max-width: 100%; }
+
+/* ---------- 상단 버튼 ---------- */
+.hud { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 14px; }
+.buttons { display: flex; gap: 8px; margin-left: auto; }
+
+.hud button,
+.primary,
+.back-link {
+  padding: 7px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 90ms ease;
+}
+.hud button:hover:not(:disabled),
+.primary:hover,
+.back-link:hover {
+  background: var(--ochre);
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+}
+.hud button:active:not(:disabled),
+.primary:active,
+.back-link:active { transform: translate(2px, 2px); box-shadow: 0.5px 0.5px 0 var(--ink); }
+.hud button:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible,
+.back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#muteBtn { min-width: 70px; }
+
+.modes { display: flex; box-shadow: 2.5px 2.5px 0 var(--ink); }
+.hud .modes button,
+.hud .modes button:hover:not(:disabled),
+.hud .modes button:active:not(:disabled) { transform: none; box-shadow: none; }
+.modes button + button { border-left: 0; }
+.hud .modes button[aria-pressed="true"],
+.hud .modes button[aria-pressed="true"]:hover { background: var(--ink); color: var(--card); }
+
+/* ---------- 점수판 ---------- */
+.table { display: flex; gap: 22px; align-items: stretch; }
+.panel { width: var(--panel-width); display: flex; flex-direction: column; gap: 14px; }
+
+.plates { display: flex; flex-direction: column; gap: 14px; }
+.plate {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  color: var(--card);
+}
+.plate-ink { background: var(--ink); }
+.plate-red { background: var(--accent); }
+.plate-name { padding-bottom: 8px; font-size: 18px; font-weight: 900; }
+.plate-score {
+  font-family: var(--mono);
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+/* 지금 둘 차례인 쪽 */
+.plate.active { outline: 5px solid var(--ochre); outline-offset: -2.5px; }
+
+.share { height: 16px; border: 2.5px solid var(--ink); background: var(--accent); }
+.share-ink { height: 100%; width: 50%; border-right: 2.5px solid var(--card); background: var(--ink); transition: width 260ms ease; }
+
+.status {
+  min-height: 74px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 2.5px solid var(--ink);
+  background: var(--card);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.status.pass { background: var(--ochre); }
+.wins { margin: auto 0 0; color: var(--muted); font-size: 14px; font-weight: 700; }
+.wins b { margin-left: 4px; color: var(--ink); font-family: var(--mono); font-size: 20px; }
+
+/* ---------- 게임판 ---------- */
+.stage {
+  position: relative;
+  flex: none;
+  width: var(--board-size);
+  aspect-ratio: 1;
+  border: 2.5px solid var(--ink);
+  background: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.board {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.board.concealed { visibility: hidden; }
+
+.cell {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--felt);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.cell.legal { cursor: pointer; }
+.cell.legal::after {
+  content: "";
+  position: absolute;
+  inset: 39%;
+  border-radius: 50%;
+  background: var(--card);
+  opacity: 0.6;
+  transition: transform 90ms ease;
+}
+.cell.legal:hover { background: var(--felt-hover); }
+.cell.legal:hover::after { transform: scale(1.5); opacity: 0.9; }
+.cell.last { box-shadow: inset 0 0 0 3px var(--ochre); }
+.cell:focus-visible { z-index: 1; outline: 4px solid var(--card); outline-offset: -4px; }
+
+.disc {
+  position: absolute;
+  inset: 9%;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-ms) cubic-bezier(0.4, 0, 0.3, 1) var(--flip-delay, 0ms);
+}
+.disc.red { transform: rotateY(180deg); }
+.disc.placed { animation: place 160ms ease-out; }
+@keyframes place { from { scale: 1.35; opacity: 0; } }
+
+.face { position: absolute; inset: 0; border: 3px solid var(--ink); border-radius: 50%; backface-visibility: hidden; }
+/* 색을 구분하기 어려워도 밝은 테로 두 말을 알아볼 수 있게 한다. */
+.face-ink { background: var(--ink); }
+.face-red { background: var(--accent); box-shadow: inset 0 0 0 4px var(--card); transform: rotateY(180deg); }
+
+/* ---------- 안내 화면 ---------- */
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: var(--paper); text-align: center; }
+.overlay[hidden] { display: none; }
+.overlay-card { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.overlay h1 {
+  margin: 0;
+  padding-bottom: 4px;
+  border-bottom: 6px solid var(--accent);
+  font-size: clamp(30px, 6vw, 60px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.overlay p { margin: 0; max-width: 40ch; font-size: 16px; font-weight: 600; line-height: 1.55; text-wrap: balance; }
+.overlay .hint { color: var(--muted); font-size: 13px; }
+.primary { padding: 11px 26px; background: var(--ochre); font-size: 16px; font-weight: 900; }
+.primary:hover { background: var(--card); }
+
+/* 결과는 마지막 판이 보이도록 작은 카드로 띄운다. */
+.overlay.result { background: none; }
+.overlay.result .overlay-card {
+  gap: 12px;
+  padding: 18px 26px;
+  border: 2.5px solid var(--ink);
+  background: var(--card);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.overlay.result h1 { font-size: clamp(28px, 5vw, 42px); }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.controls span { white-space: nowrap; }
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
+
+@media (max-width: 760px) {
+  :root { --board-size: clamp(280px, min(100vw - 25px, 100vh - 286px), 680px); }
+  body { padding: 10px; }
+  .cabinet { width: 100%; }
+  .hud { gap: 8px; padding-bottom: 10px; }
+  .modes { margin-left: auto; }
+  .buttons { width: 100%; }
+  .buttons button { flex: 1; padding-inline: 4px; }
+  .table { flex-direction: column; align-items: center; gap: 12px; }
+  .panel { width: var(--board-size); display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }
+  .plates { grid-column: 1 / -1; flex-direction: row; }
+  .plate { flex: 1; align-items: center; padding: 4px 12px; box-shadow: 3px 3px 0 var(--ink); }
+  .plate-name { padding: 0; font-size: 15px; }
+  .plate-score { font-size: 36px; line-height: 1.1; }
+  .share { display: none; }
+  .status { min-height: 0; padding: 6px 10px; font-size: 13px; }
+  .wins { margin: 0; font-size: 13px; }
+  .wins b { font-size: 16px; }
+  .face { border-width: 2.5px; }
+  .face-red { box-shadow: inset 0 0 0 3px var(--card); }
+  .overlay p { font-size: 14px; }
+  .controls { padding-top: 14px; gap: 6px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { transition: none !important; animation: none !important; }
+}
