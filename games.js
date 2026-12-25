@@ -266,6 +266,50 @@
       bestKey: 'orcaArcade.cratePush.best',
       bestLabel: 'STG',
     },
+    {
+      id: 'num-grid',
+      title: 'Num Grid',
+      genre: '퍼즐',
+      bg: '#e5eef5',
+      url: 'games/num-grid/',
+      controls: '1~9 입력 · N 메모 · Z 되돌리기',
+      description: '행·열·3×3 박스에 1~9를 채우는 숫자 논리 퍼즐(36판 유일 해 검증, 메모·충돌 강조)입니다.',
+      bestKey: 'orcaArcade.numGrid.best',
+      bestLabel: 'CLR',
+    },
+    {
+      id: 'tile-fifteen',
+      title: 'Tile Fifteen',
+      genre: '퍼즐',
+      bg: '#f5e9dc',
+      url: 'games/tile-fifteen/',
+      controls: '타일 클릭 / 방향키 · Z 되돌리기',
+      description: '3×3~5×5 격자에서 숫자 타일을 순서대로 정렬하는 슬라이딩 퍼즐(패리티 풀이 보장)입니다.',
+      bestKey: 'orcaArcade.tileFifteen.best',
+      bestLabel: 'CLR',
+    },
+    {
+      id: 'node-untangle',
+      title: 'Node Untangle',
+      genre: '퍼즐',
+      bg: '#e0f0e6',
+      url: 'games/node-untangle/',
+      controls: '노드 드래그 · R 재시작',
+      description: '얽힌 그래프의 노드를 드래그해 교차선을 0개로 만드는 평면 그래프 퍼즐(6~20노드)입니다.',
+      bestKey: 'orcaArcade.nodeUntangle.best',
+      bestLabel: 'STG',
+    },
+    {
+      id: 'pair-match',
+      title: 'Pair Match',
+      genre: '퍼즐',
+      bg: '#f3e5f0',
+      url: 'games/pair-match/',
+      controls: '카드 클릭 · R 재시작',
+      description: '자체 제작 기하 SVG 심볼로 짝을 찾는 기억력 카드 퍼즐(4×3 / 4×4 / 6×4)입니다.',
+      bestKey: 'orcaArcade.pairMatch.best',
+      bestLabel: 'CLR',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -516,6 +560,69 @@
         svgEl('circle', { cx: 152, cy: 75, r: 10, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
         svgEl('rect', { x: 104, y: 60, width: 30, height: 30, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
         svgEl('circle', { cx: 84, cy: 75, r: 11, fill: '#6d28d9', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'num-grid': {
+        const nums = [['5', '', '9'], ['', '3', ''], ['7', '', '1']];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const x = 66 + c * 36;
+            const y = 21 + r * 36;
+            svgEl('rect', { x, y, width: 36, height: 36, fill: (r + c) % 2 === 0 ? '#fffdf8' : '#ebe3d3', stroke: '#141414', 'stroke-width': 2.5 }, s);
+            if (nums[r][c]) {
+              const t = svgEl('text', { x: x + 18, y: y + 25, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: r === 1 ? '#1d4ed8' : '#141414' }, s);
+              t.textContent = nums[r][c];
+            }
+          }
+        }
+        break;
+      }
+      case 'tile-fifteen': {
+        const vals = ['1', '2', '3', '4', '5', '6', '7', ''];
+        vals.forEach((v, i) => {
+          const r = Math.floor(i / 4);
+          const c = i % 4;
+          const x = 48 + c * 36;
+          const y = 39 + r * 36;
+          if (!v) return;
+          svgEl('rect', { x, y, width: 34, height: 34, fill: i % 2 === 0 ? '#fffdf8' : '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+          const t = svgEl('text', { x: x + 17, y: y + 23, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: '#141414' }, s);
+          t.textContent = v;
+        });
+        break;
+      }
+      case 'node-untangle': {
+        const pts = [[62, 42], [178, 42], [178, 112], [62, 112], [120, 76]];
+        [[0, 2], [1, 3]].forEach(([a, b]) => {
+          svgEl('line', { x1: pts[a][0], y1: pts[a][1], x2: pts[b][0], y2: pts[b][1], stroke: '#d93b2b', 'stroke-width': 3 }, s);
+        });
+        [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [2, 4]].forEach(([a, b]) => {
+          svgEl('line', { x1: pts[a][0], y1: pts[a][1], x2: pts[b][0], y2: pts[b][1], stroke: '#166534', 'stroke-width': 2.5 }, s);
+        });
+        pts.forEach(([x, y], i) => {
+          svgEl('circle', { cx: x, cy: y, r: 9, fill: i === 4 ? '#f5b82e' : '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        });
+        break;
+      }
+      case 'pair-match': {
+        const cards = [
+          [56, 26, '#d93b2b', 'diamond'],
+          [104, 26, '#141414', 'back'],
+          [152, 26, '#1d4ed8', 'circle'],
+          [56, 80, '#1d4ed8', 'circle'],
+          [104, 80, '#d93b2b', 'diamond'],
+          [152, 80, '#141414', 'back'],
+        ];
+        cards.forEach(([x, y, c, kind]) => {
+          svgEl('rect', { x, y, width: 36, height: 46, rx: 4, fill: kind === 'back' ? '#141414' : '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+          if (kind === 'diamond') {
+            svgEl('polygon', { points: `${x + 18},${y + 11} ${x + 28},${y + 23} ${x + 18},${y + 35} ${x + 8},${y + 23}`, fill: c }, s);
+          } else if (kind === 'circle') {
+            svgEl('circle', { cx: x + 18, cy: y + 23, r: 9, fill: c }, s);
+          } else {
+            svgEl('rect', { x: x + 9, y: y + 12, width: 18, height: 22, fill: '#f5b82e' }, s);
+          }
+        });
         break;
       }
       default:

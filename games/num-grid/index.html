@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Num Grid · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <h1 class="game-title">Num Grid</h1>
+      <div class="stats">
+        <div class="stat"><span class="label">시간</span><span class="value" id="time">00:00</span></div>
+        <div class="stat"><span class="label">남은 칸</span><span class="value" id="left">0</span></div>
+        <div class="stat"><span class="label">푼 퍼즐</span><span class="value" id="best">0</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="buttons" id="difficulties" role="group" aria-label="난이도 선택"></div>
+      <div class="buttons">
+        <button type="button" class="btn" id="newBtn">새 퍼즐</button>
+        <button type="button" class="btn" id="undoBtn" disabled>되돌리기</button>
+        <button type="button" class="btn" id="restartBtn">다시</button>
+        <button type="button" class="btn" id="pauseBtn">일시정지</button>
+        <button type="button" class="btn" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </div>
+
+    <div class="play">
+      <div class="board-wrap" id="boardWrap">
+        <div class="board" id="board" role="group" aria-label="숫자 판"></div>
+        <section class="overlay" id="overlay" aria-live="polite">
+          <h2 id="overlayTitle">Num Grid</h2>
+          <p id="overlayText"></p>
+          <button type="button" class="btn primary" id="overlayBtn">시작</button>
+          <p class="hint" id="overlayHint"></p>
+        </section>
+      </div>
+      <div class="pad" id="pad">
+        <div class="digits" id="digits" role="group" aria-label="숫자 입력"></div>
+        <div class="pad-tools">
+          <button type="button" class="btn notes-btn" id="notesBtn" aria-pressed="false">메모 끔</button>
+          <button type="button" class="btn" id="eraseBtn">지우기</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> 칸 이동</span>
+      <span><kbd>1</kbd> ~ <kbd>9</kbd> 입력</span>
+      <span><kbd>0</kbd> / <kbd>Backspace</kbd> 지우기</span>
+      <span><kbd>N</kbd> 메모</span>
+      <span><kbd>Z</kbd> 되돌리기</span>
+      <span><kbd>R</kbd> 다시</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>M</kbd> 소리</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
