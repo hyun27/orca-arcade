@@ -8,6 +8,8 @@
 - **[game-guides-feature.md](game-guides-feature.md)** — 허브 50종 게임 방법·설명 매뉴얼 모달 설계, 데이터 분리, 접근성 및 검증 기록
 - **[games-i18n-architecture.md](games-i18n-architecture.md)** — 개별 게임 35종 공통 한→영(i18n) 런타임·사전 아키텍처 및 35종 전수 검증 기록
 - **[pr-12-guides-and-i18n.md](pr-12-guides-and-i18n.md)** — PR #12 머지 리퀘스트 문서 (배경/변경/검증/리스크)
+- **[backroom-lounge-and-jobs.md](backroom-lounge-and-jobs.md)** — 인게임 매뉴얼, 배팅 용어 해설, 비밀 라운지 이스터에그 및 칩 벌기 2종 설계·검증 기록
+- **[pr-13-secret-lounge-and-60-games.md](pr-13-secret-lounge-and-60-games.md)** — PR #13 머지 리퀘스트 문서 (배경/변경/검증/안내)
 - **[puzzle-games-architecture.md](puzzle-games-architecture.md)** — 퍼즐 컬렉션(1~3차) 설계, 아이디어-표현 이분법 기반 라이선스 검토, BFS/유일 해/줄 논리 검증 결과
 - **[card-games-architecture.md](card-games-architecture.md)** — 카드 장르 설계, 비도박·무료 가상 칩 원칙, 전체 2,598,960가지 포커 조합 검증 기록
 - **[variety-games-architecture.md](variety-games-architecture.md)** — 다양성 배치(1~6차) 게임별 메커니즘, 검증 결과, 미검증 항목

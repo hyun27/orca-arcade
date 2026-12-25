@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spin Wheel · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html" id="backLink">← 아케이드</a>
+      <h1 class="game-title">Spin Wheel</h1>
+      <div class="stats">
+        <div class="stat"><span class="label" id="chipsLabel">보유 칩</span><span class="value" id="chips">500</span></div>
+        <div class="stat"><span class="label" id="lastLabel">직전</span><span class="value" id="lastVal">-</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="badge" id="notice">12칸 미니 룰렛</span>
+      <button type="button" id="spinBtn">돌리기!</button>
+    </div>
+
+    <section class="stage">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true">▼</div>
+        <canvas id="wheel" width="280" height="280"></canvas>
+      </div>
+      <div class="status-msg" id="statusMsg">색상이나 홀/짝을 고르고 돌리기!를 누르세요.</div>
+
+      <div class="bet-row" id="betChips">
+        <button type="button" class="chip-btn" data-bet="10">10</button>
+        <button type="button" class="chip-btn active" data-bet="25">25</button>
+        <button type="button" class="chip-btn" data-bet="50">50</button>
+        <button type="button" class="chip-btn" data-bet="100">100</button>
+      </div>
+
+      <div class="pick-row">
+        <button type="button" class="pick-btn red active" data-pick="red" id="redBtn">빨강 · 2× </button>
+        <button type="button" class="pick-btn black" data-pick="black" id="blackBtn">검정 · 2×</button>
+        <button type="button" class="pick-btn odd" data-pick="odd" id="oddBtn">홀 · 2×</button>
+        <button type="button" class="pick-btn even" data-pick="even" id="evenBtn">짝 · 2×</button>
+        <button type="button" class="pick-btn zero" data-pick="zero" id="zeroBtn">0 (골드) · 10×</button>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <span id="hint">0(골드)에 멈추면 10배 배당!</span>
+      <div class="job-links">
+        <a class="job-link" href="../ore-break/index.html">⛏ Ore Break</a>
+        <a class="job-link" href="../dish-wash/index.html">🫧 Dish Dash</a>
+        <a class="job-link" href="../parcel-sort/index.html">📦 Parcel Sort</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../shared/chip-bank.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/betting-glossary.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>

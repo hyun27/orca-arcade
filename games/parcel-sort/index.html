@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcel Sort · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html" id="backLink">← 아케이드</a>
+      <h1 class="game-title">Parcel Sort</h1>
+      <div class="stats">
+        <div class="stat"><span class="label" id="earnedLabel">누적 칩</span><span class="value" id="earned">0</span></div>
+        <div class="stat"><span class="label" id="sortedLabel">분류</span><span class="value" id="sorted">0</span></div>
+        <div class="stat"><span class="label" id="comboLabel">콤보</span><span class="value" id="combo">0</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="badge" id="notice">상자 색·기호에 맞춰 좌·하·우로 분류!</span>
+      <div class="buttons">
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </div>
+
+    <section class="stage">
+      <div class="next-queue" id="nextQueue" aria-label="다음 택배 대기열"></div>
+      <div class="parcel-box" id="parcelBox">
+        <span class="parcel-icon" id="parcelIcon">▲</span>
+        <span class="parcel-name" id="parcelName">긴급</span>
+      </div>
+      <div class="status-msg" id="statusMsg">← / ↓ / → 키 또는 아래 버튼으로 상자를 분류하세요!</div>
+
+      <div class="bins">
+        <button type="button" class="bin-btn left" data-bin="left">
+          <kbd>←</kbd> <span id="binLeftLabel">빨강 (▲)</span>
+        </button>
+        <button type="button" class="bin-btn down" data-bin="down">
+          <kbd>↓</kbd> <span id="binDownLabel">초록 (●)</span>
+        </button>
+        <button type="button" class="bin-btn right" data-bin="right">
+          <kbd>→</kbd> <span id="binRightLabel">파랑 (■)</span>
+        </button>
+      </div>
+
+      <div class="overlay" id="pauseOverlay" hidden>
+        <h2 id="pauseTitle">일시정지</h2>
+        <button type="button" class="primary" id="resumeBtn">계속하기</button>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <span id="hint">정답 +6칩 (콤보 보너스) · 오답 -4칩</span>
+      <div class="job-links">
+        <a class="job-link" href="../ore-break/index.html" id="oreLink">⛏ 광석 부수기</a>
+        <a class="job-link" href="../dish-wash/index.html" id="dishLink">🫧 설거지</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../shared/chip-bank.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>

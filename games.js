@@ -317,7 +317,7 @@
       bg: '#e1eee5',
       url: 'games/twenty-one/',
       controls: 'D 딜 · H 히트 · S 스탠드',
-      description: 'Hit/Stand/Double Down과 내추럴 21(3:2)을 지원하는 클래식 21 카드 게임입니다. 무료 가상 칩 전용.',
+      description: 'Hit/Stand/Double Down과 내추럴 21(3:2)을 지원하는 클래식 21 카드 게임.',
       bestKey: 'orcaArcade.twentyOne.best',
       bestLabel: 'CHIP',
     },
@@ -328,7 +328,7 @@
       bg: '#efe2f2',
       url: 'games/blind-duel/',
       controls: '콜 / 레이즈 / 폴드',
-      description: '상대 카드 1장만 보고 베팅하는 심리전 듀얼입니다. 10 폴드 페널티·블러핑 AI·무료 가상 칩.',
+      description: '상대 카드 1장만 보고 베팅하는 심리전 듀얼. 10 폴드 벌칙과 블러핑 AI 포함.',
       bestKey: 'orcaArcade.blindDuel.best',
       bestLabel: 'CHIP',
     },
@@ -515,7 +515,7 @@
       bg: '#efe3f2',
       url: 'games/point-nine/',
       controls: '사이드 선택 · D 딜',
-      description: '플레이어와 뱅커의 카드 합(mod 10)으로 9에 가까운 쪽을 맞히는 카드 게임입니다. 무료 가상 칩 전용.',
+      description: '플레이어와 뱅커의 카드 합(mod 10)으로 9에 가까운 쪽을 맞히는 카드 게임.',
       bestKey: 'orcaArcade.pointNine.best',
       bestLabel: 'CHIP',
     },
@@ -551,6 +551,116 @@
       description: '수직 작살로 튕기는 구슬을 대→중→소로 분열시켜 정리하는 5스테이지 슈팅 게임입니다.',
       bestKey: 'orcaArcade.waveBouncer.best',
       bestLabel: 'BEST',
+    },
+    {
+      id: 'ore-break',
+      title: 'Ore Break',
+      genre: '액션',
+      bg: '#ebe1d1',
+      url: 'games/ore-break/',
+      controls: '마우스 클릭 (3×3 격자)',
+      description: '3×3 격자의 암석(화강암~다이아)을 클릭해 부수며 칩을 모으는 채굴 게임.',
+      bestKey: 'orcaArcade.earnedChips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'dish-wash',
+      title: 'Dish Dash',
+      genre: '액션',
+      bg: '#dbeefa',
+      url: 'games/dish-wash/',
+      controls: '←↑↓→ 조합 · Space 헹구기',
+      description: '5~10개 랜덤 방향키 조합을 순서대로 입력하고 Space로 헹궈 연습 칩을 버는 설거지 게임입니다.',
+      bestKey: 'orcaArcade.earnedChips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'odd-even',
+      title: 'Odd-Even',
+      genre: '카드',
+      bg: '#f2e4df',
+      url: 'games/odd-even/',
+      controls: '1 홀 · 2 짝 · 3 더블',
+      description: '주사위 두 개의 합이 홀인지 짝인지 더블인지 맞히는 게임.',
+      bestKey: 'orcaArcade.oddEven.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'track-race',
+      title: 'Track Race',
+      genre: '액션',
+      bg: '#ece3cf',
+      url: 'games/track-race/',
+      controls: '러너 클릭 · 출발!',
+      description: '배당률이 다른 5마리 러너 중 우승자를 맞히는 미니 경마.',
+      bestKey: 'orcaArcade.trackRace.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'spin-wheel',
+      title: 'Spin Wheel',
+      genre: '카드',
+      bg: '#f5e6d8',
+      url: 'games/spin-wheel/',
+      controls: '베팅 선택 · 돌리기!',
+      description: '12칸 휠에서 빨강·검정·홀짝·0(골드 10×)을 맞히는 미니 룰렛.',
+      bestKey: 'orcaArcade.spinWheel.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'parcel-sort',
+      title: 'Parcel Sort',
+      genre: '액션',
+      bg: '#e6edd9',
+      url: 'games/parcel-sort/',
+      controls: '← / ↓ / → 분류',
+      description: '상자 색과 기호에 맞춰 좌·하·우로 빠르게 분류해 칩을 버는 게임.',
+      bestKey: 'orcaArcade.earnedChips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'crash-rocket',
+      title: 'Crash Rocket',
+      genre: '액션',
+      bg: '#efe2d8',
+      url: 'games/crash-rocket/',
+      controls: 'Space 발사 / 탈출',
+      description: '1.00×부터 치솟는 배율이 폭발하기 전에 탈출하는 타이밍 게임.',
+      bestKey: 'orcaArcade.crashRocket.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'mine-gems',
+      title: 'Mine Gems',
+      genre: '퍼즐',
+      bg: '#dfece2',
+      url: 'games/mine-gems/',
+      controls: '타일 클릭 · 챙기기',
+      description: '5×5 판에 숨은 폭탄 4개를 피해 보석을 열고 배율을 챙기는 게임.',
+      bestKey: 'orcaArcade.mineGems.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'triple-reels',
+      title: 'Triple Reels',
+      genre: '카드',
+      bg: '#f5e8d4',
+      url: 'games/triple-reels/',
+      controls: 'Space / 돌리기!',
+      description: '기호 2~3개를 맞춰 2×~20× 배당을 노리는 3릴 레트로 슬롯.',
+      bestKey: 'orcaArcade.tripleReels.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'shell-game',
+      title: 'Shell Game',
+      genre: '액션',
+      bg: '#f0dfd8',
+      url: 'games/shell-game/',
+      controls: '컵 클릭 / 1~3 키',
+      description: '섞이는 3개 컵 중 공이 숨은 컵을 찾아내는 3× 야바위 게임.',
+      bestKey: 'orcaArcade.shellGame.chips',
+      bestLabel: 'CHIP',
     },
   ];
 
@@ -1089,6 +1199,108 @@
         svgEl('line', { x1: 16, y1: 134, x2: 224, y2: 134, stroke: '#141414', 'stroke-width': 3 }, s);
         break;
       }
+      case 'ore-break': {
+        svgEl('polygon', { points: '68,120 56,82 82,36 128,28 170,52 178,96 154,126', fill: '#57534e', stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('polygon', { points: '88,58 106,50 112,68 94,74', fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('polygon', { points: '132,78 152,70 156,92 136,96', fill: '#38bdf8', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('line', { x1: 120, y1: 30, x2: 110, y2: 68, stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('line', { x1: 110, y1: 68, x2: 134, y2: 104, stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'dish-wash': {
+        svgEl('circle', { cx: 120, cy: 76, r: 44, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('circle', { cx: 120, cy: 76, r: 28, fill: '#dbeafe', stroke: '#1d4ed8', 'stroke-width': 2 }, s);
+        ['←', '↑', '→'].forEach((glyph, i) => {
+          const x = 76 + i * 32;
+          svgEl('rect', { x, y: 62, width: 24, height: 24, fill: i === 1 ? '#f5b82e' : '#fffdf8', stroke: '#141414', 'stroke-width': 2 }, s);
+          const t = svgEl('text', { x: x + 12, y: 79, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#141414' }, s);
+          t.textContent = glyph;
+        });
+        svgEl('circle', { cx: 66, cy: 36, r: 9, fill: '#bae6fd', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 174, cy: 40, r: 12, fill: '#e0f2fe', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'odd-even': {
+        svgEl('rect', { x: 56, y: 40, width: 54, height: 54, rx: 8, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        const t1 = svgEl('text', { x: 83, y: 76, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#d93b2b' }, s);
+        t1.textContent = '3';
+        svgEl('rect', { x: 130, y: 56, width: 54, height: 54, rx: 8, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        const t2 = svgEl('text', { x: 157, y: 92, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#1d4ed8' }, s);
+        t2.textContent = '4';
+        break;
+      }
+      case 'track-race': {
+        [36, 62, 88, 114].forEach((y, i) => {
+          svgEl('rect', { x: 24, y, width: 184, height: 18, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2 }, s);
+          const rx = [148, 112, 132, 92][i];
+          const rc = ['#f5b82e', '#1d4ed8', '#d93b2b', '#166534'][i];
+          svgEl('rect', { x: rx, y: y + 3, width: 22, height: 12, fill: rc, stroke: '#141414', 'stroke-width': 1.8 }, s);
+        });
+        svgEl('line', { x1: 196, y1: 28, x2: 196, y2: 138, stroke: '#141414', 'stroke-width': 3, 'stroke-dasharray': '5 4' }, s);
+        break;
+      }
+      case 'spin-wheel': {
+        svgEl('circle', { cx: 120, cy: 78, r: 48, fill: '#141414', stroke: '#d4a644', 'stroke-width': 5 }, s);
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3;
+          svgEl('line', { x1: 120, y1: 78, x2: 120 + Math.cos(a) * 46, y2: 78 + Math.sin(a) * 46, stroke: '#d4a644', 'stroke-width': 2 }, s);
+        }
+        svgEl('circle', { cx: 120, cy: 78, r: 14, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polygon', { points: '120,30 112,16 128,16', fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'parcel-sort': {
+        svgEl('rect', { x: 88, y: 26, width: 64, height: 58, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 3 }, s);
+        const tp = svgEl('text', { x: 120, y: 65, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#fffdf8' }, s);
+        tp.textContent = '▲';
+        [['←', '#d93b2b', 42], ['↓', '#166534', 102], ['→', '#1d4ed8', 162]].forEach(([g, c, x]) => {
+          svgEl('rect', { x, y: 100, width: 36, height: 28, fill: c, stroke: '#141414', 'stroke-width': 2 }, s);
+          const t = svgEl('text', { x: x + 18, y: 119, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#fffdf8' }, s);
+          t.textContent = g;
+        });
+        break;
+      }
+      case 'crash-rocket': {
+        svgEl('rect', { x: 26, y: 20, width: 188, height: 110, fill: '#14120f', stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('polyline', { points: '38,116 90,104 140,76 196,34', fill: 'none', stroke: '#f6d57a', 'stroke-width': 4 }, s);
+        svgEl('circle', { cx: 196, cy: 34, r: 7, fill: '#4ade80', stroke: '#141414', 'stroke-width': 2 }, s);
+        const tm = svgEl('text', { x: 96, y: 62, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 900, fill: '#f6d57a' }, s);
+        tm.textContent = '3.4×';
+        break;
+      }
+      case 'mine-gems': {
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const x = 66 + c * 38;
+            const y = 20 + r * 38;
+            const isGem = (r === 0 && c === 1) || (r === 1 && c === 0) || (r === 2 && c === 2);
+            const isBomb = r === 1 && c === 2;
+            svgEl('rect', { x, y, width: 32, height: 32, fill: isGem ? '#166534' : (isBomb ? '#b91c1c' : '#2e2720'), stroke: '#141414', 'stroke-width': 2 }, s);
+            if (isGem || isBomb) {
+              const t = svgEl('text', { x: x + 16, y: y + 22, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 900, fill: isGem ? '#86efac' : '#fecaca' }, s);
+              t.textContent = isGem ? '◆' : '×';
+            }
+          }
+        }
+        break;
+      }
+      case 'triple-reels': {
+        ['7', '7', '7'].forEach((ch, i) => {
+          const x = 44 + i * 54;
+          svgEl('rect', { x, y: 38, width: 44, height: 72, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+          const t = svgEl('text', { x: x + 22, y: 86, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 900, fill: i === 1 ? '#d93b2b' : '#141414' }, s);
+          t.textContent = ch;
+        });
+        break;
+      }
+      case 'shell-game': {
+        [64, 120, 176].forEach((cx, i) => {
+          if (i === 1) svgEl('circle', { cx, cy: 108, r: 10, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+          const y = i === 1 ? 34 : 58;
+          svgEl('rect', { x: cx - 20, y, width: 40, height: 50, rx: 10, fill: '#8c2d19', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        });
+        break;
+      }
       default:
         break;
     }
@@ -1100,6 +1312,7 @@
     favorites: 'orcaArcade.favorites',
     recent: 'orcaArcade.recent',
     lang: 'orcaArcade.lang',
+    lounge: 'orcaArcade.lounge',
     maxRecent: 6,
   };
 
@@ -1109,9 +1322,17 @@
   const I18N = {
     ko: {
       title: 'Orca Arcade — 고전 미니게임 모음집',
-      metaCatalog: '오리지널 아케이드 카탈로그 · 총 50종',
-      tagline1: '설치도, 광고도, 외부 에셋도 없는',
-      tagline2: '순수 브라우저 고전 미니게임 50선.',
+      metaCatalog: '오리지널 아케이드 카탈로그 · 총 60종',
+      loungeBtn: '비밀 라운지',
+      loungeTitle: '비밀 라운지',
+      loungeDesc: '기본 500칩 제공. 게임을 진행하여 칩을 벌고 테이블에 앉으세요!',
+      loungeOre: '⛏ 광석 부수기',
+      loungeDish: '🫧 설거지',
+      loungeParcel: '📦 택배 분류',
+      loungeExit: '나가기',
+      alleyCategory: '비밀 라운지',
+      chipJobsTitle: '칩 벌기',
+      chipJobsDesc: '칩이 부족하면 여기서 채워 가세요.',
       keyPrefix: '공통 조작 ',
       keyPause: '정지',
       keyRestart: '재시작',
@@ -1151,9 +1372,17 @@
     },
     en: {
       title: 'Orca Arcade — Classic Minigame Collection',
-      metaCatalog: 'Original Arcade Catalog · 50 Games',
-      tagline1: 'No installs, no ads, no external assets.',
-      tagline2: '50 pure browser classic minigames.',
+      metaCatalog: 'Original Arcade Catalog · 60 Games',
+      loungeBtn: 'Secret Lounge',
+      loungeTitle: 'Secret Lounge',
+      loungeDesc: 'Start with 500 chips. Play games to earn more and take a seat!',
+      loungeOre: '⛏ Mine Chips',
+      loungeDish: '🫧 Dish Dash',
+      loungeParcel: '📦 Parcel Sort',
+      loungeExit: 'Exit',
+      alleyCategory: 'Secret Lounge',
+      chipJobsTitle: 'Earn Chips',
+      chipJobsDesc: 'Running low? Fill your stack here.',
       keyPrefix: 'Keys ',
       keyPause: 'Pause',
       keyRestart: 'Restart',
@@ -1207,6 +1436,33 @@
   const mastheadKeyLine = document.getElementById('mastheadKeyLine');
   const footerLeft = document.getElementById('footerLeft');
   const langButtons = [...document.querySelectorAll('.lang-btn')];
+  const volEasterEgg = document.getElementById('volEasterEgg');
+  const loungeBtn = document.getElementById('loungeBtn');
+  const loungeBanner = document.getElementById('loungeBanner');
+  const loungeTitle = document.getElementById('loungeTitle');
+  const loungeDesc = document.getElementById('loungeDesc');
+  const loungeOreLink = document.getElementById('loungeOreLink');
+  const loungeDishLink = document.getElementById('loungeDishLink');
+  const loungeParcelLink = document.getElementById('loungeParcelLink');
+  const loungeExitBtn = document.getElementById('loungeExitBtn');
+  const chipJobsSection = document.getElementById('chipJobsSection');
+  const chipJobsTitle = document.getElementById('chipJobsTitle');
+  const chipJobsDesc = document.getElementById('chipJobsDesc');
+  const chipJobsGrid = document.getElementById('chipJobsGrid');
+
+  const ALLEY_KEY = '__alley__';
+  const BETTING_IDS = new Set([
+    'twenty-one', 'blind-duel', 'draw-poker', 'high-low', 'point-nine',
+    'odd-even', 'track-race', 'spin-wheel',
+    'crash-rocket', 'mine-gems', 'triple-reels', 'shell-game',
+  ]);
+  const CHIP_JOB_IDS = new Set(['ore-break', 'dish-wash', 'parcel-sort']);
+  const HIDDEN_BY_DEFAULT = new Set([...BETTING_IDS, ...CHIP_JOB_IDS]);
+  let loungeMode = (() => {
+    try { return localStorage.getItem(STORAGE.lounge) === '1'; }
+    catch { return false; }
+  })();
+  let volClicks = 0;
 
   const guideModal = document.getElementById('guideModal');
   const guideDialog = document.getElementById('guideDialog');
@@ -1287,8 +1543,9 @@
     document.title = dict.title;
     metaCatalogText.textContent = dict.metaCatalog;
 
-    mastheadTagline.textContent = '';
-    mastheadTagline.append(dict.tagline1, document.createElement('br'), dict.tagline2);
+    if (mastheadTagline) {
+      mastheadTagline.textContent = '';
+    }
     appendKeyLine(mastheadKeyLine, dict.keyPrefix, false);
 
     searchInput.placeholder = dict.searchPlaceholder;
@@ -1310,6 +1567,19 @@
     guideCloseBtn.setAttribute('aria-label', dict.closeAria);
     guideCancelBtn.textContent = dict.closeBtn;
     guidePlayLink.textContent = dict.playNow;
+    if (loungeBtn) {
+      loungeBtn.textContent = dict.loungeBtn;
+      loungeTitle.textContent = dict.loungeTitle;
+      loungeDesc.textContent = dict.loungeDesc;
+      loungeOreLink.textContent = dict.loungeOre;
+      loungeDishLink.textContent = dict.loungeDish;
+      if (loungeParcelLink) loungeParcelLink.textContent = dict.loungeParcel;
+      loungeExitBtn.textContent = dict.loungeExit;
+    }
+    if (chipJobsTitle) {
+      chipJobsTitle.textContent = dict.chipJobsTitle;
+      chipJobsDesc.textContent = dict.chipJobsDesc;
+    }
 
     langButtons.forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLang));
@@ -1334,7 +1604,7 @@
     applyLanguage();
   }
 
-  const genres = ['전체', '즐겨찾기', ...new Set(GAMES.map((g) => g.genre))];
+  const baseGenres = ['전체', '즐겨찾기', ...new Set(GAMES.filter((g) => !HIDDEN_BY_DEFAULT.has(g.id)).map((g) => g.genre))];
   let activeGenre = '전체';
   let searchQuery = '';
 
@@ -1382,11 +1652,23 @@
     saveList(STORAGE.recent, recentIds);
   }
 
+  function getCatalogGames() {
+    if (activeGenre === ALLEY_KEY && loungeMode) {
+      return GAMES.filter((g) => BETTING_IDS.has(g.id));
+    }
+    return GAMES.filter((g) => !HIDDEN_BY_DEFAULT.has(g.id));
+  }
+
   function getVisibleGames() {
     const q = searchQuery.trim().toLowerCase();
-    return GAMES.filter((game) => {
-      if (activeGenre === '즐겨찾기' && !favorites.has(game.id)) return false;
-      if (activeGenre !== '전체' && activeGenre !== '즐겨찾기' && game.genre !== activeGenre) return false;
+    const pool = getCatalogGames();
+    return pool.filter((game) => {
+      if (activeGenre === ALLEY_KEY && loungeMode) {
+        if (!BETTING_IDS.has(game.id)) return false;
+      } else {
+        if (activeGenre === '즐겨찾기' && !favorites.has(game.id)) return false;
+        if (activeGenre !== '전체' && activeGenre !== '즐겨찾기' && game.genre !== activeGenre) return false;
+      }
       if (!q) return true;
       const ko = GUIDES_KO[game.id] || {};
       const en = GUIDES_EN[game.id] || {};
@@ -1482,16 +1764,22 @@
 
   function renderFilters() {
     filtersEl.textContent = '';
-    for (const genre of genres) {
+    const normalGames = GAMES.filter((g) => !HIDDEN_BY_DEFAULT.has(g.id));
+    const list = loungeMode ? [...baseGenres, ALLEY_KEY] : baseGenres;
+    for (const genre of list) {
       const count = genre === '전체'
-        ? GAMES.length
+        ? normalGames.length
         : genre === '즐겨찾기'
-          ? favorites.size
-          : GAMES.filter((g) => g.genre === genre).length;
+          ? normalGames.filter((g) => favorites.has(g.id)).length
+          : genre === ALLEY_KEY
+            ? BETTING_IDS.size
+            : normalGames.filter((g) => g.genre === genre).length;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'filter-btn';
-      btn.textContent = `${t().genreLabel[genre] || genre} (${count})`;
+      btn.className = `filter-btn${genre === ALLEY_KEY ? ' alley-btn' : ''}`;
+      btn.textContent = genre === ALLEY_KEY
+        ? `${t().alleyCategory} (${count})`
+        : `${t().genreLabel[genre] || genre} (${count})`;
       btn.setAttribute('aria-pressed', String(genre === activeGenre));
       btn.addEventListener('click', () => {
         activeGenre = genre;
@@ -1502,100 +1790,113 @@
     }
   }
 
+  function createGameCard(game) {
+    const loc = getLocalizedGame(game);
+    const catalogIndex = GAMES.indexOf(game) + 1;
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.setAttribute('data-genre', game.genre);
+
+    const thumb = document.createElement('div');
+    thumb.className = 'thumb';
+    thumb.appendChild(makeArt(game));
+
+    const num = document.createElement('span');
+    num.className = 'card-num';
+    num.textContent = `NO.${String(catalogIndex).padStart(2, '0')}`;
+    thumb.appendChild(num);
+
+    const badge = document.createElement('span');
+    badge.className = 'card-genre';
+    badge.textContent = loc.genreLabel;
+    thumb.appendChild(badge);
+
+    const isFav = favorites.has(game.id);
+    const favBtn = document.createElement('button');
+    favBtn.type = 'button';
+    favBtn.className = 'fav-btn';
+    favBtn.textContent = isFav ? '★' : '☆';
+    favBtn.setAttribute('aria-pressed', String(isFav));
+    favBtn.setAttribute('aria-label', isFav ? t().favRemoveAria(game.title) : t().favAddAria(game.title));
+    favBtn.addEventListener('click', () => toggleFavorite(game.id));
+    thumb.appendChild(favBtn);
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
+    const titleRow = document.createElement('div');
+    titleRow.className = 'card-title-row';
+
+    const title = document.createElement('h2');
+    title.textContent = game.title;
+    titleRow.appendChild(title);
+
+    const bestVal = loadBest(game.bestKey);
+    if (bestVal !== null) {
+      const pill = document.createElement('span');
+      pill.className = 'best-pill';
+      pill.textContent = `${loc.bestLabel} ${bestVal}`;
+      titleRow.appendChild(pill);
+    }
+
+    const desc = document.createElement('p');
+    desc.textContent = loc.description;
+
+    const foot = document.createElement('div');
+    foot.className = 'card-foot';
+
+    const ctrl = document.createElement('span');
+    ctrl.className = 'ctrl-text';
+    ctrl.textContent = loc.controls;
+
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+
+    const guideBtn = document.createElement('button');
+    guideBtn.type = 'button';
+    guideBtn.className = 'guide-btn';
+    guideBtn.textContent = t().guideBtn;
+    guideBtn.setAttribute('aria-label', t().guideBtnAria(game.title));
+    guideBtn.addEventListener('click', () => openGuide(game, guideBtn));
+
+    const link = document.createElement('a');
+    link.className = 'play-link';
+    link.href = game.url;
+    link.textContent = 'PLAY →';
+    link.addEventListener('click', () => recordRecent(game.id));
+
+    actions.append(guideBtn, link);
+    foot.append(ctrl, actions);
+    body.append(titleRow, desc, foot);
+    card.append(thumb, body);
+    return card;
+  }
+
   function renderGrid() {
     gridEl.textContent = '';
     const visible = getVisibleGames();
-    countEl.textContent = `SHOWING ${visible.length} / ${GAMES.length}`;
+    const totalPool = getCatalogGames().length;
+    countEl.textContent = `SHOWING ${visible.length} / ${totalPool}`;
 
     if (!visible.length) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
       empty.textContent = activeGenre === '즐겨찾기' ? t().emptyFav : t().emptySearch;
       gridEl.appendChild(empty);
-      return;
+    } else {
+      visible.forEach((game) => gridEl.appendChild(createGameCard(game)));
     }
 
-    visible.forEach((game) => {
-      const loc = getLocalizedGame(game);
-      const catalogIndex = GAMES.indexOf(game) + 1;
-      const card = document.createElement('article');
-      card.className = 'card';
-      card.setAttribute('data-genre', game.genre);
-
-      const thumb = document.createElement('div');
-      thumb.className = 'thumb';
-      thumb.appendChild(makeArt(game));
-
-      const num = document.createElement('span');
-      num.className = 'card-num';
-      num.textContent = `NO.${String(catalogIndex).padStart(2, '0')}`;
-      thumb.appendChild(num);
-
-      const badge = document.createElement('span');
-      badge.className = 'card-genre';
-      badge.textContent = loc.genreLabel;
-      thumb.appendChild(badge);
-
-      const isFav = favorites.has(game.id);
-      const favBtn = document.createElement('button');
-      favBtn.type = 'button';
-      favBtn.className = 'fav-btn';
-      favBtn.textContent = isFav ? '★' : '☆';
-      favBtn.setAttribute('aria-pressed', String(isFav));
-      favBtn.setAttribute('aria-label', isFav ? t().favRemoveAria(game.title) : t().favAddAria(game.title));
-      favBtn.addEventListener('click', () => toggleFavorite(game.id));
-      thumb.appendChild(favBtn);
-
-      const body = document.createElement('div');
-      body.className = 'card-body';
-
-      const titleRow = document.createElement('div');
-      titleRow.className = 'card-title-row';
-
-      const title = document.createElement('h2');
-      title.textContent = game.title;
-      titleRow.appendChild(title);
-
-      const bestVal = loadBest(game.bestKey);
-      if (bestVal !== null) {
-        const pill = document.createElement('span');
-        pill.className = 'best-pill';
-        pill.textContent = `${loc.bestLabel} ${bestVal}`;
-        titleRow.appendChild(pill);
+    if (chipJobsSection && chipJobsGrid) {
+      const showJobs = loungeMode && activeGenre === ALLEY_KEY;
+      chipJobsSection.hidden = !showJobs;
+      chipJobsGrid.textContent = '';
+      if (showJobs) {
+        GAMES.filter((g) => CHIP_JOB_IDS.has(g.id)).forEach((g) => {
+          chipJobsGrid.appendChild(createGameCard(g));
+        });
       }
-
-      const desc = document.createElement('p');
-      desc.textContent = loc.description;
-
-      const foot = document.createElement('div');
-      foot.className = 'card-foot';
-
-      const ctrl = document.createElement('span');
-      ctrl.className = 'ctrl-text';
-      ctrl.textContent = loc.controls;
-
-      const actions = document.createElement('div');
-      actions.className = 'card-actions';
-
-      const guideBtn = document.createElement('button');
-      guideBtn.type = 'button';
-      guideBtn.className = 'guide-btn';
-      guideBtn.textContent = t().guideBtn;
-      guideBtn.setAttribute('aria-label', t().guideBtnAria(game.title));
-      guideBtn.addEventListener('click', () => openGuide(game, guideBtn));
-
-      const link = document.createElement('a');
-      link.className = 'play-link';
-      link.href = game.url;
-      link.textContent = 'PLAY →';
-      link.addEventListener('click', () => recordRecent(game.id));
-
-      actions.append(guideBtn, link);
-      foot.append(ctrl, actions);
-      body.append(titleRow, desc, foot);
-      card.append(thumb, body);
-      gridEl.appendChild(card);
-    });
+    }
   }
 
   searchInput.addEventListener('input', () => {
@@ -1648,9 +1949,40 @@
     }
   });
 
+  function setLoungeMode(on) {
+    loungeMode = Boolean(on);
+    try { localStorage.setItem(STORAGE.lounge, loungeMode ? '1' : '0'); } catch { /* ignore */ }
+    document.body.classList.toggle('lounge-mode', loungeMode);
+    if (loungeBanner) loungeBanner.hidden = !loungeMode;
+    if (loungeBtn) loungeBtn.setAttribute('aria-pressed', String(loungeMode));
+    if (loungeMode) activeGenre = ALLEY_KEY;
+    else if (activeGenre === ALLEY_KEY) activeGenre = '전체';
+    renderFilters();
+    renderGrid();
+  }
+
+  if (loungeBtn) {
+    loungeBtn.addEventListener('click', () => setLoungeMode(!loungeMode));
+  }
+  if (loungeExitBtn) {
+    loungeExitBtn.addEventListener('click', () => setLoungeMode(false));
+  }
+  if (volEasterEgg) {
+    volEasterEgg.addEventListener('click', () => {
+      volClicks += 1;
+      if (volClicks >= 3) {
+        volClicks = 0;
+        setLoungeMode(!loungeMode);
+      }
+    });
+  }
+
   langButtons.forEach((btn) => {
     btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
   });
 
+  if (loungeMode) {
+    setLoungeMode(true);
+  }
   applyLanguage();
 })();

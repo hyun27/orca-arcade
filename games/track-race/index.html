@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track Race · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html" id="backLink">← 아케이드</a>
+      <h1 class="game-title">Track Race</h1>
+      <div class="stats">
+        <div class="stat"><span class="label" id="chipsLabel">보유 칩</span><span class="value" id="chips">500</span></div>
+        <div class="stat"><span class="label" id="winsLabel">적중</span><span class="value" id="wins">0</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="badge" id="notice">미니 경마 · 5마리 레이스</span>
+      <div class="buttons">
+        <button type="button" id="startBtn">출발!</button>
+      </div>
+    </div>
+
+    <section class="stage">
+      <div class="tracks" id="tracks"></div>
+      <div class="status-msg" id="statusMsg">러너를 고르고 베팅한 뒤 출발!을 누르세요.</div>
+      <div class="bet-row" id="betRow">
+        <button type="button" class="chip-btn" data-bet="10">10</button>
+        <button type="button" class="chip-btn active" data-bet="25">25</button>
+        <button type="button" class="chip-btn" data-bet="50">50</button>
+        <button type="button" class="chip-btn" data-bet="100">100</button>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <span id="hint">배당률이 높은 러너는 느리지만 한 방이 있습니다!</span>
+      <div class="job-links">
+        <a class="job-link" href="../ore-break/index.html">⛏ Ore Break</a>
+        <a class="job-link" href="../dish-wash/index.html">🫧 Dish Dash</a>
+        <a class="job-link" href="../parcel-sort/index.html">📦 Parcel Sort</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../shared/chip-bank.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/betting-glossary.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>

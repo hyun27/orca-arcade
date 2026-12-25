@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odd-Even · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html" id="backLink">← 아케이드</a>
+      <h1 class="game-title">Odd-Even</h1>
+      <div class="stats">
+        <div class="stat"><span class="label" id="chipsLabel">보유 칩</span><span class="value" id="chips">500</span></div>
+        <div class="stat"><span class="label" id="streakLabel">연승</span><span class="value" id="streak">0</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="badge" id="notice">주사위 홀짝 · 더블 5:1</span>
+      <div class="buttons">
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </div>
+
+    <section class="stage">
+      <div class="dice-area" id="diceArea" aria-live="polite">
+        <div class="die" id="die1">?</div>
+        <div class="die" id="die2">?</div>
+      </div>
+      <div class="sum-text" id="sumText">베팅을 고르고 주사위를 굴려보세요!</div>
+
+      <div class="bet-row" id="betChips">
+        <button type="button" class="chip-btn" data-bet="10">10</button>
+        <button type="button" class="chip-btn active" data-bet="25">25</button>
+        <button type="button" class="chip-btn" data-bet="50">50</button>
+        <button type="button" class="chip-btn" data-bet="100">100</button>
+      </div>
+
+      <div class="pick-row">
+        <button type="button" class="pick-btn odd" data-pick="odd" id="oddBtn">홀 (ODD) · 1:1</button>
+        <button type="button" class="pick-btn even" data-pick="even" id="evenBtn">짝 (EVEN) · 1:1</button>
+        <button type="button" class="pick-btn dbl" data-pick="double" id="dblBtn">더블 (같은 눈) · 5:1</button>
+      </div>
+
+      <div class="history" id="history" aria-label="최근 결과"></div>
+    </section>
+
+    <footer class="controls">
+      <span id="keyHint"><kbd>1</kbd> 홀 · <kbd>2</kbd> 짝 · <kbd>3</kbd> 더블 · <kbd>M</kbd> 소리</span>
+      <div class="job-links">
+        <a class="job-link" href="../ore-break/index.html" id="oreLink">⛏ 광석 부수기</a>
+        <a class="job-link" href="../dish-wash/index.html" id="dishLink">🫧 설거지</a>
+        <a class="job-link" href="../parcel-sort/index.html" id="parcelLink">📦 택배 분류</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../shared/chip-bank.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/betting-glossary.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>

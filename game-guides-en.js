@@ -702,5 +702,137 @@
         'Fire directly beneath an orb at the peak of its bounce for safer dodging room after the split.',
       ],
     },
+    'ore-break': {
+      description: 'Click rocks in a 3×3 grid across 4 tiers to earn free practice chips.',
+      controls: 'Mouse Click (3×3 Grid)',
+      goal: 'Break tiered rocks in the 3×3 grid to stock up on free practice chips.',
+      steps: [
+        'Click any of the 9 rocks in the 3×3 grid to crack it open.',
+        'Higher tiers require more clicks (Granite 3 · Iron 5 · Gold 8 · Diamond 12).',
+        'Each broken rock adds free practice chips directly to all five betting games.',
+        'Click-only gameplay—holding Space does not mine.',
+      ],
+      tips: [
+        'Diamond veins take 12 clicks but pay +85 chips!',
+      ],
+    },
+    'dish-wash': {
+      description: 'Enter 5–10 random arrows in order and press Space to rinse dishes for chips.',
+      controls: '←↑↓→ Sequence · Space Rinse',
+      goal: 'Complete random arrow sequences cleanly to earn free practice chips.',
+      steps: [
+        'Press the displayed 5–10 random arrows in exact order.',
+        'After the final arrow, press Space to rinse the dish.',
+        'Every wrong key press counts as a miss and subtracts from your payout.',
+        'Net gain or loss is applied directly to all betting games.',
+      ],
+      tips: [
+        'Accuracy beats speed—mistakes can turn a dish negative!',
+      ],
+    },
+    'odd-even': {
+      description: 'Roll two dice and predict Odd, Even, or Doubles (free practice chips).',
+      controls: '1 Odd · 2 Even · 3 Double',
+      goal: 'Guess whether the two-dice sum is Odd, Even, or a Double.',
+      steps: [
+        'Choose your bet chip amount (10–100).',
+        'Press 1 (Odd), 2 (Even), or 3 (Double) to roll.',
+        'Odd/Even pay 1:1; Doubles pay 5:1.',
+      ],
+      tips: [
+        'Uses free practice chips only—enjoy quick streaks stress-free!',
+      ],
+    },
+    'track-race': {
+      description: 'Pick one of five runners with varied odds and watch them race to the finish.',
+      controls: 'Click Runner · Race!',
+      goal: 'Back the winning runner for free practice chip payouts.',
+      steps: [
+        'Select a runner (2×–8× odds) on the track.',
+        'Choose your bet amount (10–100) and click Race!.',
+        'First runner across the finish line wins.',
+      ],
+      tips: [
+        'Balance steady favorites (1–2) with occasional underdog shots (4–5).',
+      ],
+    },
+    'spin-wheel': {
+      description: 'Spin the 12-slot wheel and bet on Red, Black, Odd, Even, or Gold 0.',
+      controls: 'Select Bet · Spin!',
+      goal: 'Predict where the pointer lands on the 12-slot roulette wheel.',
+      steps: [
+        'Choose a bet amount (10–100).',
+        'Pick Red, Black, Odd, Even (2×), or Gold 0 (10×).',
+        'Click Spin! to watch the wheel slow to a stop.',
+      ],
+      tips: [
+        'Gold 0 hits rarely—but pays 10×!',
+      ],
+    },
+    'parcel-sort': {
+      description: 'Sort red, green, and blue parcels left, down, or right to earn practice chips.',
+      controls: '← / ↓ / → or Click Bin',
+      goal: 'Sort incoming parcels accurately to build combos and earn free chips.',
+      steps: [
+        'Check the current parcel color and shape (Red ▲, Green ●, Blue ■).',
+        'Press ←, ↓, or → (or click the matching bin).',
+        'Correct sorts award +6 chips (+combo bonus); mistakes cost -4 chips.',
+      ],
+      tips: [
+        'Glance ahead at the next-parcel queue to keep your combo rolling.',
+      ],
+    },
+    'crash-rocket': {
+      description: 'Cash out as the multiplier climbs before it crashes.',
+      controls: 'Space Launch / Cash Out',
+      goal: 'Lock in a multiplier before the rocket crashes.',
+      steps: [
+        'Select a bet amount (10–100) and press Launch! or Space.',
+        'Watch the multiplier climb from 1.00× in real time.',
+        'Press Space or Cash Out before it crashes to claim your payout.',
+      ],
+      tips: [
+        'Taking steady early cash-outs beats waiting too long.',
+      ],
+    },
+    'mine-gems': {
+      description: 'Uncover gems on a 5×5 grid while dodging 4 hidden bombs.',
+      controls: 'Click Tile · Cash Out',
+      goal: 'Open gems to grow your multiplier and cash out safely.',
+      steps: [
+        'Pick your bet amount and click Start!.',
+        'Click tiles to reveal gems (◆) and raise your multiplier.',
+        'Click Cash Out before hitting a bomb (×).',
+      ],
+      tips: [
+        'Cashing out after 3–5 gems keeps your stack climbing steadily.',
+      ],
+    },
+    'triple-reels': {
+      description: 'Classic 3-reel retro slot with 2-of-a-kind and 3-of-a-kind payouts.',
+      controls: 'Space / Click Spin',
+      goal: 'Match 2 or 3 symbols across the reels for chip payouts.',
+      steps: [
+        'Select a bet amount (10–100).',
+        'Click Spin! or press Space.',
+        '2 matching pays 2×; 3 matching pays 4× up to 20×.',
+      ],
+      tips: [
+        'Every spin is pure random with no rigging.',
+      ],
+    },
+    'shell-game': {
+      description: 'Follow the 3 cups and pick the one hiding the ball for 3×.',
+      controls: 'Click Cup / Keys 1–3',
+      goal: 'Spot which cup hides the ball after the shuffle.',
+      steps: [
+        'Choose your bet and press Shuffle!.',
+        'Watch the ball get covered and shuffled.',
+        'Pick a cup with a click or keys 1, 2, 3.',
+      ],
+      tips: [
+        'A correct pick pays 3× your bet.',
+      ],
+    },
   };
 })();

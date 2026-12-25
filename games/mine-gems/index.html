@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mine Gems · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html" id="backLink">← 아케이드</a>
+      <h1 class="game-title">Mine Gems</h1>
+      <div class="stats">
+        <div class="stat"><span class="label" id="chipsLabel">보유 칩</span><span class="value" id="chips">500</span></div>
+        <div class="stat"><span class="label" id="multLabel">배율</span><span class="value" id="multVal">1.00×</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="badge" id="notice">5×5 칸 · 폭탄 4개를 피해 보석을 여세요</span>
+      <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+    </div>
+
+    <section class="stage">
+      <div class="board" id="board" role="group" aria-label="5×5 보석 판"></div>
+      <div class="status-msg" id="statusMsg">베팅 후 시작!을 눌러 보석을 하나씩 열어 보세요.</div>
+
+      <div class="bet-row">
+        <button type="button" class="chip-btn" data-bet="10">10</button>
+        <button type="button" class="chip-btn active" data-bet="25">25</button>
+        <button type="button" class="chip-btn" data-bet="50">50</button>
+        <button type="button" class="chip-btn" data-bet="100">100</button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="main-btn" id="actionBtn">시작!</button>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <span id="hint">원하는 순간에 챙기기! 버튼을 눌러 배당 확정</span>
+      <div class="job-links">
+        <a class="job-link" href="../ore-break/index.html" id="oreLink">광석 부수기</a>
+        <a class="job-link" href="../dish-wash/index.html" id="dishLink">설거지</a>
+        <a class="job-link" href="../parcel-sort/index.html" id="parcelLink">택배 분류</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../shared/chip-bank.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/betting-glossary.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>

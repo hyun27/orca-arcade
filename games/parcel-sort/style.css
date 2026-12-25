@@ -1,0 +1,68 @@
+:root {
+  --paper: #f5f0e6;
+  --paper-alt: #ebe3d3;
+  --card: #fffdf8;
+  --ink: #141414;
+  --muted: #52504a;
+  --ochre: #f5b82e;
+  --red: #d93b2b;
+  --green: #166534;
+  --blue: #1d4ed8;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--paper); background-image: radial-gradient(rgba(20,20,20,0.08) 1px, transparent 1px); background-size: 16px 16px; color: var(--ink); font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+.cabinet { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+.hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
+.back-link { padding: 6px 12px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font-size: 13px; font-weight: 800; text-decoration: none; box-shadow: 2px 2px 0 var(--ink); }
+.game-title { margin: 0; font-size: 28px; font-weight: 900; }
+.stats { display: flex; gap: 16px; }
+.stat { display: flex; flex-direction: column; align-items: flex-end; }
+.stat .label { font-size: 11px; color: var(--muted); font-weight: 700; }
+.stat .value { font-family: ui-monospace, Consolas, Menlo, monospace; font-size: 20px; font-weight: 900; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.badge { padding: 4px 10px; border: 1.5px solid var(--ink); background: #fef3c7; font-size: 12px; font-weight: 800; }
+.buttons { display: flex; gap: 8px; }
+button { padding: 8px 12px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+button:hover { background: var(--ochre); }
+button.primary { background: var(--ink); color: var(--paper); }
+
+.stage { position: relative; border: 3px solid var(--ink); background: var(--card); box-shadow: 6px 6px 0 var(--ink); padding: 26px 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.next-queue { display: flex; gap: 8px; }
+.q-item { width: 38px; height: 38px; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 16px; font-weight: 900; color: #fff; opacity: 0.72; }
+.parcel-box {
+  width: 150px;
+  height: 136px;
+  border: 3.5px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 80ms ease;
+}
+.parcel-box.ok { transform: scale(1.06); }
+.parcel-box.bad { animation: shake 200ms ease; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.parcel-icon { font-size: 52px; font-weight: 900; line-height: 1; }
+.parcel-name { font-size: 16px; font-weight: 900; }
+.status-msg { min-height: 24px; font-weight: 800; font-size: 14.5px; text-align: center; }
+.status-msg.gain { color: var(--green); }
+.status-msg.loss { color: var(--red); }
+
+.bins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 480px; }
+.bin-btn { padding: 12px 10px; color: #fff; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bin-btn.left { background: var(--red); }
+.bin-btn.down { background: var(--green); }
+.bin-btn.right { background: var(--blue); }
+.bin-btn:hover { filter: brightness(1.08); background: inherit; }
+kbd { padding: 1px 6px; border: 1.5px solid #141414; background: #fffdf8; color: #141414; font-family: ui-monospace, Consolas, Menlo, monospace; font-size: 11px; font-weight: 900; }
+
+.overlay { position: absolute; inset: 0; background: rgba(245,240,230,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.overlay[hidden] { display: none; }
+.controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.job-links { display: flex; gap: 6px; }
+.job-link { padding: 4px 8px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); text-decoration: none; font-weight: 800; }
+.job-link:hover { background: var(--ochre); }

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shell Game · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html" id="backLink">← 아케이드</a>
+      <h1 class="game-title">Shell Game</h1>
+      <div class="stats">
+        <div class="stat"><span class="label" id="chipsLabel">보유 칩</span><span class="value" id="chips">500</span></div>
+        <div class="stat"><span class="label" id="streakLabel">연승</span><span class="value" id="streak">0</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span class="badge" id="notice">3개 컵 중 공이 숨은 컵을 찾으세요 · 3× 배당</span>
+      <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+    </div>
+
+    <section class="stage">
+      <div class="cups-area" id="cupsArea">
+        <button type="button" class="cup-slot" data-idx="0" aria-label="컵 1">
+          <div class="cup" id="cup0">1</div>
+          <div class="ball" id="ball0">●</div>
+        </button>
+        <button type="button" class="cup-slot" data-idx="1" aria-label="컵 2">
+          <div class="cup" id="cup1">2</div>
+          <div class="ball" id="ball1">●</div>
+        </button>
+        <button type="button" class="cup-slot" data-idx="2" aria-label="컵 3">
+          <div class="cup" id="cup2">3</div>
+          <div class="ball" id="ball2">●</div>
+        </button>
+      </div>
+
+      <div class="status-msg" id="statusMsg">베팅 후 섞기!를 눌러 공을 잘 따라가세요.</div>
+
+      <div class="bet-row">
+        <button type="button" class="chip-btn" data-bet="10">10</button>
+        <button type="button" class="chip-btn active" data-bet="25">25</button>
+        <button type="button" class="chip-btn" data-bet="50">50</button>
+        <button type="button" class="chip-btn" data-bet="100">100</button>
+      </div>
+
+      <button type="button" class="main-btn" id="shuffleBtn">섞기!</button>
+    </section>
+
+    <footer class="controls">
+      <span id="hint">컵이 멈추면 클릭 또는 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 키로 선택</span>
+      <div class="job-links">
+        <a class="job-link" href="../ore-break/index.html" id="oreLink">광석 부수기</a>
+        <a class="job-link" href="../dish-wash/index.html" id="dishLink">설거지</a>
+        <a class="job-link" href="../parcel-sort/index.html" id="parcelLink">택배 분류</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../shared/chip-bank.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/betting-glossary.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>
