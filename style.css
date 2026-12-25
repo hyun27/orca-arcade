@@ -319,6 +319,7 @@ kbd {
 .card[data-genre="액션"] { --genre-color: var(--vermilion); }
 .card[data-genre="슈팅"] { --genre-color: var(--cobalt); }
 .card[data-genre="퍼즐"] { --genre-color: var(--forest); }
+.card[data-genre="카드"] { --genre-color: var(--plum); }
 
 /* ---------- Footer ---------- */
 .footer {

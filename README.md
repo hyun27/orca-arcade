@@ -7,7 +7,7 @@
 - **아케이드 허브 (GitHub Pages)**: https://hyun27.github.io/orca-arcade/
 - **로컬 실행**: 저장소를 받은 뒤 `index.html`을 브라우저에서 바로 열면 오프라인으로도 동작합니다.
 
-## 포함된 게임 (총 28종)
+## 포함된 게임 (총 31종)
 
 ### 우선순위 1 (기본 클래식)
 1. **Prism Breaker** (`games/prism-breaker/`) — 벽돌깨기, 각도 반사, 멀티볼/패들 확장/슬로우 파워업
@@ -50,6 +50,13 @@
 26. **Tile Fifteen** (`games/tile-fifteen/`) — 3×3~5×5 슬라이딩 숫자 타일 (패리티 풀이 보장)
 27. **Node Untangle** (`games/node-untangle/`) — 평면 그래프 선 꼬임 풀기 (6~20노드)
 28. **Pair Match** (`games/pair-match/`) — 자체 기하 SVG 심볼 기억력 카드 짝 맞추기 (4×3~6×4)
+
+### 카드 컬렉션 (무료 가상 칩 전용 · 비도박)
+29. **Twenty-One** (`games/twenty-one/`) — 21 (블랙잭), Hit/Stand/Double Down, 내추럴 21 3:2 지급
+30. **Blind Duel** (`games/blind-duel/`) — 상대 카드 1장만 보고 베팅하는 심리전 듀얼, `10` 폴드 페널티
+31. **Draw Poker** (`games/draw-poker/`) — 5카드 드로우 포커, Hold 토글(`1`~`5`), 1회 교체, 족보 판정
+
+카드 게임 설계 및 건전성 원칙은 [docs/card-games-architecture.md](docs/card-games-architecture.md)에서 확인할 수 있습니다.
 
 자세한 라이선스 검토·구조 설계·검증 기록은 [docs/puzzle-games-architecture.md](docs/puzzle-games-architecture.md)에서 확인할 수 있습니다.
 
