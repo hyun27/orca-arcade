@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cell Deck · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <div class="stat"><span class="label">시간</span><span class="value" id="time">0:00</span></div>
+      <div class="stat"><span class="label">이동</span><span class="value" id="moves">0</span></div>
+      <div class="stat"><span class="label">누적 승리</span><span class="value" id="best">0</span></div>
+      <div class="stat"><span class="label">최대 묶음(장)</span><span class="value" id="capacity">5</span></div>
+      <div class="buttons">
+        <button type="button" class="btn" id="pauseBtn">일시정지</button>
+        <button type="button" class="btn" id="restartBtn">다시 시작</button>
+        <button type="button" class="btn" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button type="button" class="btn" id="undoBtn">되돌리기</button>
+      <button type="button" class="btn" id="autoBtn">자동 정리</button>
+      <p class="status" id="status" role="status"></p>
+    </div>
+
+    <div class="table" id="table">
+      <div class="band" aria-hidden="true"><span>빈 셀</span><span>완성 더미</span></div>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <div class="art" id="overlayArt" aria-hidden="true"></div>
+        <h1 id="overlayTitle">Cell Deck</h1>
+        <p id="overlayText"></p>
+        <button type="button" class="btn primary" id="overlayBtn">게임 시작</button>
+        <p class="hint" id="overlayHint"></p>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span>카드 클릭 후 자리 클릭, 또는 끌어서 이동</span>
+      <span>더블클릭: 완성 더미로</span>
+      <span><kbd>A</kbd> 자동 정리</span>
+      <span><kbd>Z</kbd> 되돌리기</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>R</kbd> 다시 시작</span>
+      <span><kbd>M</kbd> 음소거</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -475,6 +475,39 @@
       bestKey: 'orcaArcade.miniHockey.best',
       bestLabel: 'AI승',
     },
+    {
+      id: 'cell-deck',
+      title: 'Cell Deck',
+      genre: '카드',
+      bg: '#e0ede2',
+      url: 'games/cell-deck/',
+      controls: '클릭/드래그 · A 정리 · Z 되돌리기',
+      description: '52장이 모두 공개된 8열·프리셀 4칸 전략 카드 퍼즐입니다. 슈퍼무브·자동 정리·Undo 지원.',
+      bestKey: 'orcaArcade.cellDeck.best',
+      bestLabel: 'WIN',
+    },
+    {
+      id: 'four-row',
+      title: 'Four Row',
+      genre: '퍼즐',
+      bg: '#e5e9f5',
+      url: 'games/four-row/',
+      controls: '열 클릭 / 1~7 · T 1P/2P',
+      description: '7×6 중력 보드에서 4개를 먼저 한 줄로 잇는 전략 보드 게임(1P AI / 2P 로컬)입니다.',
+      bestKey: 'orcaArcade.fourRow.best',
+      bestLabel: 'AI승',
+    },
+    {
+      id: 'swarm-dodge',
+      title: 'Swarm Dodge',
+      genre: '슈팅',
+      bg: '#f5e2dc',
+      url: 'games/swarm-dodge/',
+      controls: 'WASD 이동 · 마우스/자동 조준',
+      description: '사방에서 몰려오는 기하 적군을 피하고 격파해 업그레이드를 모으는 아레나 서바이벌 슈팅입니다.',
+      bestKey: 'orcaArcade.swarmDodge.best',
+      bestLabel: 'BEST',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -944,6 +977,36 @@
         svgEl('circle', { cx: 68, cy: 75, r: 13, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
         svgEl('circle', { cx: 172, cy: 75, r: 13, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2.5 }, s);
         svgEl('circle', { cx: 120, cy: 75, r: 7, fill: '#141414' }, s);
+        break;
+      }
+      case 'cell-deck': {
+        for (let i = 0; i < 4; i++) {
+          svgEl('rect', { x: 38 + i * 44, y: 22, width: 32, height: 22, rx: 3, fill: i === 1 ? '#f5b82e' : '#fffdf8', stroke: '#141414', 'stroke-width': 2 }, s);
+        }
+        [[38, '#141414', 'A'], [82, '#d93b2b', '7'], [126, '#141414', '6'], [170, '#d93b2b', '5']].forEach(([x, c, rank], i) => {
+          svgEl('rect', { x, y: 58 + (i % 2) * 14, width: 34, height: 56, rx: 4, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.2 }, s);
+          const t = svgEl('text', { x: x + 17, y: 92 + (i % 2) * 14, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 900, fill: c }, s);
+          t.textContent = rank;
+        });
+        break;
+      }
+      case 'four-row': {
+        svgEl('rect', { x: 46, y: 22, width: 148, height: 108, rx: 6, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 3 }, s);
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 4; c++) {
+            const fill = (r === c) ? '#d93b2b' : (r === 2 && c < 2 ? '#f5b82e' : '#fffdf8');
+            svgEl('circle', { cx: 70 + c * 33, cy: 44 + r * 32, r: 11, fill, stroke: '#141414', 'stroke-width': 2 }, s);
+          }
+        }
+        break;
+      }
+      case 'swarm-dodge': {
+        svgEl('circle', { cx: 120, cy: 75, r: 12, fill: '#166534', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        [[56, 36, '#d93b2b'], [182, 42, '#d93b2b'], [64, 112, '#1d4ed8'], [178, 108, '#6d28d9']].forEach(([x, y, c]) => {
+          svgEl('circle', { cx: x, cy: y, r: 9, fill: c, stroke: '#141414', 'stroke-width': 2 }, s);
+        });
+        svgEl('circle', { cx: 92, cy: 56, r: 5, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 1.5 }, s);
+        svgEl('circle', { cx: 150, cy: 62, r: 3.5, fill: '#141414' }, s);
         break;
       }
       default:
