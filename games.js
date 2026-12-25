@@ -508,6 +508,50 @@
       bestKey: 'orcaArcade.swarmDodge.best',
       bestLabel: 'BEST',
     },
+    {
+      id: 'point-nine',
+      title: 'Point Nine',
+      genre: '카드',
+      bg: '#efe3f2',
+      url: 'games/point-nine/',
+      controls: '사이드 선택 · D 딜',
+      description: '플레이어와 뱅커의 카드 합(mod 10)으로 9에 가까운 쪽을 맞히는 카드 게임입니다. 무료 가상 칩 전용.',
+      bestKey: 'orcaArcade.pointNine.best',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'five-line',
+      title: 'Five Line',
+      genre: '퍼즐',
+      bg: '#efe6d5',
+      url: 'games/five-line/',
+      controls: '교차점 클릭 · Z 되돌리기',
+      description: '15×15 격자에서 먼저 5목을 완성하는 전략 보드 게임(1P AI / 2P 로컬, Undo)입니다.',
+      bestKey: 'orcaArcade.fiveLine.best',
+      bestLabel: 'AI승',
+    },
+    {
+      id: 'ring-jump',
+      title: 'Ring Jump',
+      genre: '액션',
+      bg: '#dceaf7',
+      url: 'games/ring-jump/',
+      controls: 'Space / ↑ / 클릭 점프',
+      description: '원형 트랙 위를 돌며 가시를 더블점프로 넘는 원버튼 리듬 액션 게임입니다.',
+      bestKey: 'orcaArcade.ringJump.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'wave-bouncer',
+      title: 'Wave Bouncer',
+      genre: '슈팅',
+      bg: '#e0eee5',
+      url: 'games/wave-bouncer/',
+      controls: '←→ 이동 · Space 작살',
+      description: '수직 작살로 튕기는 구슬을 대→중→소로 분열시켜 정리하는 5스테이지 슈팅 게임입니다.',
+      bestKey: 'orcaArcade.waveBouncer.best',
+      bestLabel: 'BEST',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -1007,6 +1051,42 @@
         });
         svgEl('circle', { cx: 92, cy: 56, r: 5, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 1.5 }, s);
         svgEl('circle', { cx: 150, cy: 62, r: 3.5, fill: '#141414' }, s);
+        break;
+      }
+      case 'point-nine': {
+        svgEl('rect', { x: 46, y: 28, width: 58, height: 88, rx: 6, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        const tp = svgEl('text', { x: 75, y: 82, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 900, fill: '#1d4ed8' }, s);
+        tp.textContent = '9';
+        svgEl('rect', { x: 136, y: 34, width: 58, height: 88, rx: 6, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        const tb = svgEl('text', { x: 165, y: 88, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 900, fill: '#d93b2b' }, s);
+        tb.textContent = '8';
+        break;
+      }
+      case 'five-line': {
+        svgEl('rect', { x: 52, y: 18, width: 136, height: 114, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        for (let i = 1; i <= 3; i++) {
+          svgEl('line', { x1: 52 + i * 34, y1: 18, x2: 52 + i * 34, y2: 132, stroke: '#141414', 'stroke-width': 1.5 }, s);
+          svgEl('line', { x1: 52, y1: 18 + i * 28.5, x2: 188, y2: 18 + i * 28.5, stroke: '#141414', 'stroke-width': 1.5 }, s);
+        }
+        [[86, 46, '#141414'], [120, 75, '#141414'], [154, 103, '#141414'], [120, 46, '#d93b2b'], [86, 103, '#d93b2b']].forEach(([x, y, c]) => {
+          svgEl('circle', { cx: x, cy: y, r: 9, fill: c, stroke: '#141414', 'stroke-width': 1.8 }, s);
+        });
+        break;
+      }
+      case 'ring-jump': {
+        svgEl('circle', { cx: 120, cy: 78, r: 44, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 5 }, s);
+        svgEl('polygon', { points: '120,16 112,34 128,34', fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 168, cy: 52, r: 9, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('circle', { cx: 78, cy: 58, r: 5, fill: '#1d4ed8' }, s);
+        break;
+      }
+      case 'wave-bouncer': {
+        svgEl('circle', { cx: 82, cy: 52, r: 22, fill: '#6d28d9', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('circle', { cx: 162, cy: 76, r: 14, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('line', { x1: 120, y1: 124, x2: 120, y2: 32, stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('polygon', { points: '120,24 114,36 126,36', fill: '#141414' }, s);
+        svgEl('rect', { x: 106, y: 120, width: 28, height: 14, fill: '#166534', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('line', { x1: 16, y1: 134, x2: 224, y2: 134, stroke: '#141414', 'stroke-width': 3 }, s);
         break;
       }
       default:

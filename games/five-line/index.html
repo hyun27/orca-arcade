@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five Line · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <div class="modes" role="group" aria-label="대전 방식">
+        <button type="button" id="soloBtn">1P vs AI</button>
+        <button type="button" id="duoBtn">2P 대전</button>
+      </div>
+      <div class="buttons">
+        <button type="button" id="undoBtn">무르기</button>
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="restartBtn">다시 시작</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <div class="table">
+      <aside class="panel">
+        <h1 class="game-title">Five Line</h1>
+        <div class="plates">
+          <div class="plate" id="inkPlate"><span class="plate-disc ink"></span><span class="plate-name" id="inkName"></span><span class="plate-turn">차례</span></div>
+          <div class="plate" id="redPlate"><span class="plate-disc red"></span><span class="plate-name" id="redName"></span><span class="plate-turn">차례</span></div>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <button type="button" class="primary" id="againBtn" hidden>다시 하기</button>
+        <dl class="stats">
+          <div><dt>놓은 수</dt><dd id="moves">0</dd></div>
+          <div><dt>AI전 승리</dt><dd id="best">0</dd></div>
+        </dl>
+      </aside>
+
+      <div class="stage">
+        <div class="board" id="board" role="group" aria-label="15×15 게임판"></div>
+        <section class="overlay" id="overlay" aria-live="polite">
+          <h2 id="overlayTitle"></h2>
+          <p id="overlayText"></p>
+          <button type="button" class="primary" id="overlayBtn"></button>
+          <p class="hint" id="overlayHint"></p>
+        </section>
+      </div>
+    </div>
+
+    <footer class="controls">
+      <span>클릭·터치 또는 <kbd>방향키</kbd> + <kbd>Enter</kbd></span>
+      <span><kbd>T</kbd> 1P / 2P</span>
+      <span><kbd>Z</kbd> 무르기</span>
+      <span><kbd>R</kbd> 다시 시작</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>M</kbd> 소리</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
