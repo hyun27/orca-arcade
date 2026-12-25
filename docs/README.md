@@ -12,7 +12,7 @@
 - **[backroom-lounge-and-jobs.md](backroom-lounge-and-jobs.md)** — 인게임 매뉴얼, 배팅 용어 해설, 비밀 라운지(16종) 및 칩 벌기(4종), 베팅 배수·원형 칩 그래픽 설계·검증 기록
 - **[pr-13-secret-lounge-and-60-games.md](pr-13-secret-lounge-and-60-games.md)** — PR #13 머지 리퀘스트 문서 (배경/변경/검증/안내)
 - **[pr-14-68-games.md](pr-14-68-games.md)** — PR #14 머지 리퀘스트 문서 (4배수 68종 배치, 병렬 분업, 검증)
-- **[pr-15-lounge-polish-and-names.md](pr-15-lounge-polish-and-names.md)** — PR #15 머지 리퀘스트 문서 (베팅 배수, 칩 그래픽, 대비 개선, 68종 한국어 게임명, 알려진 문제)
+- **[pr-15-lounge-polish-and-names.md](pr-15-lounge-polish-and-names.md)** — PR #15 머지 리퀘스트 문서 (베팅 배수, 칩 그래픽, 대비 개선, 68종 한국어 게임명, 결함 수정)
 - **[puzzle-games-architecture.md](puzzle-games-architecture.md)** — 퍼즐 컬렉션(1~3차) 설계, 아이디어-표현 이분법 기반 라이선스 검토, BFS/유일 해/줄 논리 검증 결과
 - **[card-games-architecture.md](card-games-architecture.md)** — 카드 장르 설계, 비도박·무료 가상 칩 원칙, 전체 2,598,960가지 포커 조합 검증 기록
 - **[variety-games-architecture.md](variety-games-architecture.md)** — 다양성 배치(1~6차) 게임별 메커니즘, 검증 결과, 미검증 항목

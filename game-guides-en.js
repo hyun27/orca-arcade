@@ -652,7 +652,7 @@
       controls: '1·2·3 Side · Space Deal',
       goal: 'Pick the hand whose total modulo 10 is closest to 9. (Free virtual chips)',
       steps: [
-        'Choose 1 (Player), 2 (Banker), or 3 (Tie), pick chip size, and press Space to deal.',
+        'Choose 1 (Player), 2 (Banker), or 3 (Tie), pick chip size (keys 4–9: 10–500), and press Space to deal.',
         'A=1, 2–9=face value, 10/J/Q/K=0; only the ones digit counts.',
         'Natural 8 or 9 ends immediately; otherwise third-card draw rules apply.',
         'Payouts: Player 1:1, Banker 0.95:1, Tie 8:1 (ties push Player/Banker bets).',

@@ -170,6 +170,12 @@ button:disabled {
   color: var(--lounge-gold) !important;
 }
 
+/* 강조 행(브라스 배경)에서는 족보 이름도 어두운 글자를 쓴다 */
+.payouts li:is(.active, .hit, .win, [aria-current="true"]) span:first-child,
+.paytable li:is(.active, .hit, [aria-current="true"]) span:first-child {
+  color: #141414 !important;
+}
+
 .side {
   color: #141414;
 }

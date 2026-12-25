@@ -52,7 +52,7 @@
 | --- | --- |
 | [docs/README.md](docs/README.md) | 문서 전체 안내 및 Orca AI 개발·검증 방식 요약 |
 | [docs/games-catalog.md](docs/games-catalog.md) | **전체 68종 게임 상세 카탈로그** (한국어 명칭, 경로, 조작법, 저장 키, 설명) |
-| [docs/pr-15-lounge-polish-and-names.md](docs/pr-15-lounge-polish-and-names.md) | PR #15 머지 리퀘스트 문서 (베팅 배수·칩 그래픽·대비 개선·한국어 게임명, 알려진 문제) |
+| [docs/pr-15-lounge-polish-and-names.md](docs/pr-15-lounge-polish-and-names.md) | PR #15 머지 리퀘스트 문서 (베팅 배수·칩 그래픽·대비 개선·한국어 게임명, 결함 수정) |
 | [docs/backroom-lounge-and-jobs.md](docs/backroom-lounge-and-jobs.md) | 비밀 라운지 16종·칩 벌기 4종, 공용 칩 지갑, 베팅 배수 설계·검증 기록 |
 | [docs/pr-14-68-games.md](docs/pr-14-68-games.md) | PR #14 머지 리퀘스트 문서 (4배수 68종 배치, 병렬 분업, 검증) |
 | [docs/game-guides-feature.md](docs/game-guides-feature.md) | 허브 매뉴얼 모달 및 `KO / EN` 언어 전환 설계·검증 기록 (PR #12) |

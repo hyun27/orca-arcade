@@ -65,7 +65,7 @@
 | 44 | **Cell Deck** | 프리셀 | 일반 | 카드 | `games/cell-deck/` | 클릭/드래그 · A 정리 · Z 되돌리기 | `orcaArcade.cellDeck.best` (WIN) | 52장이 모두 공개된 8열·프리셀 4칸 전략 카드 퍼즐입니다. 슈퍼무브·자동 정리·Undo 지원. |
 | 45 | **Four Row** | 사목 (4목) | 일반 | 퍼즐 | `games/four-row/` | 열 클릭 / 1~7 · T 1P/2P | `orcaArcade.fourRow.best` (AI승) | 7×6 중력 보드에서 4개를 먼저 한 줄로 잇는 전략 보드 게임(1P AI / 2P 로컬)입니다. |
 | 46 | **Swarm Dodge** | 서바이벌 슈터 | 일반 | 슈팅 | `games/swarm-dodge/` | WASD 이동 · 마우스/자동 조준 | `orcaArcade.swarmDodge.best` (BEST) | 사방에서 몰려오는 기하 적군을 피하고 격파해 업그레이드를 모으는 아레나 서바이벌 슈팅입니다. |
-| 47 | **Point Nine** | 바카라 (9) | 비밀 라운지 | 카드 | `games/point-nine/` | 1·2·3 사이드 · Space 딜 | `orcaArcade.pointNine.best` (CHIP) | 플레이어와 뱅커의 카드 합(mod 10)으로 9에 가까운 쪽을 맞히는 카드 게임. |
+| 47 | **Point Nine** | 바카라 (9) | 비밀 라운지 | 카드 | `games/point-nine/` | 1·2·3 사이드 · 4~9 칩 · Space 딜 | `orcaArcade.pointNine.best` (CHIP) | 플레이어와 뱅커의 카드 합(mod 10)으로 9에 가까운 쪽을 맞히는 카드 게임. |
 | 48 | **Five Line** | 오목 | 일반 | 퍼즐 | `games/five-line/` | 교차점 클릭 · Z 되돌리기 | `orcaArcade.fiveLine.best` (AI승) | 15×15 격자에서 먼저 5목을 완성하는 전략 보드 게임(1P AI / 2P 로컬, Undo)입니다. |
 | 49 | **Ring Jump** | 링 점프 | 일반 | 액션 | `games/ring-jump/` | Space / ↑ / 클릭 점프 | `orcaArcade.ringJump.best` (BEST) | 원형 트랙 위를 돌며 가시를 더블점프로 넘는 원버튼 리듬 액션 게임입니다. |
 | 50 | **Wave Bouncer** | 구슬 쪼개기 | 일반 | 슈팅 | `games/wave-bouncer/` | ←→ 이동 · Space 작살 | `orcaArcade.waveBouncer.best` (BEST) | 수직 작살로 튕기는 구슬을 대→중→소로 분열시켜 정리하는 5스테이지 슈팅 게임입니다. |

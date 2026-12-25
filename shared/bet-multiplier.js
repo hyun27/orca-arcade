@@ -109,6 +109,17 @@
     document.head.appendChild(style);
   }
 
+  // 11종 모두 라운드가 진행되는 동안 칩 버튼을 비활성화하므로 이를 잠금 신호로 쓴다
+  function isRoundLocked() {
+    const chips = [...document.querySelectorAll('.chip-btn[data-bet]')];
+    return chips.length > 0 && chips.every((btn) => btn.disabled);
+  }
+
+  function syncLock() {
+    const locked = isRoundLocked();
+    document.querySelectorAll('.orca-mult-btn').forEach((btn) => { btn.disabled = locked; });
+  }
+
   function syncChipButtons(triggerActiveClick) {
     const chips = [...document.querySelectorAll('.chip-btn[data-bet]')];
     chips.forEach((btn) => {
@@ -133,7 +144,7 @@
   }
 
   function setMult(val) {
-    if (!OPTIONS.includes(val) || val === current) return;
+    if (!OPTIONS.includes(val) || val === current || isRoundLocked()) return;
     current = val;
     saveMult(val);
     syncChipButtons(true);
@@ -166,6 +177,8 @@
 
     betRow.insertAdjacentElement('afterend', wrap);
     syncChipButtons(current !== 1);
+    syncLock();
+    new MutationObserver(syncLock).observe(betRow, { subtree: true, attributes: true, attributeFilter: ['disabled'] });
   }
 
   window.ORCA_BET_MULT = {

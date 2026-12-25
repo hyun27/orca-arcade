@@ -68,6 +68,7 @@
     ui.muteBtn.setAttribute('aria-pressed', String(muted));
     document.querySelectorAll('.chip-btn').forEach((b) => {
       b.classList.toggle('active', Number(b.dataset.bet) === bet);
+      b.disabled = busy;
     });
     document.querySelectorAll('.pick-btn').forEach((b) => {
       b.disabled = busy || chips < bet;
@@ -84,7 +85,8 @@
   function roll(pick) {
     if (busy || chips < bet) return;
     busy = true;
-    chips -= bet;
+    const stake = bet; // 차감액과 당첨금이 항상 같은 베팅액을 쓰도록 고정
+    chips -= stake;
     saveChips();
     ui.die1.classList.add('rolling');
     ui.die2.classList.add('rolling');
@@ -112,19 +114,19 @@
       else if (pick === 'double' && isDouble) { won = true; mult = 6; }
 
       if (won) {
-        const payout = bet * mult;
+        const payout = stake * mult;
         chips += payout;
         streak += 1;
         ui.sumText.className = 'sum-text win';
         ui.sumText.textContent = isEn
-          ? `${d1} + ${d2} = ${sum} (${isOdd ? 'ODD' : 'EVEN'}) · Win +${payout - bet}!`
-          : `${d1} + ${d2} = ${sum} (${isOdd ? '홀' : '짝'}) · 적중! +${payout - bet} 칩`;
+          ? `${d1} + ${d2} = ${sum} (${isOdd ? 'ODD' : 'EVEN'}) · Win +${payout - stake}!`
+          : `${d1} + ${d2} = ${sum} (${isOdd ? '홀' : '짝'}) · 적중! +${payout - stake} 칩`;
       } else {
         streak = 0;
         ui.sumText.className = 'sum-text lose';
         ui.sumText.textContent = isEn
-          ? `${d1} + ${d2} = ${sum} (${isOdd ? 'ODD' : 'EVEN'}) · Miss -${bet}`
-          : `${d1} + ${d2} = ${sum} (${isOdd ? '홀' : '짝'}) · 빗나감 -${bet} 칩`;
+          ? `${d1} + ${d2} = ${sum} (${isOdd ? 'ODD' : 'EVEN'}) · Miss -${stake}`
+          : `${d1} + ${d2} = ${sum} (${isOdd ? '홀' : '짝'}) · 빗나감 -${stake} 칩`;
       }
       saveChips();
       busy = false;
@@ -133,7 +135,11 @@
   }
 
   document.querySelectorAll('.chip-btn').forEach((b) => {
-    b.addEventListener('click', () => { bet = Number(b.dataset.bet); render(); });
+    b.addEventListener('click', () => {
+      if (busy) return;
+      bet = Number(b.dataset.bet);
+      render();
+    });
   });
   document.querySelectorAll('.pick-btn').forEach((b) => {
     b.addEventListener('click', () => roll(b.dataset.pick));

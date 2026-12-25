@@ -572,9 +572,12 @@
     Digit3: () => selectSide('tie'), Numpad3: () => selectSide('tie'),
     KeyR: reset, KeyM: toggleMute, KeyP: togglePause, Escape: togglePause,
   };
+  // 1~3은 사이드 선택이므로 칩은 그다음 숫자(4~9)부터 배정한다
+  const FIRST_STAKE_KEY = Object.keys(SIDES).length + 1;
   CONFIG.stakes.forEach((value, i) => {
-    KEY_ACTIONS[`Digit${i + 1}`] = () => selectStake(value);
-    KEY_ACTIONS[`Numpad${i + 1}`] = KEY_ACTIONS[`Digit${i + 1}`];
+    const key = FIRST_STAKE_KEY + i;
+    KEY_ACTIONS[`Digit${key}`] = () => selectStake(value);
+    KEY_ACTIONS[`Numpad${key}`] = KEY_ACTIONS[`Digit${key}`];
   });
 
   function onKeyDown(event) {
