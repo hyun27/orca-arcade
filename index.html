@@ -12,14 +12,20 @@
     <header class="masthead">
       <div class="masthead-meta">
         <span class="issue-tag">ISSUE 01</span>
-        <span>오리지널 아케이드 카탈로그 · 총 50종</span>
-        <span class="offline-tag">OFFLINE READY</span>
+        <span id="metaCatalogText">오리지널 아케이드 카탈로그 · 총 50종</span>
+        <div class="meta-right">
+          <div class="lang-switch" role="group" aria-label="언어 선택 / Language">
+            <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <span class="offline-tag">OFFLINE READY</span>
+        </div>
       </div>
       <div class="masthead-main">
         <h1>ORCA ARCADE</h1>
         <div class="masthead-note">
-          <p>설치도, 광고도, 외부 에셋도 없는<br>순수 브라우저 고전 미니게임 50선.</p>
-          <p class="key-line">공통 조작 <kbd>Esc</kbd> <kbd>P</kbd> 정지 · <kbd>R</kbd> 재시작 · <kbd>M</kbd> 음소거</p>
+          <p id="mastheadTagline">설치도, 광고도, 외부 에셋도 없는<br>순수 브라우저 고전 미니게임 50선.</p>
+          <p class="key-line" id="mastheadKeyLine">공통 조작 <kbd>Esc</kbd> <kbd>P</kbd> 정지 · <kbd>R</kbd> 재시작 · <kbd>M</kbd> 음소거</p>
         </div>
       </div>
     </header>
@@ -33,7 +39,7 @@
     </section>
 
     <section class="recent-wrap" id="recentWrap" hidden aria-label="최근 플레이한 게임">
-      <span class="recent-label">최근 플레이</span>
+      <span class="recent-label" id="recentLabel">최근 플레이</span>
       <div class="recent-list" id="recentList"></div>
     </section>
 
@@ -45,10 +51,55 @@
     <section class="grid" id="grid" aria-label="게임 목록"></section>
 
     <footer class="footer">
-      <span><strong>ORCA ARCADE</strong> · 순수 HTML5 Canvas / DOM &amp; Web Audio API</span>
+      <span id="footerLeft"><strong>ORCA ARCADE</strong> · 순수 HTML5 Canvas / DOM &amp; Web Audio API</span>
       <span>MIT License · Copyright (c) 2026 hyun27</span>
     </footer>
   </main>
+  <div class="modal-backdrop" id="guideModal" hidden>
+    <div class="guide-dialog" id="guideDialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="guide-head">
+        <div class="guide-meta">
+          <span class="guide-num" id="guideNum"></span>
+          <span class="guide-genre" id="guideGenre"></span>
+        </div>
+        <button type="button" class="guide-close" id="guideCloseBtn" aria-label="설명 닫기">×</button>
+      </div>
+      <div class="guide-body">
+        <h2 class="guide-title" id="guideTitle"></h2>
+        <p class="guide-summary" id="guideSummary"></p>
+
+        <section class="guide-section">
+          <h3 id="guideGoalHeading">목표</h3>
+          <p id="guideGoal"></p>
+        </section>
+
+        <section class="guide-section">
+          <h3 id="guideStepsHeading">게임 하는 방법</h3>
+          <ol class="guide-steps" id="guideSteps"></ol>
+        </section>
+
+        <section class="guide-section">
+          <h3 id="guideControlsHeading">조작법</h3>
+          <div class="guide-controls-box">
+            <span class="guide-controls-text" id="guideControls"></span>
+            <span class="guide-common-keys" id="guideCommonKeys">공통: <kbd>Esc</kbd>/<kbd>P</kbd> 정지 · <kbd>R</kbd> 재시작 · <kbd>M</kbd> 음소거</span>
+          </div>
+        </section>
+
+        <section class="guide-section guide-tips-section" id="guideTipsWrap">
+          <h3 id="guideTipsHeading">플레이 팁</h3>
+          <ul class="guide-tips" id="guideTips"></ul>
+        </section>
+      </div>
+      <div class="guide-foot">
+        <button type="button" class="guide-btn-secondary" id="guideCancelBtn">닫기 (Esc)</button>
+        <a class="guide-btn-primary" id="guidePlayLink" href="#">바로 플레이 →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="game-guides.js"></script>
+  <script src="game-guides-en.js"></script>
   <script src="games.js"></script>
 </body>
 </html>

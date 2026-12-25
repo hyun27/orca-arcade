@@ -1099,7 +1099,98 @@
   const STORAGE = {
     favorites: 'orcaArcade.favorites',
     recent: 'orcaArcade.recent',
+    lang: 'orcaArcade.lang',
     maxRecent: 6,
+  };
+
+  const GUIDES_KO = window.ORCA_GAME_GUIDES || {};
+  const GUIDES_EN = window.ORCA_GAME_GUIDES_EN || {};
+
+  const I18N = {
+    ko: {
+      title: 'Orca Arcade — 고전 미니게임 모음집',
+      metaCatalog: '오리지널 아케이드 카탈로그 · 총 50종',
+      tagline1: '설치도, 광고도, 외부 에셋도 없는',
+      tagline2: '순수 브라우저 고전 미니게임 50선.',
+      keyPrefix: '공통 조작 ',
+      keyPause: '정지',
+      keyRestart: '재시작',
+      keyMute: '음소거',
+      commonPrefix: '공통: ',
+      searchPlaceholder: '게임 이름·설명·조작 검색 (/ 키)',
+      searchAria: '게임 검색',
+      clearSearchAria: '검색어 지우기',
+      randomBtn: '랜덤 게임 →',
+      recentLabel: '최근 플레이',
+      footerDesc: ' · 순수 HTML5 Canvas / DOM & Web Audio API',
+      emptyFav: '즐겨찾기한 게임이 아직 없습니다. 카드 우측 하단 ☆ 버튼을 눌러 추가해 보세요.',
+      emptySearch: '검색 조건에 맞는 게임이 없습니다.',
+      guideBtn: '? 설명',
+      guideBtnAria: (title) => `${title} 게임 방법 및 설명 보기`,
+      favAddAria: (title) => `${title} 즐겨찾기 추가`,
+      favRemoveAria: (title) => `${title} 즐겨찾기 해제`,
+      goalHeading: '목표',
+      stepsHeading: '게임 하는 방법',
+      controlsHeading: '조작법',
+      tipsHeading: '플레이 팁',
+      closeBtn: '닫기 (Esc)',
+      closeAria: '설명 닫기',
+      playNow: '바로 플레이 →',
+      fallbackStep: '화면의 안내에 따라 플레이하세요.',
+      genreLabel: {
+        '전체': '전체',
+        '즐겨찾기': '★ 즐겨찾기',
+        '액션': '액션',
+        '슈팅': '슈팅',
+        '퍼즐': '퍼즐',
+        '카드': '카드',
+      },
+      bestLabel: {
+        AI승: 'AI승',
+      },
+    },
+    en: {
+      title: 'Orca Arcade — Classic Minigame Collection',
+      metaCatalog: 'Original Arcade Catalog · 50 Games',
+      tagline1: 'No installs, no ads, no external assets.',
+      tagline2: '50 pure browser classic minigames.',
+      keyPrefix: 'Keys ',
+      keyPause: 'Pause',
+      keyRestart: 'Restart',
+      keyMute: 'Mute',
+      commonPrefix: 'Common: ',
+      searchPlaceholder: 'Search games, descriptions, controls (/)',
+      searchAria: 'Search games',
+      clearSearchAria: 'Clear search',
+      randomBtn: 'Random Game →',
+      recentLabel: 'RECENT',
+      footerDesc: ' · Pure HTML5 Canvas / DOM & Web Audio API',
+      emptyFav: 'No favorite games yet. Click the ☆ button on a card to save one.',
+      emptySearch: 'No games match your search.',
+      guideBtn: '? Guide',
+      guideBtnAria: (title) => `How to play ${title}`,
+      favAddAria: (title) => `Add ${title} to favorites`,
+      favRemoveAria: (title) => `Remove ${title} from favorites`,
+      goalHeading: 'Objective',
+      stepsHeading: 'How to Play',
+      controlsHeading: 'Controls',
+      tipsHeading: 'Tips',
+      closeBtn: 'Close (Esc)',
+      closeAria: 'Close guide',
+      playNow: 'Play Now →',
+      fallbackStep: 'Follow the on-screen instructions to play.',
+      genreLabel: {
+        '전체': 'All',
+        '즐겨찾기': '★ Favorites',
+        '액션': 'Action',
+        '슈팅': 'Shooter',
+        '퍼즐': 'Puzzle',
+        '카드': 'Card',
+      },
+      bestLabel: {
+        AI승: 'AI W',
+      },
+    },
   };
 
   const filtersEl = document.getElementById('filters');
@@ -1110,6 +1201,138 @@
   const randomBtn = document.getElementById('randomBtn');
   const recentWrap = document.getElementById('recentWrap');
   const recentList = document.getElementById('recentList');
+  const recentLabel = document.getElementById('recentLabel');
+  const metaCatalogText = document.getElementById('metaCatalogText');
+  const mastheadTagline = document.getElementById('mastheadTagline');
+  const mastheadKeyLine = document.getElementById('mastheadKeyLine');
+  const footerLeft = document.getElementById('footerLeft');
+  const langButtons = [...document.querySelectorAll('.lang-btn')];
+
+  const guideModal = document.getElementById('guideModal');
+  const guideDialog = document.getElementById('guideDialog');
+  const guideNum = document.getElementById('guideNum');
+  const guideGenre = document.getElementById('guideGenre');
+  const guideTitle = document.getElementById('guideTitle');
+  const guideSummary = document.getElementById('guideSummary');
+  const guideGoalHeading = document.getElementById('guideGoalHeading');
+  const guideGoal = document.getElementById('guideGoal');
+  const guideStepsHeading = document.getElementById('guideStepsHeading');
+  const guideSteps = document.getElementById('guideSteps');
+  const guideControlsHeading = document.getElementById('guideControlsHeading');
+  const guideControls = document.getElementById('guideControls');
+  const guideCommonKeys = document.getElementById('guideCommonKeys');
+  const guideTipsWrap = document.getElementById('guideTipsWrap');
+  const guideTipsHeading = document.getElementById('guideTipsHeading');
+  const guideTips = document.getElementById('guideTips');
+  const guideCloseBtn = document.getElementById('guideCloseBtn');
+  const guideCancelBtn = document.getElementById('guideCancelBtn');
+  const guidePlayLink = document.getElementById('guidePlayLink');
+
+  let lastFocusedEl = null;
+  let activeGuideGame = null;
+
+  function loadLang() {
+    try {
+      const saved = localStorage.getItem(STORAGE.lang);
+      return saved === 'en' ? 'en' : 'ko';
+    } catch {
+      return 'ko';
+    }
+  }
+
+  let currentLang = loadLang();
+
+  function t() {
+    return I18N[currentLang] || I18N.ko;
+  }
+
+  function getLocalizedGame(game) {
+    const koGuide = GUIDES_KO[game.id] || {};
+    const enGuide = GUIDES_EN[game.id] || {};
+    const isEn = currentLang === 'en';
+    const guide = isEn ? enGuide : koGuide;
+    return {
+      genreLabel: t().genreLabel[game.genre] || game.genre,
+      description: isEn ? (enGuide.description || game.description) : game.description,
+      controls: isEn ? (enGuide.controls || game.controls) : game.controls,
+      bestLabel: (t().bestLabel && t().bestLabel[game.bestLabel]) || game.bestLabel,
+      goal: guide.goal || (isEn ? (enGuide.description || game.description) : game.description),
+      steps: guide.steps || [t().fallbackStep],
+      tips: guide.tips || [],
+    };
+  }
+
+  function appendKeyLine(el, prefix, slashSep = false) {
+    const dict = t();
+    el.textContent = '';
+    el.append(prefix);
+    const makeKbd = (txt) => {
+      const k = document.createElement('kbd');
+      k.textContent = txt;
+      return k;
+    };
+    el.append(makeKbd('Esc'));
+    el.append(slashSep ? '/' : ' ');
+    el.append(makeKbd('P'));
+    el.append(` ${dict.keyPause} · `);
+    el.append(makeKbd('R'));
+    el.append(` ${dict.keyRestart} · `);
+    el.append(makeKbd('M'));
+    el.append(` ${dict.keyMute}`);
+  }
+
+  function applyLanguage() {
+    const dict = t();
+    document.documentElement.lang = currentLang;
+    document.title = dict.title;
+    metaCatalogText.textContent = dict.metaCatalog;
+
+    mastheadTagline.textContent = '';
+    mastheadTagline.append(dict.tagline1, document.createElement('br'), dict.tagline2);
+    appendKeyLine(mastheadKeyLine, dict.keyPrefix, false);
+
+    searchInput.placeholder = dict.searchPlaceholder;
+    searchInput.setAttribute('aria-label', dict.searchAria);
+    clearSearchBtn.setAttribute('aria-label', dict.clearSearchAria);
+    randomBtn.textContent = dict.randomBtn;
+    recentLabel.textContent = dict.recentLabel;
+
+    footerLeft.textContent = '';
+    const strong = document.createElement('strong');
+    strong.textContent = 'ORCA ARCADE';
+    footerLeft.append(strong, dict.footerDesc);
+
+    guideGoalHeading.textContent = dict.goalHeading;
+    guideStepsHeading.textContent = dict.stepsHeading;
+    guideControlsHeading.textContent = dict.controlsHeading;
+    appendKeyLine(guideCommonKeys, dict.commonPrefix, true);
+    guideTipsHeading.textContent = dict.tipsHeading;
+    guideCloseBtn.setAttribute('aria-label', dict.closeAria);
+    guideCancelBtn.textContent = dict.closeBtn;
+    guidePlayLink.textContent = dict.playNow;
+
+    langButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLang));
+    });
+
+    if (activeGuideGame && guideModal && !guideModal.hidden) {
+      populateGuide(activeGuideGame);
+    }
+    renderRecent();
+    renderFilters();
+    renderGrid();
+  }
+
+  function setLanguage(lang) {
+    if (lang !== 'ko' && lang !== 'en') return;
+    currentLang = lang;
+    try {
+      localStorage.setItem(STORAGE.lang, lang);
+    } catch {
+      // 시크릿 모드 등 저장 불가 환경에서는 메모리 상태만 유지
+    }
+    applyLanguage();
+  }
 
   const genres = ['전체', '즐겨찾기', ...new Set(GAMES.map((g) => g.genre))];
   let activeGenre = '전체';
@@ -1165,8 +1388,77 @@
       if (activeGenre === '즐겨찾기' && !favorites.has(game.id)) return false;
       if (activeGenre !== '전체' && activeGenre !== '즐겨찾기' && game.genre !== activeGenre) return false;
       if (!q) return true;
-      return `${game.title} ${game.description} ${game.controls} ${game.genre}`.toLowerCase().includes(q);
+      const ko = GUIDES_KO[game.id] || {};
+      const en = GUIDES_EN[game.id] || {};
+      const genreEn = I18N.en.genreLabel[game.genre] || '';
+      const haystack = [
+        game.title,
+        game.genre,
+        genreEn,
+        game.description,
+        game.controls,
+        ko.goal || '',
+        ...(ko.steps || []),
+        ...(ko.tips || []),
+        en.description || '',
+        en.controls || '',
+        en.goal || '',
+        ...(en.steps || []),
+        ...(en.tips || []),
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
     });
+  }
+
+  function populateGuide(game) {
+    const loc = getLocalizedGame(game);
+    const catalogIndex = GAMES.indexOf(game) + 1;
+
+    guideDialog.setAttribute('data-genre', game.genre);
+    guideNum.textContent = `NO.${String(catalogIndex).padStart(2, '0')}`;
+    guideGenre.textContent = loc.genreLabel;
+    guideTitle.textContent = game.title;
+    guideSummary.textContent = loc.description;
+    guideGoal.textContent = loc.goal;
+    guideControls.textContent = loc.controls;
+
+    guideSteps.textContent = '';
+    loc.steps.forEach((step) => {
+      const li = document.createElement('li');
+      li.textContent = step;
+      guideSteps.appendChild(li);
+    });
+
+    guideTips.textContent = '';
+    guideTipsWrap.hidden = loc.tips.length === 0;
+    loc.tips.forEach((tip) => {
+      const li = document.createElement('li');
+      li.textContent = tip;
+      guideTips.appendChild(li);
+    });
+
+    guidePlayLink.href = game.url;
+  }
+
+  function openGuide(game, triggerEl = null) {
+    if (!guideModal) return;
+    lastFocusedEl = triggerEl || document.activeElement;
+    activeGuideGame = game;
+    populateGuide(game);
+    guideModal.hidden = false;
+    document.body.classList.add('modal-open');
+    guideCloseBtn.focus();
+  }
+
+  function closeGuide() {
+    if (!guideModal || guideModal.hidden) return;
+    guideModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    activeGuideGame = null;
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
   }
 
   function renderRecent() {
@@ -1199,7 +1491,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'filter-btn';
-      btn.textContent = `${genre === '즐겨찾기' ? '★ 즐겨찾기' : genre} (${count})`;
+      btn.textContent = `${t().genreLabel[genre] || genre} (${count})`;
       btn.setAttribute('aria-pressed', String(genre === activeGenre));
       btn.addEventListener('click', () => {
         activeGenre = genre;
@@ -1218,14 +1510,13 @@
     if (!visible.length) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
-      empty.textContent = activeGenre === '즐겨찾기'
-        ? '즐겨찾기한 게임이 아직 없습니다. 카드 우측 하단 ☆ 버튼을 눌러 추가해 보세요.'
-        : '검색 조건에 맞는 게임이 없습니다.';
+      empty.textContent = activeGenre === '즐겨찾기' ? t().emptyFav : t().emptySearch;
       gridEl.appendChild(empty);
       return;
     }
 
     visible.forEach((game) => {
+      const loc = getLocalizedGame(game);
       const catalogIndex = GAMES.indexOf(game) + 1;
       const card = document.createElement('article');
       card.className = 'card';
@@ -1242,7 +1533,7 @@
 
       const badge = document.createElement('span');
       badge.className = 'card-genre';
-      badge.textContent = game.genre;
+      badge.textContent = loc.genreLabel;
       thumb.appendChild(badge);
 
       const isFav = favorites.has(game.id);
@@ -1251,7 +1542,7 @@
       favBtn.className = 'fav-btn';
       favBtn.textContent = isFav ? '★' : '☆';
       favBtn.setAttribute('aria-pressed', String(isFav));
-      favBtn.setAttribute('aria-label', `${game.title} ${isFav ? '즐겨찾기 해제' : '즐겨찾기 추가'}`);
+      favBtn.setAttribute('aria-label', isFav ? t().favRemoveAria(game.title) : t().favAddAria(game.title));
       favBtn.addEventListener('click', () => toggleFavorite(game.id));
       thumb.appendChild(favBtn);
 
@@ -1269,19 +1560,29 @@
       if (bestVal !== null) {
         const pill = document.createElement('span');
         pill.className = 'best-pill';
-        pill.textContent = `${game.bestLabel} ${bestVal}`;
+        pill.textContent = `${loc.bestLabel} ${bestVal}`;
         titleRow.appendChild(pill);
       }
 
       const desc = document.createElement('p');
-      desc.textContent = game.description;
+      desc.textContent = loc.description;
 
       const foot = document.createElement('div');
       foot.className = 'card-foot';
 
       const ctrl = document.createElement('span');
       ctrl.className = 'ctrl-text';
-      ctrl.textContent = game.controls;
+      ctrl.textContent = loc.controls;
+
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
+
+      const guideBtn = document.createElement('button');
+      guideBtn.type = 'button';
+      guideBtn.className = 'guide-btn';
+      guideBtn.textContent = t().guideBtn;
+      guideBtn.setAttribute('aria-label', t().guideBtnAria(game.title));
+      guideBtn.addEventListener('click', () => openGuide(game, guideBtn));
 
       const link = document.createElement('a');
       link.className = 'play-link';
@@ -1289,7 +1590,8 @@
       link.textContent = 'PLAY →';
       link.addEventListener('click', () => recordRecent(game.id));
 
-      foot.append(ctrl, link);
+      actions.append(guideBtn, link);
+      foot.append(ctrl, actions);
       body.append(titleRow, desc, foot);
       card.append(thumb, body);
       gridEl.appendChild(card);
@@ -1318,8 +1620,24 @@
     window.location.href = pick.url;
   });
 
+  if (guideModal) {
+    guideCloseBtn.addEventListener('click', closeGuide);
+    guideCancelBtn.addEventListener('click', closeGuide);
+    guidePlayLink.addEventListener('click', () => {
+      if (activeGuideGame) recordRecent(activeGuideGame.id);
+    });
+    guideModal.addEventListener('click', (e) => {
+      if (e.target === guideModal) closeGuide();
+    });
+  }
+
   window.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (e.key === 'Escape' && guideModal && !guideModal.hidden) {
+      e.preventDefault();
+      closeGuide();
+      return;
+    }
+    if (e.key === '/' && document.activeElement !== searchInput && (!guideModal || guideModal.hidden) && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       searchInput.focus();
     } else if (e.key === 'Escape' && document.activeElement === searchInput && searchQuery) {
@@ -1330,7 +1648,9 @@
     }
   });
 
-  renderRecent();
-  renderFilters();
-  renderGrid();
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  applyLanguage();
 })();

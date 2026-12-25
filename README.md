@@ -22,7 +22,9 @@
 
 ## 허브 편의 기능
 
-- **실시간 검색**: `/` 키로 검색창 포커스, `Esc` 키로 검색어 초기화 (이름·설명·조작·장르 통합 검색)
+- **실시간 검색**: `/` 키로 검색창 포커스, `Esc` 키로 검색어 초기화 (한국어·영어 이름·설명·조작·가이드 키워드 통합 검색)
+- **게임 방법·설명 모달 (`? 설명` / `? Guide`)**: 50종 모든 게임의 목표, 단계별 플레이 방법, 조작법, 팁을 팝업 매뉴얼로 제공 (`Esc`·배경 클릭 닫기, 포커스 복원)
+- **언어 전환 (`KO / EN`)**: 허브와 50종 개별 게임 화면(한글 포함 35종 공통 i18n 런타임 연동)을 한국어/영어로 전환 (`orcaArcade.lang`)
 - **즐겨찾기 (`☆/★`)**: 카드별 즐겨찾기 저장(`orcaArcade.favorites`) 및 `★ 즐겨찾기 (N)` 필터 칩
 - **최근 플레이**: 최근 실행한 최대 6개 게임(`orcaArcade.recent`) 상단 바로가기 바
 - **랜덤 게임 (`랜덤 게임 →`)**: 현재 필터/검색 결과 중 임의 게임 즉시 실행
@@ -43,6 +45,9 @@
 | --- | --- |
 | [docs/README.md](docs/README.md) | 문서 전체 안내 및 Orca AI 개발·검증 방식 요약 |
 | [docs/games-catalog.md](docs/games-catalog.md) | **전체 50종 게임 상세 카탈로그** (경로, 조작법, 저장 키, 설명) |
+| [docs/game-guides-feature.md](docs/game-guides-feature.md) | 허브 50종 매뉴얼 모달 및 `KO / EN` 언어 전환 설계·검증 기록 |
+| [docs/games-i18n-architecture.md](docs/games-i18n-architecture.md) | 개별 게임 35종 공통 한→영(i18n) 런타임·사전 아키텍처 및 검증 기록 |
+| [docs/pr-12-guides-and-i18n.md](docs/pr-12-guides-and-i18n.md) | PR #12 머지 리퀘스트 문서 (배경/변경/검증/리스크) |
 | [docs/puzzle-games-architecture.md](docs/puzzle-games-architecture.md) | 퍼즐 1~3차 설계, 라이선스 검토, 솔버 검증 기록 |
 | [docs/card-games-architecture.md](docs/card-games-architecture.md) | 카드 장르 설계, 건전성(무료 칩) 원칙, 족보 검증 기록 |
 | [docs/variety-games-architecture.md](docs/variety-games-architecture.md) | 다양성 배치 1~6차 설계 및 검증 기록 |
@@ -52,15 +57,18 @@
 
 ```text
 orca-arcade/
-├── index.html      # 아케이드 허브 (검색, 즐겨찾기, 최근 플레이, 랜덤 실행)
-├── style.css       # 포스터 테마 스타일
-├── games.js        # 50종 메타데이터 및 고유 SVG 썸네일 생성기
-├── DESIGN.md       # 디자인 시스템 계약서
-├── docs/           # 전체 카탈로그 및 장르별 설계·라이선스·검증 문서
+├── index.html          # 아케이드 허브 (검색, 즐겨찾기, 최근 플레이, 랜덤 실행, 매뉴얼 모달, KO/EN)
+├── style.css           # 포스터 테마 스타일
+├── games.js            # 50종 메타데이터, 고유 SVG 썸네일 생성기, 허브 i18n/모달 로직
+├── game-guides.js      # 50종 한국어 게임 방법·설명 데이터 모듈
+├── game-guides-en.js   # 50종 영어 메타데이터·가이드 데이터 모듈
+├── shared/             # 개별 게임 공통 런타임(game-i18n.js, game-i18n-dict.js)
+├── DESIGN.md           # 디자인 시스템 계약서
+├── docs/               # 전체 카탈로그 및 장르별 설계·라이선스·검증 문서
 ├── games/
-│   ├── <slug>/     # 각 게임 독립 폴더 (index.html, style.css, game.js)
-│   └── tetris/     # 단일 파일 예외 (index.html)
-├── LICENSE         # MIT License
+│   ├── <slug>/         # 각 게임 독립 폴더 (index.html, style.css, game.js)
+│   └── tetris/         # 단일 파일 예외 (index.html)
+├── LICENSE             # MIT License
 └── README.md
 ```
 
