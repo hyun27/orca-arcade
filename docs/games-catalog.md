@@ -47,9 +47,9 @@
 | 27 | **Node Untangle** | 일반 | 퍼즐 | `games/node-untangle/` | 노드 드래그 · R 재시작 | `orcaArcade.nodeUntangle.best` (STG) | 얽힌 그래프의 노드를 드래그해 교차선을 0개로 만드는 평면 그래프 퍼즐(6~20노드)입니다. |
 | 28 | **Pair Match** | 일반 | 퍼즐 | `games/pair-match/` | 카드 클릭 · R 재시작 | `orcaArcade.pairMatch.best` (CLR) | 자체 제작 기하 SVG 심볼로 짝을 찾는 기억력 카드 퍼즐(4×3 / 4×4 / 6×4)입니다. |
 | 29 | **Twenty-One** | 비밀 라운지 | 카드 | `games/twenty-one/` | Space 딜 · 1 히트 · 2 스탠드 · 3 더블 | `orcaArcade.twentyOne.best` (CHIP) | Hit/Stand/Double Down과 내추럴 21(3:2)을 지원하는 클래식 21 카드 게임. |
-| 30 | **Blind Duel** | 비밀 라운지 | 카드 | `games/blind-duel/` | 콜 / 레이즈 / 폴드 | `orcaArcade.blindDuel.best` (CHIP) | 상대 카드 1장만 보고 베팅하는 심리전 듀얼. 10 폴드 벌칙과 블러핑 AI 포함. |
+| 30 | **Blind Duel** | 비밀 라운지 | 카드 | `games/blind-duel/` | 1 콜 · 2·3 레이즈 · 4 폴드 | `orcaArcade.blindDuel.best` (CHIP) | 상대 카드 1장만 보고 베팅하는 심리전 듀얼. 10 폴드 벌칙과 블러핑 AI 포함. |
 | 31 | **Draw Poker** | 비밀 라운지 | 카드 | `games/draw-poker/` | 1~5 홀드 · Space 드로우 | `orcaArcade.drawPoker.best` (CHIP) | 5장 중 원하는 카드를 홀드해 1회 교체하는 5카드 드로우 포커입니다. 로열 플러시~원페어 판정. |
-| 32 | **High-Low** | 비밀 라운지 | 카드 | `games/high-low/` | ↑ 높음 · ↓ 낮음 · C 캐시아웃 | `orcaArcade.highLow.best` (CHIP) | 다음 카드가 높을지 낮을지 맞히며 잔여 덱 확률 기반 배율을 쌓는 연속 예측 카드 게임입니다. |
+| 32 | **High-Low** | 비밀 라운지 | 카드 | `games/high-low/` | ↑/1 높음 · ↓/2 낮음 · 3 캐시아웃 | `orcaArcade.highLow.best` (CHIP) | 다음 카드가 높을지 낮을지 맞히며 잔여 덱 확률 기반 배율을 쌓는 연속 예측 카드 게임입니다. |
 | 33 | **Sky Shield** | 일반 | 슈팅 | `games/sky-shield/` | 클릭 / Space 요격 발사 | `orcaArcade.skyShield.best` (BEST) | 낙하하는 유성탄을 충격파로 요격해 4개의 신호탑을 지키는 탄도 방어 슈팅 게임입니다. |
 | 34 | **Soft Drop** | 일반 | 액션 | `games/soft-drop/` | ←→ 회전 · ↑/Space 추진 | `orcaArcade.softDrop.best` (BEST) | 중력·속도·기울기·연료를 조절해 평탄한 착륙 패드에 안전하게 안착하는 물리 액션 게임입니다. |
 | 35 | **Deck Solitaire** | 일반 | 카드 | `games/deck-solitaire/` | 클릭/드래그 · D 뽑기 · A 정리 | `orcaArcade.deckSolitaire.best` (WIN) | 7열 클래식 솔리테어 카드 게임입니다. 1장/3장 뽑기, 자동 정리, 드래그·더블클릭, Undo 지원. |

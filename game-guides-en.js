@@ -411,11 +411,11 @@
     },
     'blind-duel': {
       description: 'Mind-game betting duel where you only see your opponent’s card. Free virtual chips.',
-      controls: 'Call / Raise / Fold',
+      controls: '1 Call · 2·3 Raise · 4 Fold',
       goal: 'Win the pot by reading your opponent’s card and betting behavior. (Free virtual chips)',
       steps: [
         'Both players hold one hidden card (1–10); you see only the AI’s card.',
-        'Choose C (Check/Call), 1/2 (Raise), or F (Fold).',
+        'Choose 1 (Check/Call), 2/3 (Raise), or 4 (Fold).',
         'Folding with a 10 triggers a steep penalty—watch carefully!',
         'Track the revealed-card tally to estimate remaining high cards.',
       ],
@@ -439,12 +439,12 @@
     },
     'high-low': {
       description: 'Predict whether the next card is higher or lower with deck-odds multipliers.',
-      controls: '↑ High · ↓ Low · C Cash Out',
+      controls: '↑/1 High · ↓/2 Low · 3 Cash Out',
       goal: 'Chain accurate predictions and cash out before a miss wipes the round. (Free virtual chips)',
       steps: [
-        'Predict whether the next card will be Higher (↑) or Lower (↓).',
+        'Predict whether the next card will be Higher (↑/1) or Lower (↓/2).',
         'Each correct guess multiplies your payout based on remaining deck odds.',
-        'Press C (Cash Out) at any time to lock in your winnings.',
+        'Press 3 (Cash Out) at any time to lock in your winnings.',
         'A wrong guess forfeits the current round’s pot.',
       ],
       tips: [

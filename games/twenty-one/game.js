@@ -590,10 +590,10 @@
 
   const togglePause = () => setPaused(!state.paused);
   const KEY_ACTIONS = {
-    Space: deal, KeyD: deal, Enter: deal, NumpadEnter: deal,
-    Digit1: hit, Numpad1: hit, KeyH: hit,
-    Digit2: stand, Numpad2: stand, KeyS: stand,
-    Digit3: doubleDown, Numpad3: doubleDown, KeyW: doubleDown,
+    Space: deal, Enter: deal, NumpadEnter: deal,
+    Digit1: hit, Numpad1: hit,
+    Digit2: stand, Numpad2: stand,
+    Digit3: doubleDown, Numpad3: doubleDown,
     KeyR: reset, KeyM: toggleMute, KeyP: togglePause, Escape: togglePause,
   };
 

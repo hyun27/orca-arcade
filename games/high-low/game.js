@@ -604,9 +604,11 @@
   const guessHigh = () => guess('high');
   const guessLow = () => guess('low');
   const KEY_ACTIONS = {
-    KeyD: deal, Enter: deal, NumpadEnter: deal,
-    KeyH: guessHigh, ArrowUp: guessHigh, KeyL: guessLow, ArrowDown: guessLow,
-    KeyC: cashOut, KeyR: reset, KeyM: toggleMute, KeyP: togglePause, Escape: togglePause,
+    Space: deal, Enter: deal, NumpadEnter: deal,
+    Digit1: guessHigh, Numpad1: guessHigh, ArrowUp: guessHigh,
+    Digit2: guessLow, Numpad2: guessLow, ArrowDown: guessLow,
+    Digit3: cashOut, Numpad3: cashOut,
+    KeyR: reset, KeyM: toggleMute, KeyP: togglePause, Escape: togglePause,
   };
 
   function onKeyDown(event) {

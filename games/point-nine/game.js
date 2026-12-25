@@ -566,10 +566,10 @@
 
   const togglePause = () => setPaused(!state.paused);
   const KEY_ACTIONS = {
-    Space: deal, KeyD: deal, Enter: deal, NumpadEnter: deal,
-    Digit1: () => selectSide('player'), Numpad1: () => selectSide('player'), KeyQ: () => selectSide('player'),
-    Digit2: () => selectSide('banker'), Numpad2: () => selectSide('banker'), KeyW: () => selectSide('banker'),
-    Digit3: () => selectSide('tie'), Numpad3: () => selectSide('tie'), KeyE: () => selectSide('tie'),
+    Space: deal, Enter: deal, NumpadEnter: deal,
+    Digit1: () => selectSide('player'), Numpad1: () => selectSide('player'),
+    Digit2: () => selectSide('banker'), Numpad2: () => selectSide('banker'),
+    Digit3: () => selectSide('tie'), Numpad3: () => selectSide('tie'),
     KeyR: reset, KeyM: toggleMute, KeyP: togglePause, Escape: togglePause,
   };
   CONFIG.stakes.forEach((value, i) => {

@@ -525,11 +525,13 @@
     KeyP: () => setPaused(!state.paused),
     Escape: () => setPaused(!state.paused),
     KeyR: restart,
-    KeyC: () => playerAct('call'),
-    KeyF: () => playerAct('fold'),
+    Digit1: () => playerAct('call'),
+    Numpad1: () => playerAct('call'),
+    Digit4: () => playerAct('fold'),
+    Numpad4: () => playerAct('fold'),
   };
   CONFIG.raises.forEach((amount, i) => {
-    KEYMAP[`Digit${i + 1}`] = KEYMAP[`Numpad${i + 1}`] = () => playerAct('raise', amount);
+    KEYMAP[`Digit${i + 2}`] = KEYMAP[`Numpad${i + 2}`] = () => playerAct('raise', amount);
   });
 
   window.addEventListener('keydown', (e) => {
