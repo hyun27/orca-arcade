@@ -46,7 +46,7 @@
 | 26 | **Tile Fifteen** | 일반 | 퍼즐 | `games/tile-fifteen/` | 타일 클릭 / 방향키 · Z 되돌리기 | `orcaArcade.tileFifteen.best` (CLR) | 3×3~5×5 격자에서 숫자 타일을 순서대로 정렬하는 슬라이딩 퍼즐(패리티 풀이 보장)입니다. |
 | 27 | **Node Untangle** | 일반 | 퍼즐 | `games/node-untangle/` | 노드 드래그 · R 재시작 | `orcaArcade.nodeUntangle.best` (STG) | 얽힌 그래프의 노드를 드래그해 교차선을 0개로 만드는 평면 그래프 퍼즐(6~20노드)입니다. |
 | 28 | **Pair Match** | 일반 | 퍼즐 | `games/pair-match/` | 카드 클릭 · R 재시작 | `orcaArcade.pairMatch.best` (CLR) | 자체 제작 기하 SVG 심볼로 짝을 찾는 기억력 카드 퍼즐(4×3 / 4×4 / 6×4)입니다. |
-| 29 | **Twenty-One** | 비밀 라운지 | 카드 | `games/twenty-one/` | D 딜 · H 히트 · S 스탠드 | `orcaArcade.twentyOne.best` (CHIP) | Hit/Stand/Double Down과 내추럴 21(3:2)을 지원하는 클래식 21 카드 게임. |
+| 29 | **Twenty-One** | 비밀 라운지 | 카드 | `games/twenty-one/` | Space 딜 · 1 히트 · 2 스탠드 · 3 더블 | `orcaArcade.twentyOne.best` (CHIP) | Hit/Stand/Double Down과 내추럴 21(3:2)을 지원하는 클래식 21 카드 게임. |
 | 30 | **Blind Duel** | 비밀 라운지 | 카드 | `games/blind-duel/` | 콜 / 레이즈 / 폴드 | `orcaArcade.blindDuel.best` (CHIP) | 상대 카드 1장만 보고 베팅하는 심리전 듀얼. 10 폴드 벌칙과 블러핑 AI 포함. |
 | 31 | **Draw Poker** | 비밀 라운지 | 카드 | `games/draw-poker/` | 1~5 홀드 · Space 드로우 | `orcaArcade.drawPoker.best` (CHIP) | 5장 중 원하는 카드를 홀드해 1회 교체하는 5카드 드로우 포커입니다. 로열 플러시~원페어 판정. |
 | 32 | **High-Low** | 비밀 라운지 | 카드 | `games/high-low/` | ↑ 높음 · ↓ 낮음 · C 캐시아웃 | `orcaArcade.highLow.best` (CHIP) | 다음 카드가 높을지 낮을지 맞히며 잔여 덱 확률 기반 배율을 쌓는 연속 예측 카드 게임입니다. |
@@ -64,7 +64,7 @@
 | 44 | **Cell Deck** | 일반 | 카드 | `games/cell-deck/` | 클릭/드래그 · A 정리 · Z 되돌리기 | `orcaArcade.cellDeck.best` (WIN) | 52장이 모두 공개된 8열·프리셀 4칸 전략 카드 퍼즐입니다. 슈퍼무브·자동 정리·Undo 지원. |
 | 45 | **Four Row** | 일반 | 퍼즐 | `games/four-row/` | 열 클릭 / 1~7 · T 1P/2P | `orcaArcade.fourRow.best` (AI승) | 7×6 중력 보드에서 4개를 먼저 한 줄로 잇는 전략 보드 게임(1P AI / 2P 로컬)입니다. |
 | 46 | **Swarm Dodge** | 일반 | 슈팅 | `games/swarm-dodge/` | WASD 이동 · 마우스/자동 조준 | `orcaArcade.swarmDodge.best` (BEST) | 사방에서 몰려오는 기하 적군을 피하고 격파해 업그레이드를 모으는 아레나 서바이벌 슈팅입니다. |
-| 47 | **Point Nine** | 비밀 라운지 | 카드 | `games/point-nine/` | 사이드 선택 · D 딜 | `orcaArcade.pointNine.best` (CHIP) | 플레이어와 뱅커의 카드 합(mod 10)으로 9에 가까운 쪽을 맞히는 카드 게임. |
+| 47 | **Point Nine** | 비밀 라운지 | 카드 | `games/point-nine/` | 1·2·3 사이드 · Space 딜 | `orcaArcade.pointNine.best` (CHIP) | 플레이어와 뱅커의 카드 합(mod 10)으로 9에 가까운 쪽을 맞히는 카드 게임. |
 | 48 | **Five Line** | 일반 | 퍼즐 | `games/five-line/` | 교차점 클릭 · Z 되돌리기 | `orcaArcade.fiveLine.best` (AI승) | 15×15 격자에서 먼저 5목을 완성하는 전략 보드 게임(1P AI / 2P 로컬, Undo)입니다. |
 | 49 | **Ring Jump** | 일반 | 액션 | `games/ring-jump/` | Space / ↑ / 클릭 점프 | `orcaArcade.ringJump.best` (BEST) | 원형 트랙 위를 돌며 가시를 더블점프로 넘는 원버튼 리듬 액션 게임입니다. |
 | 50 | **Wave Bouncer** | 일반 | 슈팅 | `games/wave-bouncer/` | ←→ 이동 · Space 작살 | `orcaArcade.waveBouncer.best` (BEST) | 수직 작살로 튕기는 구슬을 대→중→소로 분열시켜 정리하는 5스테이지 슈팅 게임입니다. |

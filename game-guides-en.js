@@ -397,12 +397,12 @@
     },
     'twenty-one': {
       description: 'Classic 21 with Hit, Stand, Double Down, and 3:2 natural blackjack. Free virtual chips.',
-      controls: 'D Deal · H Hit · S Stand',
+      controls: 'Space Deal · 1 Hit · 2 Stand · 3 Double',
       goal: 'Beat the dealer by getting closer to 21 without busting. (Free virtual chips)',
       steps: [
-        'Place your bet and press D (Deal) to receive two cards.',
-        'Press H (Hit) to draw another card or S (Stand) to hold your total.',
-        'A natural 21 pays 3:2, and Double Down is available on eligible hands.',
+        'Place your bet and press Space (Deal) to receive two cards.',
+        'Press 1 (Hit) to draw another card or 2 (Stand) to hold your total.',
+        'A natural 21 pays 3:2, and press 3 (Double Down) on eligible hands.',
         'Going over 21 busts immediately. Refill virtual chips anytime for free.',
       ],
       tips: [
@@ -649,10 +649,10 @@
     },
     'point-nine': {
       description: 'Predict whether Player or Banker lands closer to 9 (mod 10). Free virtual chips.',
-      controls: 'Select Side · D Deal',
+      controls: '1·2·3 Side · Space Deal',
       goal: 'Pick the hand whose total modulo 10 is closest to 9. (Free virtual chips)',
       steps: [
-        'Choose Q (Player), W (Banker), or E (Tie), pick chip size (1–4), and press D to deal.',
+        'Choose 1 (Player), 2 (Banker), or 3 (Tie), pick chip size, and press Space to deal.',
         'A=1, 2–9=face value, 10/J/Q/K=0; only the ones digit counts.',
         'Natural 8 or 9 ends immediately; otherwise third-card draw rules apply.',
         'Payouts: Player 1:1, Banker 0.95:1, Tie 8:1 (ties push Player/Banker bets).',
