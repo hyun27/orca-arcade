@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테트리스</title>
+<style>
+  :root {
+    --bg: #0e1016; --panel: #181b24; --line: #272c3a;
+    --text: #e8eaf0; --muted: #929ab0; --accent: #5b8cff;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 16px;
+    background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  }
+  .game { display: flex; gap: 20px; align-items: flex-start; }
+  .board-wrap { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  #board { display: block; height: min(600px, calc(100vh - 34px)); aspect-ratio: 1 / 2; }
+  .overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 16px;
+    background: rgb(14 16 22 / .82); text-align: center;
+  }
+  .overlay[hidden] { display: none; }
+  .overlay h1 { font-size: 28px; }
+  .overlay p { color: var(--muted); }
+  .toast {
+    position: absolute; inset: 16% 0 auto; text-align: center; pointer-events: none;
+    font-size: 24px; font-weight: 800; line-height: 1.3; text-shadow: 0 2px 8px #000;
+    animation: fade 1.4s ease-in forwards;
+  }
+  .toast small { display: block; font-size: 15px; color: #ffd75e; }
+  @keyframes fade { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+  aside { width: 210px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wide { grid-column: 1 / -1; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .card h2, dt { font-size: 13px; font-weight: 500; color: var(--muted); }
+  dd { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .preview { padding: 10px 8px; }
+  .preview h2 { text-align: center; }
+  .preview canvas { display: block; width: 80px; height: 52px; margin: 4px auto 0; }
+  .preview.used { opacity: .4; }
+  button {
+    font: inherit; font-weight: 600; color: var(--text); cursor: pointer;
+    padding: 9px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .back-link { grid-column: 1 / -1; text-align: center; text-decoration: none; color: #5fd4c4; font-size: 13px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .back-link:hover { border-color: var(--accent); }
+  .primary { background: var(--accent); border-color: var(--accent); color: #0b0d13; padding: 10px 28px; }
+  .keys { list-style: none; font-size: 13px; color: var(--muted); }
+  .keys li { display: flex; justify-content: space-between; line-height: 1.75; }
+  kbd { font: inherit; color: var(--text); }
+</style>
+</head>
+<body>
+<main class="game">
+  <div class="board-wrap">
+    <canvas id="board" aria-label="테트리스 게임판"></canvas>
+    <div id="toasts" role="status"></div>
+    <div class="overlay" id="overlay">
+      <h1 id="overlayTitle">테트리스</h1>
+      <p id="overlayText">Enter 키로도 시작할 수 있어요</p>
+      <button class="primary" id="overlayBtn">시작</button>
+    </div>
+  </div>
+  <aside>
+    <a class="back-link" href="../../index.html">← 아케이드로 돌아가기</a>
+    <section class="card preview" id="holdCard">
+      <h2>홀드</h2>
+      <canvas id="hold" aria-label="홀드한 블록"></canvas>
+    </section>
+    <section class="card preview">
+      <h2>다음 블록</h2>
+      <canvas id="next" aria-label="다음 블록"></canvas>
+    </section>
+    <dl class="card stats wide">
+      <div class="wide"><dt>점수</dt><dd id="score">0</dd></div>
+      <div><dt>레벨</dt><dd id="level">1</dd></div>
+      <div><dt>라인</dt><dd id="lines">0</dd></div>
+    </dl>
+    <button id="pauseBtn" disabled>일시정지</button>
+    <button id="muteBtn">음소거</button>
+    <button id="restartBtn" class="wide">다시 시작</button>
+    <ul class="card keys wide">
+      <li><kbd>← →</kbd>이동</li>
+      <li><kbd>↓</kbd>빨리 내리기</li>
+      <li><kbd>Space</kbd>바로 내리기</li>
+      <li><kbd>↑ / X</kbd>오른쪽 회전</li>
+      <li><kbd>Z</kbd>왼쪽 회전</li>
+      <li><kbd>C / Shift</kbd>홀드</li>
+      <li><kbd>P / Esc</kbd>일시정지</li>
+      <li><kbd>M</kbd>음소거</li>
+      <li><kbd>R</kbd>다시 시작</li>
+    </ul>
+  </aside>
+</main>
+
+<script>
+'use strict';
+
+// ---------- Constants ----------
+const COLS = 10, ROWS = 20, CELL = 30, PREVIEW_CELL = 18;
+const PREVIEW_W = 80, PREVIEW_H = 52;
+const LOCK_DELAY = 500; // minimum ms a grounded piece stays movable
+const MAX_LOCK_RESETS = 15; // moves/rotations that may restart the lock delay
+
+// Points by number of lines cleared, multiplied by the level.
+const CLEAR_SCORES = {
+  none: [0, 100, 300, 500, 800],
+  mini: [100, 200, 400],
+  full: [400, 800, 1200, 1600],
+};
+const COMBO_SCORE = 50;
+const LINE_NAMES = ['', ' SINGLE', ' DOUBLE', ' TRIPLE'];
+
+// SRS wall kicks as [dx, dy] with y pointing down, keyed by "from>to" rotation
+// (0 = spawn, 1 = right, 2 = upside down, 3 = left).
+const JLSTZ_KICKS = kickTable(
+  [[0, 0], [-1, 0], [-1, -1], [0, 2], [-1, 2]], ['0>1', '2>1'],
+  [[0, 0], [1, 0], [1, 1], [0, -2], [1, -2]], ['1>0', '1>2'],
+  [[0, 0], [1, 0], [1, -1], [0, 2], [1, 2]], ['2>3', '0>3'],
+  [[0, 0], [-1, 0], [-1, 1], [0, -2], [-1, -2]], ['3>2', '3>0'],
+);
+const I_KICKS = kickTable(
+  [[0, 0], [-2, 0], [1, 0], [-2, 1], [1, -2]], ['0>1', '3>2'],
+  [[0, 0], [2, 0], [-1, 0], [2, -1], [-1, 2]], ['1>0', '2>3'],
+  [[0, 0], [-1, 0], [2, 0], [-1, -2], [2, 1]], ['1>2', '0>3'],
+  [[0, 0], [1, 0], [-2, 0], [1, 2], [-2, -1]], ['2>1', '3>0'],
+);
+
+function kickTable(...pairs) {
+  const table = {};
+  for (let i = 0; i < pairs.length; i += 2) {
+    for (const turn of pairs[i + 1]) table[turn] = pairs[i];
+  }
+  return table;
+}
+
+const PIECES = {
+  I: { color: '#35d0e6', shape: ['....', 'XXXX', '....', '....'] },
+  O: { color: '#f5cf3d', shape: ['XX', 'XX'] },
+  T: { color: '#b06bf0', shape: ['.X.', 'XXX', '...'] },
+  S: { color: '#55d176', shape: ['.XX', 'XX.', '...'] },
+  Z: { color: '#f2596b', shape: ['XX.', '.XX', '...'] },
+  J: { color: '#4f7df5', shape: ['X..', 'XXX', '...'] },
+  L: { color: '#f79a3e', shape: ['..X', 'XXX', '...'] },
+};
+
+// ---------- DOM ----------
+const $ = id => document.getElementById(id);
+const boardCtx = setupCanvas($('board'), COLS * CELL, ROWS * CELL);
+const nextCtx = setupCanvas($('next'), PREVIEW_W, PREVIEW_H);
+const holdCtx = setupCanvas($('hold'), PREVIEW_W, PREVIEW_H);
+
+function setupCanvas(canvas, width, height) {
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio, ratio);
+  return ctx;
+}
+
+// ---------- Sound ----------
+const MUTE_KEY = 'tetris-muted';
+let audio = null, volume = null;
+let muted = loadMuted();
+
+// Browsers only allow audio after a user gesture, so this runs on key/click.
+function unlockAudio() {
+  if (!audio) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audio = new AudioCtx();
+    volume = audio.createGain();
+    volume.gain.value = muted ? 0 : 1;
+    volume.connect(audio.destination);
+  }
+  if (audio.state === 'suspended') audio.resume().catch(() => {});
+}
+
+// Plays one short note; `to` glides the pitch and `at` delays the start (seconds).
+function tone(freq, length, { type = 'square', gain = 0.05, to = freq, at = 0 } = {}) {
+  if (!audio || muted) return;
+  const begin = audio.currentTime + at, end = begin + length;
+  const osc = audio.createOscillator(), envelope = audio.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, begin);
+  osc.frequency.exponentialRampToValueAtTime(to, end);
+  envelope.gain.setValueAtTime(gain, begin);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, end);
+  osc.connect(envelope).connect(volume);
+  osc.start(begin);
+  osc.stop(end);
+}
+
+function notes(freqs, step, length, options) {
+  freqs.forEach((freq, i) => tone(freq, length, { ...options, at: (options.at || 0) + i * step }));
+}
+
+const sfx = {
+  move: () => tone(220, 0.04, { gain: 0.025 }),
+  rotate: () => tone(380, 0.06, { gain: 0.035, to: 520 }),
+  softDrop: () => tone(150, 0.03, { type: 'triangle', gain: 0.04 }),
+  hardDrop: () => tone(180, 0.12, { type: 'triangle', gain: 0.2, to: 50 }),
+  hold: () => notes([440, 330], 0.05, 0.07, { type: 'triangle', gain: 0.1 }),
+  clear: count => notes([523, 659, 784, 1047, 1319].slice(0, count + 1), 0.06, 0.12 + count * 0.03, { gain: 0.05 }),
+  tSpin: () => {
+    tone(200, 0.25, { type: 'sawtooth', gain: 0.05, to: 1200 });
+    notes([880, 1109, 1319, 1760], 0.05, 0.18, { gain: 0.05, at: 0.12 });
+  },
+  levelUp: () => notes([392, 523, 659, 784], 0.09, 0.16, { type: 'triangle', gain: 0.12, at: 0.4 }),
+  gameOver: () => notes([392, 330, 262, 196], 0.18, 0.3, { type: 'triangle', gain: 0.14 }),
+};
+
+// localStorage may be blocked; sound still works, the choice is just not saved.
+function loadMuted() {
+  try { return localStorage.getItem(MUTE_KEY) === '1'; } catch { return false; }
+}
+
+function toggleMute() {
+  muted = !muted;
+  if (volume) volume.gain.value = muted ? 0 : 1;
+  try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch { /* not saved */ }
+  updateMuteButton();
+}
+
+function updateMuteButton() {
+  $('muteBtn').textContent = muted ? '소리 켜기' : '음소거';
+}
+
+// ---------- State ----------
+let state = 'ready'; // ready | playing | paused | over
+let grid, bag, piece, next, score, lines, level;
+let held, holdUsed;          // held piece type, and whether hold was used this drop
+let combo, backToBack;       // clears in a row, and whether the last clear was "difficult"
+let elapsed = 0, lastTime = 0;
+
+function reset() {
+  grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+  bag = [];
+  piece = null;
+  next = drawFromBag();
+  score = lines = 0;
+  level = 1;
+  held = null;
+  holdUsed = false;
+  combo = 0;
+  backToBack = false;
+  $('toasts').replaceChildren();
+  drawHold();
+  updateHud();
+}
+
+function start() {
+  reset();
+  setState('playing');
+  spawnNext();
+}
+
+function gameOver() {
+  setState('over');
+  sfx.gameOver();
+}
+
+function setState(value) {
+  state = value;
+  const messages = {
+    ready: ['테트리스', 'Enter 키로도 시작할 수 있어요', '시작'],
+    paused: ['일시정지', 'P 또는 Esc 키를 누르면 계속합니다', '계속하기'],
+    over: ['게임 오버', `점수 ${(score || 0).toLocaleString()}`, '다시 시작'],
+  };
+  const message = messages[state];
+  $('overlay').hidden = !message;
+  if (message) [$('overlayTitle').textContent, $('overlayText').textContent, $('overlayBtn').textContent] = message;
+  $('pauseBtn').disabled = state !== 'playing' && state !== 'paused';
+  $('pauseBtn').textContent = state === 'paused' ? '계속하기' : '일시정지';
+}
+
+function togglePause() {
+  if (state === 'playing') setState('paused');
+  else if (state === 'paused') setState('playing');
+}
+
+// ---------- Pieces ----------
+// 7-bag randomizer: every set of seven pieces contains each type once.
+function drawFromBag() {
+  if (!bag.length) {
+    bag = Object.keys(PIECES);
+    for (let i = bag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [bag[i], bag[j]] = [bag[j], bag[i]];
+    }
+  }
+  return bag.pop();
+}
+
+function spawn(type) {
+  const shape = PIECES[type].shape.map(row => [...row].map(c => c === 'X'));
+  piece = {
+    type,
+    shape,
+    x: Math.floor((COLS - shape.length) / 2),
+    y: type === 'I' ? -1 : 0, // the I shape has an empty top row
+    rotation: 0,
+    lastKick: null, // kick index if the last successful move was a rotation
+    lockResets: 0,
+  };
+  elapsed = 0;
+  if (collides(piece.shape, piece.x, piece.y)) gameOver();
+}
+
+function spawnNext() {
+  const type = next;
+  next = drawFromBag();
+  drawPreview(nextCtx, next);
+  spawn(type);
+}
+
+function hold() {
+  if (holdUsed) return;
+  const swapped = held;
+  held = piece.type;
+  holdUsed = true;
+  drawHold();
+  sfx.hold();
+  if (swapped) spawn(swapped);
+  else spawnNext();
+}
+
+function cellsOf(shape, x, y) {
+  return shape.flatMap((row, r) => row.flatMap((filled, c) => filled ? [[x + c, y + r]] : []));
+}
+
+function collides(shape, x, y) {
+  return cellsOf(shape, x, y).some(([cx, cy]) =>
+    cx < 0 || cx >= COLS || cy >= ROWS || (cy >= 0 && grid[cy][cx]));
+}
+
+function move(dx, dy) {
+  if (collides(piece.shape, piece.x + dx, piece.y + dy)) return false;
+  piece.x += dx;
+  piece.y += dy;
+  piece.lastKick = null;
+  return true;
+}
+
+const isGrounded = () => collides(piece.shape, piece.x, piece.y + 1);
+
+// A move or rotation on the ground restarts the lock delay a limited number of times.
+function extendLockDelay() {
+  if (!isGrounded() || piece.lockResets >= MAX_LOCK_RESETS) return;
+  piece.lockResets++;
+  elapsed = 0;
+}
+
+function shift(dx) {
+  if (!move(dx, 0)) return;
+  extendLockDelay();
+  sfx.move();
+}
+
+// direction: 1 = clockwise, -1 = counter-clockwise
+function rotate(direction) {
+  if (piece.type === 'O') return;
+  const { shape, rotation } = piece;
+  const last = shape.length - 1;
+  const turned = shape.map((row, r) => row.map((_, c) =>
+    direction === 1 ? shape[last - c][r] : shape[c][last - r]));
+  const target = (rotation + direction + 4) % 4;
+  const kicks = (piece.type === 'I' ? I_KICKS : JLSTZ_KICKS)[`${rotation}>${target}`];
+  const index = kicks.findIndex(([dx, dy]) => !collides(turned, piece.x + dx, piece.y + dy));
+  if (index < 0) return;
+  piece.shape = turned;
+  piece.rotation = target;
+  piece.x += kicks[index][0];
+  piece.y += kicks[index][1];
+  piece.lastKick = index;
+  extendLockDelay();
+  sfx.rotate();
+}
+
+function softDrop() {
+  if (!move(0, 1)) return;
+  elapsed = 0;
+  score += 1;
+  updateHud();
+  sfx.softDrop();
+}
+
+function hardDrop() {
+  const distance = ghostY() - piece.y;
+  if (distance) move(0, distance); // a zero-distance drop keeps a T-spin valid
+  score += distance * 2;
+  sfx.hardDrop();
+  lock();
+}
+
+function ghostY() {
+  let y = piece.y;
+  while (!collides(piece.shape, piece.x, y + 1)) y++;
+  return y;
+}
+
+function lock() {
+  const spin = detectTSpin();
+  const cells = cellsOf(piece.shape, piece.x, piece.y);
+  for (const [x, y] of cells) if (y >= 0) grid[y][x] = piece.type;
+  scoreLock(clearLines(), spin);
+  holdUsed = false;
+  drawHold();
+  if (cells.some(([, y]) => y < 0)) gameOver();
+  else spawnNext();
+}
+
+// 3-corner rule: returns 'none', 'mini' or 'full'.
+function detectTSpin() {
+  if (piece.type !== 'T' || piece.lastKick === null) return 'none';
+  const filled = ([dx, dy]) => {
+    const x = piece.x + dx, y = piece.y + dy;
+    return x < 0 || x >= COLS || y >= ROWS || (y >= 0 && Boolean(grid[y][x]));
+  };
+  // Clockwise from top-left, so the two corners the T points at come first.
+  const corners = [[0, 0], [2, 0], [2, 2], [0, 2]].map(filled);
+  const front = [0, 1].filter(i => corners[(piece.rotation + i) % 4]).length;
+  if (corners.filter(Boolean).length < 3) return 'none';
+  return front === 2 || piece.lastKick === 4 ? 'full' : 'mini'; // the 5th kick promotes a mini
+}
+
+function clearLines() {
+  const kept = grid.filter(row => row.some(cell => !cell));
+  const cleared = ROWS - kept.length;
+  grid = [...Array.from({ length: cleared }, () => Array(COLS).fill(null)), ...kept];
+  return cleared;
+}
+
+function scoreLock(cleared, spin) {
+  const isSpin = spin !== 'none';
+  let points = CLEAR_SCORES[spin][cleared];
+  let title = '';
+  if (isSpin) title = (spin === 'mini' ? 'T-SPIN MINI' : 'T-SPIN') + LINE_NAMES[cleared];
+  else if (cleared === 4) title = 'TETRIS';
+
+  let chained = false;
+  if (cleared) {
+    const difficult = isSpin || cleared === 4;
+    chained = difficult && backToBack;
+    if (chained) points *= 1.5;
+    backToBack = difficult;
+    points += COMBO_SCORE * combo; // the first clear of a combo earns nothing extra
+    combo++;
+  } else {
+    combo = 0;
+  }
+  score += points * level;
+  lines += cleared;
+
+  if (isSpin) sfx.tSpin();
+  else if (cleared) sfx.clear(cleared);
+  const newLevel = Math.floor(lines / 10) + 1;
+  if (newLevel > level) sfx.levelUp();
+  level = newLevel;
+
+  updateHud();
+  showToast(chained && 'BACK-TO-BACK', title, combo > 1 && `COMBO x${combo}`);
+}
+
+// ---------- Rendering ----------
+function drawCell(ctx, x, y, size, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
+  ctx.fillStyle = 'rgb(255 255 255 / .22)';
+  ctx.fillRect(x + 1, y + 1, size - 2, 3);
+}
+
+function drawBoard() {
+  const ctx = boardCtx;
+  ctx.fillStyle = '#12141c';
+  ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
+
+  ctx.strokeStyle = '#1e222e';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = 1; x < COLS; x++) { ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, ROWS * CELL); }
+  for (let y = 1; y < ROWS; y++) { ctx.moveTo(0, y * CELL); ctx.lineTo(COLS * CELL, y * CELL); }
+  ctx.stroke();
+
+  grid.forEach((row, y) => row.forEach((type, x) => {
+    if (type) drawCell(ctx, x * CELL, y * CELL, CELL, PIECES[type].color);
+  }));
+  if (!piece || state === 'over') return;
+
+  const { color } = PIECES[piece.type];
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.globalAlpha = 0.55;
+  for (const [x, y] of cellsOf(piece.shape, piece.x, ghostY())) {
+    ctx.strokeRect(x * CELL + 3, y * CELL + 3, CELL - 6, CELL - 6);
+  }
+  ctx.globalAlpha = 1;
+  for (const [x, y] of cellsOf(piece.shape, piece.x, piece.y)) {
+    drawCell(ctx, x * CELL, y * CELL, CELL, color);
+  }
+}
+
+function drawPreview(ctx, type) {
+  ctx.clearRect(0, 0, PREVIEW_W, PREVIEW_H);
+  if (!type) return;
+  const { shape, color } = PIECES[type];
+  const rows = shape.filter(row => row.includes('X'));
+  const left = (PREVIEW_W - rows[0].length * PREVIEW_CELL) / 2;
+  const top = (PREVIEW_H - rows.length * PREVIEW_CELL) / 2;
+  rows.forEach((row, r) => [...row].forEach((c, i) => {
+    if (c === 'X') drawCell(ctx, left + i * PREVIEW_CELL, top + r * PREVIEW_CELL, PREVIEW_CELL, color);
+  }));
+}
+
+function drawHold() {
+  drawPreview(holdCtx, held);
+  $('holdCard').classList.toggle('used', holdUsed);
+}
+
+function showToast(above, title, below) {
+  if (!above && !title && !below) return;
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  for (const [tag, text] of [['small', above], ['div', title], ['small', below]]) {
+    if (!text) continue;
+    const line = document.createElement(tag);
+    line.textContent = text;
+    toast.append(line);
+  }
+  toast.addEventListener('animationend', () => toast.remove());
+  $('toasts').replaceChildren(toast);
+}
+
+function updateHud() {
+  $('score').textContent = score.toLocaleString();
+  $('level').textContent = level;
+  $('lines').textContent = lines;
+}
+
+// ---------- Game loop ----------
+const dropInterval = () => Math.max(60, 800 * 0.82 ** (level - 1));
+
+function update(delta) {
+  elapsed += delta;
+  const grounded = isGrounded();
+  if (elapsed < (grounded ? Math.max(LOCK_DELAY, dropInterval()) : dropInterval())) return;
+  elapsed = 0;
+  if (grounded) lock();
+  else move(0, 1);
+}
+
+function loop(time) {
+  const delta = Math.min(time - lastTime, 100);
+  lastTime = time;
+  if (state === 'playing') update(delta);
+  drawBoard();
+  requestAnimationFrame(loop);
+}
+
+// ---------- Input ----------
+// Uses event.code so the letter keys also work with the Korean input mode on.
+const PLAY_KEYS = {
+  ArrowLeft: () => shift(-1),
+  ArrowRight: () => shift(1),
+  ArrowDown: softDrop,
+  ArrowUp: () => rotate(1),
+  KeyX: () => rotate(1),
+  KeyZ: () => rotate(-1),
+  KeyC: hold,
+  ShiftLeft: hold,
+  ShiftRight: hold,
+  Space: hardDrop,
+};
+const REPEATABLE = ['ArrowLeft', 'ArrowRight', 'ArrowDown'];
+
+// Capture phase, so audio is ready before the handlers below play anything.
+document.addEventListener('keydown', unlockAudio, true);
+document.addEventListener('click', unlockAudio, true);
+
+document.addEventListener('keydown', event => {
+  const { code, repeat } = event;
+  if (event.ctrlKey || event.metaKey || event.altKey) return; // keep browser shortcuts
+  if (code === 'KeyR' && !repeat) return start();
+  if (code === 'KeyM' && !repeat) return toggleMute();
+  if ((code === 'KeyP' || code === 'Escape') && !repeat) return togglePause();
+  if (code === 'Enter' && !repeat && state === 'ready' && event.target === document.body) return start();
+  if (state !== 'playing' || !PLAY_KEYS[code]) return;
+  event.preventDefault();
+  if (!repeat || REPEATABLE.includes(code)) PLAY_KEYS[code]();
+});
+
+// Drop focus after a click so Space does not press the button again.
+function onClick(id, action) {
+  $(id).addEventListener('click', () => { $(id).blur(); action(); });
+}
+onClick('overlayBtn', () => state === 'paused' ? togglePause() : start());
+onClick('pauseBtn', togglePause);
+onClick('muteBtn', toggleMute);
+onClick('restartBtn', start);
+window.addEventListener('blur', () => { if (state === 'playing') setState('paused'); });
+
+updateMuteButton();
+reset();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

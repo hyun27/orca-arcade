@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star Swarm</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← Arcade</a>
+      <div class="stat"><span class="label">Score</span><span class="value" id="score">000000</span></div>
+      <div class="stat"><span class="label">Best</span><span class="value" id="best">000000</span></div>
+      <div class="stat"><span class="label">Wave</span><span class="value" id="wave">1</span></div>
+      <div class="stat"><span class="label">Lives</span><span class="value" id="lives">3</span></div>
+      <div class="buttons">
+        <button type="button" id="pauseBtn">Pause</button>
+        <button type="button" id="restartBtn">Restart</button>
+        <button type="button" id="muteBtn" aria-pressed="false">Sound: on</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <canvas id="game" width="800" height="600" aria-label="Star Swarm playfield"></canvas>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">Star Swarm</h1>
+        <p id="overlayText">Hold the line. Clear every drone before the swarm lands.</p>
+        <button type="button" class="primary" id="overlayBtn">Start game</button>
+        <p class="hint" id="overlayHint">Press Space or Enter to start</p>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> move</span>
+      <span><kbd>Space</kbd> shoot</span>
+      <span><kbd>P</kbd> / <kbd>Esc</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+      <span><kbd>M</kbd> mute</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

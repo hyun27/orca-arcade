@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lane Hop · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← Arcade</a>
+      <div class="stat"><span class="label">Score</span><span class="value" id="score">000000</span></div>
+      <div class="stat"><span class="label">Best</span><span class="value" id="best">000000</span></div>
+      <div class="stat"><span class="label">Stage</span><span class="value" id="stage">1</span></div>
+      <div class="stat"><span class="label">Lives</span><span class="value" id="lives">3</span></div>
+      <div class="buttons">
+        <button type="button" id="pauseBtn">Pause</button>
+        <button type="button" id="restartBtn">Restart</button>
+        <button type="button" id="muteBtn" aria-pressed="false">Sound: on</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <canvas id="game" width="720" height="585" aria-label="Lane Hop playfield"></canvas>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">Lane Hop</h1>
+        <p id="overlayText">Cross traffic lanes and ride drifting logs across the river to reach the safe bay.</p>
+        <button type="button" class="primary" id="overlayBtn">Start game</button>
+        <p class="hint" id="overlayHint">Press Space or Enter to start</p>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>WASD</kbd> hop</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+      <span><kbd>M</kbd> mute</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

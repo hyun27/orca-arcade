@@ -1,34 +1,41 @@
 # Orca Arcade
 
-A collection of original, license-clean retro mini-games built with pure HTML5 Canvas, vanilla JavaScript, CSS, and synthesized Web Audio API sound effects. Zero external dependencies, CDNs, images, or audio files.
+순수 HTML5 Canvas / DOM, 바닐라 JavaScript, CSS, Web Audio API 합성음으로 만든 **오리지널·라이선스 클린 고전 미니게임 모음집**입니다. 외부 라이브러리, CDN, 이미지, 오디오 파일을 전혀 사용하지 않습니다.
 
-## Play Online
+## 플레이하기
 
-- **Arcade Hub**: https://hyun27.github.io/orca-arcade/
+- **아케이드 허브 (GitHub Pages)**: https://hyun27.github.io/orca-arcade/
+- **로컬 실행**: 저장소를 받은 뒤 `index.html`을 브라우저에서 바로 열면 오프라인으로도 동작합니다.
 
-### Included Games (Priority 1)
+## 포함된 게임 (총 11종)
 
-1. **Prism Breaker** (`games/prism-breaker/`) — Brick-breaker with multi-ball, wide-paddle, and slow-orb drops.
-2. **Grid Serpent** (`games/grid-serpent/`) — Accelerating snake with bonus shards and wrap-around wall toggle.
-3. **Orbit Shatter** (`games/orbit-shatter/`) — Inertia-based asteroid splitter with screen-wrap physics.
-4. **Pulse Volley** (`games/pulse-volley/`) — Classic rally duel supporting 1P (vs AI) and local 2P mode.
-5. **Safe Grid** (`games/safe-grid/`) — Logic grid sweeper with safe first click, flags, and chording.
+### 우선순위 1 (기본 클래식)
+1. **Prism Breaker** (`games/prism-breaker/`) — 벽돌깨기, 각도 반사, 멀티볼/패들 확장/슬로우 파워업
+2. **Grid Serpent** (`games/grid-serpent/`) — 스네이크, 속도 가속, 보너스 코어, 벽 통과 토글
+3. **Orbit Shatter** (`games/orbit-shatter/`) — 관성 회전·추진 소행성 분열 슈팅
+4. **Pulse Volley** (`games/pulse-volley/`) — 1P(vs AI) / 2P 로컬 대전 랠리 게임
+5. **Safe Grid** (`games/safe-grid/`) — 첫 클릭 안전 보장, 깃발, 숫자 초드, 3종 난이도 그리드 퍼즐
 
-### Linked Standalone Repos
+### 우선순위 2 (퍼즐·아케이드·편대 슈팅)
+6. **Tile Surge** (`games/tile-surge/`) — 방향키 슬라이딩 숫자 합체 퍼즐 (Undo 1회 지원)
+7. **Orb Pop** (`games/orb-pop/`) — 벽 반사 조준선 버블 슈터, 고립 묶음 낙하 보너스
+8. **Lane Hop** (`games/lane-hop/`) — 차선 회피 & 강 통나무 점프 아케이드
+9. **Sky Wing** (`games/sky-wing/`) — 곡선 진입 편대 & 다이빙 공격 요격 슈팅
 
-- [Star Swarm](https://hyun27.github.io/orca-test-star-swarm/)
-- [Tetris](https://hyun27.github.io/orca-test-tetris/)
+### 통합된 기존 게임
+10. **Star Swarm** (`games/star-swarm/`) — 파괴 가능한 방어벽 기반 고정 슈팅 게임
+11. **Tetris** (`games/tetris/`) — 홀드, SRS/T-Spin, Web Audio SFX 지원 단일 파일 테트리스
 
-## Common Controls
+## 공통 조작
 
-| Key | Action |
+| 키 | 동작 |
 | --- | --- |
-| `Esc` / `P` | Pause or resume |
-| `R` | Restart |
-| `M` | Mute or unmute sound |
+| `Esc` / `P` | 일시정지 / 재개 |
+| `R` | 재시작 |
+| `M` | 효과음 켜기 / 끄기 |
 
-All games auto-pause when the browser window loses focus and store best scores locally in `localStorage`.
+모든 게임은 브라우저 창이 포커스를 잃으면 자동으로 일시정지되며, 최고 기록은 브라우저의 `localStorage`에 저장됩니다.
 
-## License
+## 라이선스
 
-MIT License — Copyright (c) 2026 hyun27. All code, procedural visuals, and synthesized sounds are original.
+**MIT License** — Copyright (c) 2026 hyun27. 모든 코드, 절차적 그래픽, 합성 효과음은 자체 제작한 오리지널 리소스입니다.

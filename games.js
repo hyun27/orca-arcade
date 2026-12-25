@@ -4,71 +4,107 @@
   const GAMES = [
     {
       title: 'Prism Breaker',
-      genre: 'Action',
+      genre: '액션',
       url: 'games/prism-breaker/',
-      controls: 'Arrows / Mouse · Space launch',
-      description: 'Deflect energy orbs through layered brick walls and catch multi-ball, wide-paddle, and slow-orb drops.',
+      controls: '방향키 / 마우스 · Space 발사',
+      description: '각도 반사와 멀티볼·패들 확장·슬로우 파워업을 활용한 벽돌깨기 게임입니다.',
       bestKey: 'orcaArcade.prismBreaker.best',
-      bestLabel: 'Best',
+      bestLabel: '최고',
     },
     {
       title: 'Grid Serpent',
-      genre: 'Action',
+      genre: '액션',
       url: 'games/grid-serpent/',
-      controls: 'Arrows / WASD',
-      description: 'Guide a glowing serpent through accelerating speed tiers, bonus shards, and optional wrap-around walls.',
+      controls: '방향키 / WASD',
+      description: '조각을 먹어 속도를 높이고 황금 코어를 노리는 스네이크 게임입니다. 벽 통과 토글을 지원합니다.',
       bestKey: 'orcaArcade.gridSerpent.best',
-      bestLabel: 'Best',
+      bestLabel: '최고',
     },
     {
       title: 'Orbit Shatter',
-      genre: 'Shooter',
+      genre: '슈팅',
       url: 'games/orbit-shatter/',
-      controls: 'Arrows / WASD · Space fire',
-      description: 'Pilot an inertia-driven craft through splitting rock drifts with screen-wrap physics and hyperspace boost.',
+      controls: '방향키 / WASD · Space 발사',
+      description: '관성 회전·추진과 화면 워프를 활용해 3단계로 분열하는 소행성을 격추합니다.',
       bestKey: 'orcaArcade.orbitShatter.best',
-      bestLabel: 'Best',
+      bestLabel: '최고',
     },
     {
       title: 'Pulse Volley',
-      genre: 'Action',
+      genre: '액션',
       url: 'games/pulse-volley/',
-      controls: 'W/S or Arrows · 1P/2P toggle',
-      description: 'Classic rally duel with accelerating volley speed, paddle-edge spin angles, and AI or local 2-player mode.',
+      controls: 'W/S 또는 방향키 · 1P/2P 토글',
+      description: '랠리가 길어질수록 빨라지는 공을 주고받는 대전 게임입니다. AI 대전과 2인 로컬을 지원합니다.',
       bestKey: 'orcaArcade.pulseVolley.best',
-      bestLabel: 'Best Streak',
+      bestLabel: '최고 랠리',
     },
     {
       title: 'Safe Grid',
-      genre: 'Puzzle',
+      genre: '퍼즐',
       url: 'games/safe-grid/',
-      controls: 'Left reveal · Right flag',
-      description: 'Logic grid sweep with guaranteed safe first click, flag counter, number chording, and best-time tracking.',
+      controls: '좌클릭 열기/초드 · 우클릭 깃발',
+      description: '첫 클릭 안전 보장, 깃발, 숫자 초드, 3종 난이도와 최단시간 기록을 지원하는 그리드 퍼즐입니다.',
       bestKey: 'orcaArcade.safeGrid.bestTime',
-      bestLabel: 'Best (s)',
+      bestLabel: '최단(초)',
+    },
+    {
+      title: 'Tile Surge',
+      genre: '퍼즐',
+      url: 'games/tile-surge/',
+      controls: '방향키 / WASD · Z 되돌리기',
+      description: '같은 숫자 타일을 밀어 합치는 슬라이딩 퍼즐입니다. 1회 되돌리기(Undo)를 지원합니다.',
+      bestKey: 'orcaArcade.tileSurge.best',
+      bestLabel: '최고',
+    },
+    {
+      title: 'Orb Pop',
+      genre: '퍼즐',
+      url: 'games/orb-pop/',
+      controls: '마우스 조준/클릭 · 방향키/Space',
+      description: '벽 반사 조준선을 활용해 같은 색 구슬 3개 이상을 터뜨리고 고립된 묶음을 떨어뜨립니다.',
+      bestKey: 'orcaArcade.orbPop.best',
+      bestLabel: '최고',
+    },
+    {
+      title: 'Lane Hop',
+      genre: '액션',
+      url: 'games/lane-hop/',
+      controls: '방향키 / WASD',
+      description: '차량 차선을 피해 달리고 강 위 통나무를 밟아 건너는 타이밍 아케이드 게임입니다.',
+      bestKey: 'orcaArcade.laneHop.best',
+      bestLabel: '최고',
+    },
+    {
+      title: 'Sky Wing',
+      genre: '슈팅',
+      url: 'games/sky-wing/',
+      controls: '방향키 / AD · Space 발사',
+      description: '곡선으로 진입해 편대를 이루고 다이빙 공격을 펼치는 적을 요격하는 슈팅 게임입니다.',
+      bestKey: 'orcaArcade.skyWing.best',
+      bestLabel: '최고',
     },
     {
       title: 'Star Swarm',
-      genre: 'Shooter',
-      url: 'https://hyun27.github.io/orca-test-star-swarm/',
-      controls: 'Arrows / AD · Space fire',
-      description: 'Standalone retro fixed-shooter with wave progression, destructible barriers, and synthesized sound effects.',
-      external: true,
+      genre: '슈팅',
+      url: 'games/star-swarm/',
+      controls: '방향키 / AD · Space 발사',
+      description: '파괴 가능한 방어벽 뒤에서 내려오는 드론 편대를 막아내는 고정 슈팅 게임입니다.',
+      bestKey: 'starSwarm.highScore',
+      bestLabel: '최고',
     },
     {
       title: 'Tetris',
-      genre: 'Puzzle',
-      url: 'https://hyun27.github.io/orca-test-tetris/',
-      controls: 'Arrows · Space drop · C hold',
-      description: 'Standalone single-file block stacker featuring Hold, SRS/T-Spin, Web Audio SFX, and Esc pause.',
-      external: true,
+      genre: '퍼즐',
+      url: 'games/tetris/',
+      controls: '방향키 · Space 드롭 · C 홀드',
+      description: '홀드, SRS/T-Spin, Web Audio 효과음, Esc 일시정지를 지원하는 단일 파일 테트리스입니다.',
     },
   ];
 
   const filtersEl = document.getElementById('filters');
   const gridEl = document.getElementById('grid');
-  const genres = ['All', ...new Set(GAMES.map((g) => g.genre))];
-  let activeGenre = 'All';
+  const genres = ['전체', ...new Set(GAMES.map((g) => g.genre))];
+  let activeGenre = '전체';
 
   function loadBest(key) {
     if (!key) return null;
@@ -99,7 +135,7 @@
 
   function renderGrid() {
     gridEl.textContent = '';
-    const visible = activeGenre === 'All' ? GAMES : GAMES.filter((g) => g.genre === activeGenre);
+    const visible = activeGenre === '전체' ? GAMES : GAMES.filter((g) => g.genre === activeGenre);
     for (const game of visible) {
       const card = document.createElement('article');
       card.className = 'card';
@@ -111,13 +147,6 @@
       badge.className = 'badge';
       badge.textContent = game.genre;
       top.appendChild(badge);
-
-      if (game.external) {
-        const ext = document.createElement('span');
-        ext.className = 'badge external';
-        ext.textContent = 'External Repo';
-        top.appendChild(ext);
-      }
 
       const title = document.createElement('h2');
       title.textContent = game.title;
@@ -142,11 +171,7 @@
       const link = document.createElement('a');
       link.className = 'play-link';
       link.href = game.url;
-      link.textContent = game.external ? 'Open Game ↗' : 'Play';
-      if (game.external) {
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-      }
+      link.textContent = '플레이';
 
       card.append(top, title, desc, meta, link);
       gridEl.appendChild(card);
