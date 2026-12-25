@@ -6,6 +6,7 @@
 
 - **[games-catalog.md](games-catalog.md)** — 전체 **68종 게임**의 구분·장르별 요약, 파일 경로, 조작법, `localStorage` 저장 키, 설명
 - **[game-guides-feature.md](game-guides-feature.md)** — 허브 매뉴얼 모달 및 `KO / EN` 언어 전환 설계·검증 기록 (PR #12)
+- **[../game-names.js](../game-names.js)** — 68종 한국어 대중적 게임명·영문 부제 매핑(상표 클린 명칭, KO/EN 전환 및 통합 검색 지원)
 - **[games-i18n-architecture.md](games-i18n-architecture.md)** — 개별 게임 35종 공통 한→영(i18n) 런타임·사전 아키텍처 및 35종 전수 검증 기록
 - **[pr-12-guides-and-i18n.md](pr-12-guides-and-i18n.md)** — PR #12 머지 리퀘스트 문서 (배경/변경/검증/리스크)
 - **[backroom-lounge-and-jobs.md](backroom-lounge-and-jobs.md)** — 인게임 매뉴얼, 배팅 용어 해설, 비밀 라운지(12종) 및 칩 벌기(3종) 설계·검증 기록
@@ -19,7 +20,7 @@
 ## Orca AI 테스트 방식 요약
 
 1. **멀티 에이전트 병렬 분업**: Antigravity가 코디네이터로 설계·통합·PR을 담당하고, Claude 워커를 파일 범위가 겹치지 않게 병렬 실행해 게임과 테스트를 작성했습니다.
-2. **디자인 통일**: 초기 다크 네온 템플릿을 걷어내고 `DESIGN.md`를 먼저 정의한 뒤, 허브와 60종 게임 UI·내부 캔버스 팔레트를 종이 포스터 톤으로 통일했습니다(비밀 라운지 12종은 차콜·브라스 테마).
+2. **디자인 통일**: 초기 다크 네온 템플릿을 걷어내고 `DESIGN.md`를 먼저 정의한 뒤, 허브와 68종 게임 UI·내부 캔버스 팔레트를 종이 포스터 톤으로 통일했습니다(비밀 라운지 16종 + 칩 벌기 4종은 차콜·브라스 테마).
 3. **자동 검증 & 안전장치**:
    - 헤드리스 Chrome CDP(`port=0`, **`--mute-audio`**)로 실제 입력 테스트·솔버 검증·스크린샷 확인을 수행했습니다.
    - 상표명, 외부 CDN/URL, `innerHTML`, `eval()`, `new Function`, `document.write` 정적 스캔을 배치마다 실행했습니다.

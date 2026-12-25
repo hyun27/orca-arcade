@@ -1468,6 +1468,7 @@
 
   const GUIDES_KO = window.ORCA_GAME_GUIDES || {};
   const GUIDES_EN = window.ORCA_GAME_GUIDES_EN || {};
+  const NAMES_KO = window.ORCA_GAME_NAMES_KO || {};
 
   const I18N = {
     ko: {
@@ -1661,7 +1662,10 @@
     const enGuide = GUIDES_EN[game.id] || {};
     const isEn = currentLang === 'en';
     const guide = isEn ? enGuide : koGuide;
+    const koName = NAMES_KO[game.id] || game.title;
     return {
+      displayTitle: isEn ? game.title : koName,
+      subTitle: isEn ? '' : (koName !== game.title ? game.title : ''),
       genreLabel: t().genreLabel[game.genre] || game.genre,
       description: isEn ? (enGuide.description || game.description) : game.description,
       controls: isEn ? (enGuide.controls || game.controls) : game.controls,
@@ -1830,6 +1834,7 @@
       const genreEn = I18N.en.genreLabel[game.genre] || '';
       const haystack = [
         game.title,
+        NAMES_KO[game.id] || '',
         game.genre,
         genreEn,
         game.description,
@@ -1854,7 +1859,7 @@
     guideDialog.setAttribute('data-genre', game.genre);
     guideNum.textContent = `NO.${String(catalogIndex).padStart(2, '0')}`;
     guideGenre.textContent = loc.genreLabel;
-    guideTitle.textContent = game.title;
+    guideTitle.textContent = loc.subTitle ? `${loc.displayTitle} (${loc.subTitle})` : loc.displayTitle;
     guideSummary.textContent = loc.description;
     guideGoal.textContent = loc.goal;
     guideControls.textContent = loc.controls;
@@ -1911,7 +1916,7 @@
       const a = document.createElement('a');
       a.className = 'recent-link';
       a.href = game.url;
-      a.textContent = game.title;
+      a.textContent = getLocalizedGame(game).displayTitle;
       a.addEventListener('click', () => recordRecent(game.id));
       recentList.appendChild(a);
     });
@@ -1983,7 +1988,13 @@
     titleRow.className = 'card-title-row';
 
     const title = document.createElement('h2');
-    title.textContent = game.title;
+    title.textContent = loc.displayTitle;
+    if (loc.subTitle) {
+      const sub = document.createElement('span');
+      sub.className = 'card-title-sub';
+      sub.textContent = loc.subTitle;
+      title.appendChild(sub);
+    }
     titleRow.appendChild(title);
 
     const bestVal = loadBest(game.bestKey);
