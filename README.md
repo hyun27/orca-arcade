@@ -28,7 +28,8 @@
 - **언어 전환 (`KO / EN`)**: 허브와 50종 개별 게임 화면(한글 포함 35종 공통 i18n 런타임 연동)을 한국어/영어로 전환 (`orcaArcade.lang`)
 - **비밀 라운지 (`비밀 라운지` 버튼 / `VOL. 01` 3회 클릭)**: 기본 화면(45종)에서 숨겨진 게임 12종(`Twenty-One`, `Blind Duel`, `Draw Poker`, `High-Low`, `Point Nine`, `Odd-Even`, `Track Race`, `Spin Wheel`, `Crash Rocket`, `Mine Gems`, `Triple Reels`, `Shell Game`)과 하단 **칩 벌기** 3종(`Ore Break`, `Dish Dash`, `Parcel Sort`)을 해금하며, 상태가 `localStorage`(`orcaArcade.lounge`)에 유지됩니다.
 - **최근 플레이**: 최근 실행한 최대 6개 게임(`orcaArcade.recent`) 상단 바로가기 바
-- **랜덤 게임 (`랜덤 게임 →`)**: 현재 필터/검색 결과 중 임의 게임 즉시 실행
+- **랜덤 게임 (`랜덤 게임 →`)**: 현재 보이는 필터/검색 결과 중 임의 게임 즉시 실행 (일반 모드 및 검색 0건 폴백에서도 비밀 라운지·칩 벌기 게임은 뽑히지 않음)
+- **푸터 안내**: Orca AI 테스트 제작 및 비상업(상업 출시·스토어 배포·수익화 계획 없음) 안내 상시 표기 (KO/EN)
 
 ## 공통 조작
 
