@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soft Drop · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <div class="stat"><span class="label">점수</span><span class="value" id="score">000000</span></div>
+      <div class="stat"><span class="label">최고</span><span class="value" id="best">000000</span></div>
+      <div class="stat"><span class="label">스테이지</span><span class="value" id="stage">1</span></div>
+      <div class="buttons">
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="restartBtn">다시 시작</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <section class="gauges" aria-label="비행 계기판">
+      <div class="gauge" id="gAlt"><span class="label">고도</span><span class="value">0m</span></div>
+      <div class="gauge" id="gVy"><span class="label">수직 속도</span><span class="value">0.0</span></div>
+      <div class="gauge" id="gVx"><span class="label">수평 속도</span><span class="value">0.0</span></div>
+      <div class="gauge" id="gTilt"><span class="label">기울기</span><span class="value">0°</span></div>
+      <div class="gauge" id="gFuel"><span class="label">연료</span><span class="value">100%</span></div>
+    </section>
+
+    <div class="stage">
+      <canvas id="game" width="800" height="600" aria-label="Soft Drop 게임 화면"></canvas>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">Soft Drop</h1>
+        <p id="overlayText">착륙선을 똑바로 세우고 천천히 평평한 착륙장에 내리세요. 계기판이 모두 초록색이면 안전합니다. 좁은 착륙장일수록 배율이 높습니다.</p>
+        <button type="button" class="primary" id="overlayBtn">게임 시작</button>
+        <p class="hint" id="overlayHint">Space 또는 Enter로 시작</p>
+      </section>
+    </div>
+
+    <div class="touchpad" role="group" aria-label="터치 조종">
+      <button type="button" data-action="left" aria-label="왼쪽 회전">↺</button>
+      <button type="button" data-action="right" aria-label="오른쪽 회전">↻</button>
+      <button type="button" data-action="thrust">분사 ▲</button>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd> 회전</span>
+      <span><kbd>↑</kbd> / <kbd>W</kbd> / <kbd>Space</kbd> 분사</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>R</kbd> 다시 시작</span>
+      <span><kbd>M</kbd> 음소거</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
