@@ -178,6 +178,50 @@
       bestKey: 'orcaArcade.airFlit.best',
       bestLabel: 'GATE',
     },
+    {
+      id: 'color-flask',
+      title: 'Color Flask',
+      genre: '퍼즐',
+      bg: '#f2e8f5',
+      url: 'games/color-flask/',
+      controls: '클릭 부어넣기 · Z 되돌리기',
+      description: '섞인 색 잉크를 병마다 단색으로 분류하는 퍼즐입니다. 풀이 보장 레벨·되돌리기·예비 병 지원.',
+      bestKey: 'orcaArcade.colorFlask.best',
+      bestLabel: 'LVL',
+    },
+    {
+      id: 'bus-dispatch',
+      title: 'Bus Dispatch',
+      genre: '퍼즐',
+      bg: '#f7ebcf',
+      url: 'games/bus-dispatch/',
+      controls: '버스 클릭 · Z 되돌리기',
+      description: '대기열 앞 승객 색상에 맞춰 막히지 않은 버스를 배차해 태워 보내는 스테이지 퍼즐입니다.',
+      bestKey: 'orcaArcade.busDispatch.best',
+      bestLabel: 'STG',
+    },
+    {
+      id: 'park-escape',
+      title: 'Park Escape',
+      genre: '퍼즐',
+      bg: '#e0ebe0',
+      url: 'games/park-escape/',
+      controls: '드래그/방향키 · Z 되돌리기',
+      description: '6×6 주차장에서 차량을 밀어 붉은 주인공 차를 출구로 빼내는 슬라이딩 퍼즐(8스테이지)입니다.',
+      bestKey: 'orcaArcade.parkEscape.best',
+      bestLabel: 'STG',
+    },
+    {
+      id: 'bolt-unwind',
+      title: 'Bolt Unwind',
+      genre: '퍼즐',
+      bg: '#e6e2da',
+      url: 'games/bolt-unwind/',
+      controls: '볼트 클릭 · R 재시작',
+      description: '겹쳐진 금속판의 볼트를 풀어 떨어뜨리고 같은 색 3개씩 상자에 담는 적층 퍼즐(5스테이지)입니다.',
+      bestKey: 'orcaArcade.boltUnwind.best',
+      bestLabel: 'STG',
+    },
   ];
 
   // Safe SVG builder (no innerHTML)
@@ -348,6 +392,49 @@
         svgEl('rect', { x: 144, y: 98, width: 28, height: 52, fill: '#166534', stroke: '#141414', 'stroke-width': 2.5 }, s);
         svgEl('circle', { cx: 82, cy: 76, r: 12, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
         svgEl('polygon', { points: '92,72 104,76 92,80', fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'color-flask': {
+        const flasks = [
+          { x: 52, layers: ['#1d4ed8', '#1d4ed8', '#d93b2b', '#f5b82e'] },
+          { x: 102, layers: ['#d93b2b', '#f5b82e', '#1d4ed8', '#d93b2b'] },
+          { x: 152, layers: ['#f5b82e', '#f5b82e', '#1d4ed8', '#166534'] },
+        ];
+        flasks.forEach(({ x, layers }) => {
+          layers.forEach((c, i) => {
+            svgEl('rect', { x: x + 3, y: 104 - i * 18, width: 30, height: 18, fill: c }, s);
+          });
+          svgEl('rect', { x, y: 34, width: 36, height: 92, rx: 12, fill: 'none', stroke: '#141414', 'stroke-width': 3 }, s);
+          svgEl('line', { x1: x - 4, y1: 34, x2: x + 40, y2: 34, stroke: '#141414', 'stroke-width': 3 }, s);
+        });
+        break;
+      }
+      case 'bus-dispatch': {
+        ['#d93b2b', '#d93b2b', '#1d4ed8', '#f5b82e', '#166534'].forEach((c, i) => {
+          svgEl('circle', { cx: 48 + i * 24, cy: 36, r: 9, fill: c, stroke: '#141414', 'stroke-width': 2 }, s);
+        });
+        svgEl('rect', { x: 42, y: 66, width: 68, height: 30, rx: 5, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 128, y: 66, width: 68, height: 30, rx: 5, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 78, y: 106, width: 84, height: 28, rx: 5, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('polygon', { points: '176,120 194,112 194,128', fill: '#141414' }, s);
+        break;
+      }
+      case 'park-escape': {
+        svgEl('rect', { x: 34, y: 20, width: 172, height: 110, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('rect', { x: 200, y: 58, width: 14, height: 24, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('rect', { x: 52, y: 60, width: 62, height: 22, rx: 4, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 126, y: 32, width: 22, height: 64, rx: 4, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 162, y: 74, width: 22, height: 44, rx: 4, fill: '#166534', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 52, y: 98, width: 60, height: 20, rx: 4, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        break;
+      }
+      case 'bolt-unwind': {
+        svgEl('rect', { x: 46, y: 40, width: 112, height: 64, rx: 6, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2.5 }, s);
+        svgEl('rect', { x: 84, y: 54, width: 112, height: 64, rx: 6, fill: '#f5b82e', fill_opacity: 0.92, stroke: '#141414', 'stroke-width': 2.5 }, s);
+        [[60, 54, '#d93b2b'], [144, 54, '#166534'], [100, 72, '#d93b2b'], [180, 102, '#6d28d9']].forEach(([x, y, c]) => {
+          svgEl('circle', { cx: x, cy: y, r: 9, fill: c, stroke: '#141414', 'stroke-width': 2 }, s);
+          svgEl('line', { x1: x - 4, y1: y, x2: x + 4, y2: y, stroke: '#fffdf8', 'stroke-width': 2 }, s);
+        });
         break;
       }
       default:

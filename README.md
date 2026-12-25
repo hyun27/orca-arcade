@@ -7,7 +7,7 @@
 - **아케이드 허브 (GitHub Pages)**: https://hyun27.github.io/orca-arcade/
 - **로컬 실행**: 저장소를 받은 뒤 `index.html`을 브라우저에서 바로 열면 오프라인으로도 동작합니다.
 
-## 포함된 게임 (총 16종)
+## 포함된 게임 (총 20종)
 
 ### 우선순위 1 (기본 클래식)
 1. **Prism Breaker** (`games/prism-breaker/`) — 벽돌깨기, 각도 반사, 멀티볼/패들 확장/슬로우 파워업
@@ -32,6 +32,14 @@
 14. **Echo Pad** (`games/echo-pad/`) — Web Audio 음정 + 색상 기억력 시퀀스 게임
 15. **Stack Tower** (`games/stack-tower/`) — 타이밍 블록 슬라이스 & 퍼펙트 콤보 쌓기
 16. **Air Flit** (`games/air-flit/`) — 원버튼 중력 비행 & 게이트 통과
+
+### 퍼즐 컬렉션 1차 (하이퍼캐주얼 퍼즐)
+17. **Color Flask** (`games/color-flask/`) — 잉크/액체 색 분류 퍼즐 (풀이 보장 레벨 생성, `Z` 되돌리기, 예비 병)
+18. **Bus Dispatch** (`games/bus-dispatch/`) — 대기열 승객 색상 매칭 버스 배차 퍼즐
+19. **Park Escape** (`games/park-escape/`) — 6×6 주차장 슬라이딩 탈출 (자체 8스테이지, BFS 최소 이동수 검증)
+20. **Bolt Unwind** (`games/bolt-unwind/`) — 적층 판 볼트 해체 & 3매칭 상자 퍼즐 (자체 5스테이지)
+
+자세한 라이선스 검토·구조 설계·검증 기록은 [docs/puzzle-games-architecture.md](docs/puzzle-games-architecture.md)에서 확인할 수 있습니다.
 
 ## 공통 조작
 

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bolt Unwind · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <h1 class="game-title">Bolt Unwind</h1>
+      <div class="stats">
+        <div class="stat"><span class="label">남은 볼트</span><span class="value" id="bolts">0</span></div>
+        <div class="stat"><span class="label">남은 판</span><span class="value" id="plates">0</span></div>
+        <div class="stat"><span class="label">최고 단계</span><span class="value" id="best">0</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <nav class="stages" id="stages" aria-label="스테이지 선택"></nav>
+      <div class="buttons">
+        <button type="button" id="restartBtn">다시</button>
+        <button type="button" id="pauseBtn">일시정지</button>
+        <button type="button" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </div>
+
+    <div class="board-wrap" id="boardWrap">
+      <div class="tray" id="tray">
+        <div class="boxes" id="boxes" role="group" aria-label="목표 색상 상자"></div>
+        <div class="next" id="next" aria-label="다음 상자"></div>
+        <div class="buffer-area">
+          <span class="label">임시 칸</span>
+          <div class="buffer" id="buffer" role="group" aria-label="임시 보관 칸"></div>
+        </div>
+      </div>
+      <svg class="board" id="board" role="group" aria-label="볼트로 고정된 판"></svg>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h2 id="overlayTitle">Bolt Unwind</h2>
+        <p id="overlayText"></p>
+        <button type="button" class="primary" id="overlayBtn">시작</button>
+        <p class="hint" id="overlayHint"></p>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span>보이는 볼트를 클릭해 풀기</span>
+      <span><kbd>Tab</kbd> + <kbd>Enter</kbd> 키보드 선택</span>
+      <span><kbd>R</kbd> 다시</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>M</kbd> 소리</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
