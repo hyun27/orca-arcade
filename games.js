@@ -1096,11 +1096,24 @@
     return s;
   }
 
+  const STORAGE = {
+    favorites: 'orcaArcade.favorites',
+    recent: 'orcaArcade.recent',
+    maxRecent: 6,
+  };
+
   const filtersEl = document.getElementById('filters');
   const gridEl = document.getElementById('grid');
   const countEl = document.getElementById('countLabel');
-  const genres = ['전체', ...new Set(GAMES.map((g) => g.genre))];
+  const searchInput = document.getElementById('searchInput');
+  const clearSearchBtn = document.getElementById('clearSearchBtn');
+  const randomBtn = document.getElementById('randomBtn');
+  const recentWrap = document.getElementById('recentWrap');
+  const recentList = document.getElementById('recentList');
+
+  const genres = ['전체', '즐겨찾기', ...new Set(GAMES.map((g) => g.genre))];
   let activeGenre = '전체';
+  let searchQuery = '';
 
   function loadBest(key) {
     if (!key) return null;
@@ -1112,14 +1125,81 @@
     }
   }
 
+  function loadList(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveList(key, list) {
+    try {
+      localStorage.setItem(key, JSON.stringify(list));
+    } catch {
+      // 시크릿 모드 등 저장 불가 환경에서는 메모리 상태만 유지
+    }
+  }
+
+  const favorites = new Set(loadList(STORAGE.favorites));
+  let recentIds = loadList(STORAGE.recent).filter((id) => GAMES.some((g) => g.id === id));
+
+  function toggleFavorite(id) {
+    if (favorites.has(id)) favorites.delete(id);
+    else favorites.add(id);
+    saveList(STORAGE.favorites, [...favorites]);
+    renderFilters();
+    renderGrid();
+  }
+
+  function recordRecent(id) {
+    recentIds = [id, ...recentIds.filter((item) => item !== id)].slice(0, STORAGE.maxRecent);
+    saveList(STORAGE.recent, recentIds);
+  }
+
+  function getVisibleGames() {
+    const q = searchQuery.trim().toLowerCase();
+    return GAMES.filter((game) => {
+      if (activeGenre === '즐겨찾기' && !favorites.has(game.id)) return false;
+      if (activeGenre !== '전체' && activeGenre !== '즐겨찾기' && game.genre !== activeGenre) return false;
+      if (!q) return true;
+      return `${game.title} ${game.description} ${game.controls} ${game.genre}`.toLowerCase().includes(q);
+    });
+  }
+
+  function renderRecent() {
+    recentList.textContent = '';
+    if (!recentIds.length) {
+      recentWrap.hidden = true;
+      return;
+    }
+    recentWrap.hidden = false;
+    recentIds.forEach((id) => {
+      const game = GAMES.find((g) => g.id === id);
+      if (!game) return;
+      const a = document.createElement('a');
+      a.className = 'recent-link';
+      a.href = game.url;
+      a.textContent = game.title;
+      a.addEventListener('click', () => recordRecent(game.id));
+      recentList.appendChild(a);
+    });
+  }
+
   function renderFilters() {
     filtersEl.textContent = '';
     for (const genre of genres) {
-      const count = genre === '전체' ? GAMES.length : GAMES.filter((g) => g.genre === genre).length;
+      const count = genre === '전체'
+        ? GAMES.length
+        : genre === '즐겨찾기'
+          ? favorites.size
+          : GAMES.filter((g) => g.genre === genre).length;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'filter-btn';
-      btn.textContent = `${genre} (${count})`;
+      btn.textContent = `${genre === '즐겨찾기' ? '★ 즐겨찾기' : genre} (${count})`;
       btn.setAttribute('aria-pressed', String(genre === activeGenre));
       btn.addEventListener('click', () => {
         activeGenre = genre;
@@ -1132,8 +1212,18 @@
 
   function renderGrid() {
     gridEl.textContent = '';
-    const visible = activeGenre === '전체' ? GAMES : GAMES.filter((g) => g.genre === activeGenre);
+    const visible = getVisibleGames();
     countEl.textContent = `SHOWING ${visible.length} / ${GAMES.length}`;
+
+    if (!visible.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = activeGenre === '즐겨찾기'
+        ? '즐겨찾기한 게임이 아직 없습니다. 카드 우측 하단 ☆ 버튼을 눌러 추가해 보세요.'
+        : '검색 조건에 맞는 게임이 없습니다.';
+      gridEl.appendChild(empty);
+      return;
+    }
 
     visible.forEach((game) => {
       const catalogIndex = GAMES.indexOf(game) + 1;
@@ -1154,6 +1244,16 @@
       badge.className = 'card-genre';
       badge.textContent = game.genre;
       thumb.appendChild(badge);
+
+      const isFav = favorites.has(game.id);
+      const favBtn = document.createElement('button');
+      favBtn.type = 'button';
+      favBtn.className = 'fav-btn';
+      favBtn.textContent = isFav ? '★' : '☆';
+      favBtn.setAttribute('aria-pressed', String(isFav));
+      favBtn.setAttribute('aria-label', `${game.title} ${isFav ? '즐겨찾기 해제' : '즐겨찾기 추가'}`);
+      favBtn.addEventListener('click', () => toggleFavorite(game.id));
+      thumb.appendChild(favBtn);
 
       const body = document.createElement('div');
       body.className = 'card-body';
@@ -1187,6 +1287,7 @@
       link.className = 'play-link';
       link.href = game.url;
       link.textContent = 'PLAY →';
+      link.addEventListener('click', () => recordRecent(game.id));
 
       foot.append(ctrl, link);
       body.append(titleRow, desc, foot);
@@ -1195,6 +1296,41 @@
     });
   }
 
+  searchInput.addEventListener('input', () => {
+    searchQuery = searchInput.value;
+    clearSearchBtn.hidden = !searchQuery;
+    renderGrid();
+  });
+
+  clearSearchBtn.addEventListener('click', () => {
+    searchQuery = '';
+    searchInput.value = '';
+    clearSearchBtn.hidden = true;
+    searchInput.focus();
+    renderGrid();
+  });
+
+  randomBtn.addEventListener('click', () => {
+    const pool = getVisibleGames();
+    const list = pool.length ? pool : GAMES;
+    const pick = list[Math.floor(Math.random() * list.length)];
+    recordRecent(pick.id);
+    window.location.href = pick.url;
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === 'Escape' && document.activeElement === searchInput && searchQuery) {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.hidden = true;
+      renderGrid();
+    }
+  });
+
+  renderRecent();
   renderFilters();
   renderGrid();
 })();
