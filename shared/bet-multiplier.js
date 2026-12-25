@@ -1,0 +1,140 @@
+(() => {
+  'use strict';
+
+  // 비밀 라운지 공통 베팅 배수 컨트롤 (기본 10/25/50/100 유지 + ×1/×2/×5/×10 배수)
+  const MULT_KEY = 'orcaArcade.betMult';
+  const OPTIONS = [1, 2, 5, 10];
+  const LANG = (() => {
+    try { return localStorage.getItem('orcaArcade.lang') === 'en' ? 'en' : 'ko'; }
+    catch { return 'ko'; }
+  })();
+  const isEn = LANG === 'en';
+
+  function loadMult() {
+    try {
+      const n = Number(localStorage.getItem(MULT_KEY));
+      return OPTIONS.includes(n) ? n : 1;
+    } catch {
+      return 1;
+    }
+  }
+
+  let current = loadMult();
+
+  function saveMult(val) {
+    try { localStorage.setItem(MULT_KEY, String(val)); } catch { /* ignore */ }
+  }
+
+  function injectStyles() {
+    if (document.getElementById('orca-bet-mult-style')) return;
+    const style = document.createElement('style');
+    style.id = 'orca-bet-mult-style';
+    style.textContent = `
+      .orca-mult-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: -4px;
+      }
+      .orca-mult-label {
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #cfc4b0;
+        margin-right: 4px;
+      }
+      .orca-mult-btn {
+        padding: 4px 10px !important;
+        border: 1.5px solid #d4a644 !important;
+        background: #2b241d !important;
+        color: #f6d57a !important;
+        font-family: ui-monospace, Consolas, Menlo, monospace !important;
+        font-size: 11.5px !important;
+        font-weight: 800 !important;
+        cursor: pointer;
+        box-shadow: none !important;
+      }
+      .orca-mult-btn.active {
+        background: #d4a644 !important;
+        color: #141414 !important;
+      }
+      .orca-mult-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function syncChipButtons(triggerActiveClick) {
+    const chips = [...document.querySelectorAll('.chip-btn[data-bet]')];
+    chips.forEach((btn) => {
+      if (!btn.dataset.baseBet) {
+        btn.dataset.baseBet = btn.dataset.bet;
+      }
+      const base = Number(btn.dataset.baseBet);
+      if (!Number.isFinite(base)) return;
+      const next = String(base * current);
+      btn.dataset.bet = next;
+      btn.textContent = next;
+    });
+    document.querySelectorAll('.orca-mult-btn').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.mult) === current);
+    });
+    if (triggerActiveClick) {
+      const active = chips.find((btn) => btn.classList.contains('active'));
+      if (active && !active.disabled) {
+        active.click();
+      }
+    }
+  }
+
+  function setMult(val) {
+    if (!OPTIONS.includes(val) || val === current) return;
+    current = val;
+    saveMult(val);
+    syncChipButtons(true);
+  }
+
+  function mount() {
+    const betRow = document.querySelector('.bet-row');
+    if (!betRow || document.querySelector('.orca-mult-row')) return;
+    injectStyles();
+
+    const wrap = document.createElement('div');
+    wrap.className = 'orca-mult-row';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', isEn ? 'Bet multiplier' : '베팅 배수');
+
+    const label = document.createElement('span');
+    label.className = 'orca-mult-label';
+    label.textContent = isEn ? 'MULT' : '배수';
+    wrap.appendChild(label);
+
+    OPTIONS.forEach((m) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `orca-mult-btn${m === current ? ' active' : ''}`;
+      btn.dataset.mult = String(m);
+      btn.textContent = `×${m}`;
+      btn.addEventListener('click', () => setMult(m));
+      wrap.appendChild(btn);
+    });
+
+    betRow.insertAdjacentElement('afterend', wrap);
+    syncChipButtons(current !== 1);
+  }
+
+  window.ORCA_BET_MULT = {
+    options: OPTIONS,
+    get: () => current,
+    set: setMult,
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount, { once: true });
+  } else {
+    mount();
+  }
+})();

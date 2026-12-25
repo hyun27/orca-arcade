@@ -6,7 +6,7 @@
   const CONFIG = {
     startChips: 500,
     refillChips: 500,
-    stakes: [10, 25, 50, 100],
+    stakes: [10, 25, 50, 100, 250, 500],
     reshuffleAt: 12,      // 예측 직전 남은 카드가 이보다 적으면 새로 섞는다
     returnRate: 0.96,     // 확률상 공정한 배수에 곱하는 환원율
     historySize: 8,

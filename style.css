@@ -236,8 +236,20 @@ body.lounge-mode .play-link {
   color: #dfd5c2;
 }
 
-.chip-jobs-grid {
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+.grid.chip-jobs-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 980px) {
+  .grid.chip-jobs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .grid.chip-jobs-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .meta-right {

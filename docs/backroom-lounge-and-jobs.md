@@ -14,9 +14,11 @@
    - 상단 우측 `비밀 라운지` (`Secret Lounge`) 버튼 또는 `VOL. 01` 배지 **3회 클릭**으로 활성화하면, 필터 바에 **`비밀 라운지 (12)`** 카테고리가 생성되고 자동 선택됩니다.
    - 활성화 상태는 `localStorage` 키 `orcaArcade.lounge`에 저장되어 **게임에 들어갔다가 나오거나 새로고침해도 풀리지 않고 유지**됩니다.
    - `비밀 라운지` 카테고리를 선택하면 상단 그리드에 칩 게임 12종, 하단 **칩 벌기** 구역에 3종(`Ore Break`, `Dish Dash`, `Parcel Sort`)이 표시됩니다.
-3. **공용 칩 지갑 (`shared/chip-bank.js`) & 공통 테마 (`shared/lounge-theme.css`)**
-   - `ORCA_CHIP_BANK.addChips(delta)`가 `orcaArcade.earnedChips` 누적 기록과 함께 12개 비밀 라운지 게임의 `localStorage` 칩 키(기본 500칩)에 즉시 반영합니다.
-   - 기존 5종(`twenty-one`, `blind-duel`, `draw-poker`, `high-low`, `point-nine`)에도 `shared/lounge-theme.css`를 연결해 **비밀 라운지 12종 전체**가 에스프레소 갈색(`#241f1a` / `#1f1b17`) + 브라스 노란색(`#f6d57a` / `#d4a644`) 테마로 통일됩니다.
+3. **공용 칩 지갑 (`shared/chip-bank.js`), 공통 테마 (`shared/lounge-theme.css`), 베팅 배수 (`shared/bet-multiplier.js`)**
+   - `ORCA_CHIP_BANK.addChips(delta)`가 `orcaArcade.earnedChips` 누적 기록과 함께 16개 비밀 라운지 게임의 `localStorage` 칩 키(기본 500칩)에 즉시 반영합니다.
+   - 기존 5종 및 칩 벌기 4종에도 `shared/lounge-theme.css`를 연결해 **비밀 라운지 16종 + 칩 벌기 4종 전체**가 갈색(`#241f1a`) + 브라스 노란색(`#f6d57a`) 테마로 통일됩니다.
+   - 11종 비밀 라운지 게임에 `shared/bet-multiplier.js`를 연결해 기본 `10/25/50/100` 칩을 유지한 채 **`×1`·`×2`·`×5`·`×10` 배수**(`orcaArcade.betMult`)를 지원하며, `Twenty-One`/`High-Low`/`Point Nine`에는 `250`, `500` 칩을 추가했습니다.
+   - 허브 `.grid.chip-jobs-grid`도 상단 그리드와 동일하게 **4열(1줄)**로 정렬했습니다.
 4. **신규 비밀 라운지 4종 & 전체 목록 (총 60종)**
    - **기존 8종**: `twenty-one`, `blind-duel`, `draw-poker`, `high-low`, `point-nine`, `odd-even`, `track-race`, `spin-wheel`
    - **신규 4종**: `crash-rocket`(배율 탈출), `mine-gems`(5×5 보석/폭탄), `triple-reels`(3릴 슬롯), `shell-game`(3컵 야바위)

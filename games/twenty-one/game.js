@@ -6,7 +6,7 @@
   const CONFIG = {
     startChips: 500,
     refillChips: 500,
-    betChips: [10, 25, 50, 100],
+    betChips: [10, 25, 50, 100, 250, 500],
     target: 21,
     dealerStand: 17,
     reshuffleAt: 15,          // 딜 직전 남은 카드가 이보다 적으면 새로 섞는다

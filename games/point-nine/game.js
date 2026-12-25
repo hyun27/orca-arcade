@@ -10,7 +10,7 @@
   const CONFIG = {
     startChips: 500,
     refillChips: 500,
-    stakes: [10, 25, 50, 100],
+    stakes: [10, 25, 50, 100, 250, 500],
     natural: 8,               // 처음 두 장이 이 값 이상이면 바로 승부
     drawMax: 5,               // 이 값 이하면 세 번째 카드를 받는다
     reshuffleAt: 12,          // 딜 직전 남은 카드가 이보다 적으면 새로 섞는다 (한 라운드 최대 6장)
