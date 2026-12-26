@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peak Duel · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../shared/lounge-theme.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html" id="backLink" data-en="← Arcade">← 아케이드</a>
+      <h1 class="game-title">Peak Duel</h1>
+      <div class="stats">
+        <div class="stat"><span class="label" id="chipsLabel" data-en="Chips">보유 칩</span><span class="value" id="chips">500</span></div>
+        <div class="stat"><span class="label" id="streakLabel" data-en="Streak">연승</span><span class="value" id="streak">0</span></div>
+        <div class="stat"><span class="label" id="bestLabel" data-en="Best">최고 칩</span><span class="value" id="best">500</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <p class="notice" id="notice" data-en="SUN vs MOON · Hit 2× · Tie ends 50% back · TIE 11×">해 vs 달 · 적중 2× · 무승부로 끝나면 50% 반환 · TIE 11×</p>
+      <div class="buttons">
+        <button type="button" class="btn" id="resetBtn">라운드 초기화</button>
+        <button type="button" class="btn" id="pauseBtn">일시정지</button>
+        <button type="button" class="btn" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </div>
+
+    <section class="stage" id="stage" aria-label="Peak Duel 테이블" data-en-aria="Peak Duel table">
+      <div class="table" id="table">
+        <div class="duel">
+          <div class="duelist sun" id="sunSeat">
+            <div class="duelist-head">
+              <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                <circle cx="20" cy="20" r="7.5" fill="currentColor"/>
+                <path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.6 3.6M28.4 28.4L32 32M32 8l-3.6 3.6M11.6 28.4L8 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <h2 class="duelist-name" id="sunName" data-en="SUN">SUN <small>해</small></h2>
+              <span class="rank-chip" id="sunRank" hidden></span>
+            </div>
+            <div class="card-slot" id="sunSlot" role="img" aria-label="SUN 카드 준비">
+              <div class="card-flipper">
+                <div class="card-face card-back" id="sunBack"></div>
+                <div class="card-face card-front" id="sunFront"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="crest" aria-hidden="true"><span>VS</span></div>
+
+          <div class="duelist moon" id="moonSeat">
+            <div class="duelist-head">
+              <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M27.5 5.5A15 15 0 1 0 34.5 25A12 12 0 0 1 27.5 5.5Z"/>
+                <path fill="currentColor" d="M30.5 11.5l1.3 3l3 1.3l-3 1.3l-1.3 3l-1.3-3l-3-1.3l3-1.3z"/>
+              </svg>
+              <h2 class="duelist-name" id="moonName" data-en="MOON">MOON <small>달</small></h2>
+              <span class="rank-chip" id="moonRank" hidden></span>
+            </div>
+            <div class="card-slot" id="moonSlot" role="img" aria-label="MOON 카드 준비">
+              <div class="card-flipper">
+                <div class="card-face card-back" id="moonBack"></div>
+                <div class="card-face card-front" id="moonFront"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="message" id="message" role="status">
+          <strong>해 또는 달, 혹은 무승부에 거세요</strong>
+          <span>한 장씩 공개해 높은 카드가 이깁니다. K(13)가 최강!</span>
+        </div>
+
+        <p class="rule-strip" id="ruleStrip"><b>SUN / MOON</b> <span data-en="hit 2× · Tie ends with 50% of the bet returned (rounded down) · ">적중 2× · 무승부로 끝나면 베팅액 <b>50% 반환</b>(내림) · </span><b>TIE</b> <span data-en="hit 11×">적중 11×</span></p>
+      </div>
+
+      <div class="history-bar">
+        <div class="history-head">
+          <span class="history-title" id="historyTitle" data-en="Last 10 duels">최근 10판</span>
+          <span class="history-legend" id="historyLegend" data-en="Gold ring = hit">금색 테두리 = 적중</span>
+        </div>
+        <div class="history" id="history" aria-label="최근 결과" data-en-aria="Recent results"></div>
+      </div>
+
+      <div class="overlay" id="overlay" hidden>
+        <h2 id="overlayTitle" data-en="Paused">일시정지</h2>
+        <p id="overlayText" data-en="Cards are hidden for a moment.">카드를 잠시 가려 두었습니다.</p>
+        <button type="button" class="btn primary" id="resumeBtn" data-en="Resume">계속하기</button>
+        <p class="hint" id="overlayHint" data-en="Press Esc or P to resume">Esc 또는 P로 돌아가기</p>
+      </div>
+    </section>
+
+    <section class="desk" aria-label="베팅 데스크" data-en-aria="Betting desk">
+      <div class="desk-play" id="betDesk">
+        <div class="sides" id="sideList" role="group" aria-label="이길 쪽 선택" data-en-aria="Pick the winner">
+          <button type="button" class="choice" data-side="sun" id="sunBtn" aria-pressed="true">
+            <span class="side-key" aria-hidden="true">1</span>
+            <span class="side-name" data-en="SUN">SUN <small>해</small></span>
+            <span class="side-pay">2×</span>
+          </button>
+          <button type="button" class="choice" data-side="tie" id="tieBtn" aria-pressed="false">
+            <span class="side-key" aria-hidden="true">2</span>
+            <span class="side-name" data-en="TIE">TIE <small>무승부</small></span>
+            <span class="side-pay">11×</span>
+          </button>
+          <button type="button" class="choice" data-side="moon" id="moonBtn" aria-pressed="false">
+            <span class="side-key" aria-hidden="true">3</span>
+            <span class="side-name" data-en="MOON">MOON <small>달</small></span>
+            <span class="side-pay">2×</span>
+          </button>
+        </div>
+
+        <div class="bet-row" id="betChips" role="group" aria-label="걸 칩 선택" data-en-aria="Pick a chip">
+          <button type="button" class="chip-btn" data-bet="10">10</button>
+          <button type="button" class="chip-btn active" data-bet="25">25</button>
+          <button type="button" class="chip-btn" data-bet="50">50</button>
+          <button type="button" class="chip-btn" data-bet="100">100</button>
+          <button type="button" class="chip-btn" data-bet="250">250</button>
+          <button type="button" class="chip-btn" data-bet="500">500</button>
+        </div>
+
+        <div class="deal-row">
+          <span class="bet-status" id="betStatus" data-en="SUN · 25 chips">SUN · 25칩</span>
+          <button type="button" class="btn primary deal" id="dealBtn"><span data-en="Deal">딜</span> <kbd>Space</kbd></button>
+        </div>
+      </div>
+
+      <div class="desk-refill" id="refillDesk" hidden>
+        <strong class="refill-title" id="refillTitle" data-en="Not enough chips">보유 칩이 부족해요</strong>
+        <p class="refill-text" id="refillText" data-en="Take free chips or earn more at the lounge jobs.">무료 칩을 받거나, 라운지 일감에서 칩을 벌어 다시 도전하세요.</p>
+        <div class="refill-actions">
+          <button type="button" class="btn primary" id="refillBtn" data-en="Free chips (+500)">무료 칩 받기 (+500)</button>
+        </div>
+        <div class="job-links" aria-label="칩 벌기 게임" data-en-aria="Chip-earning games">
+          <a class="job-link" href="../ore-break/index.html" data-en="⛏ Ore Break">⛏ 광석 부수기</a>
+          <a class="job-link" href="../dish-wash/index.html" data-en="🫧 Dish Dash">🫧 설거지</a>
+          <a class="job-link" href="../parcel-sort/index.html" data-en="📦 Parcel Sort">📦 택배 분류</a>
+          <a class="job-link" href="../brew-stop/index.html" data-en="☕ Brew Stop">☕ 커피 추출</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <span><kbd>1</kbd> <span data-en="SUN">해</span> · <kbd>2</kbd> <span data-en="TIE">무승부</span> · <kbd>3</kbd> <span data-en="MOON">달</span></span>
+      <span><kbd>Space</kbd> / <kbd>Enter</kbd> <span data-en="Deal">딜</span></span>
+      <span><kbd>R</kbd> <span data-en="Reset">초기화</span></span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> <span data-en="Pause">일시정지</span></span>
+      <span><kbd>M</kbd> <span data-en="Sound">소리</span></span>
+      <span><kbd>?</kbd> <span data-en="Guide">설명</span></span>
+    </footer>
+  </main>
+
+  <script src="../../shared/game-i18n-dict.js"></script>
+  <script src="../../shared/game-i18n.js"></script>
+  <script src="../../shared/chip-bank.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/betting-glossary.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+  <script src="../../shared/bet-multiplier.js"></script>
+</body>
+</html>

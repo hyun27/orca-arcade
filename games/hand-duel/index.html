@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hand Duel · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../shared/lounge-theme.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html" id="backLink" data-en="← Arcade">← 아케이드</a>
+      <h1 class="game-title">Hand Duel</h1>
+      <div class="stats">
+        <div class="stat"><span class="label" id="chipsLabel" data-en="Chips">보유 칩</span><span class="value" id="chips">500</span></div>
+        <div class="stat"><span class="label" id="streakLabel" data-en="Streak">연승</span><span class="value" id="streak">0</span></div>
+        <div class="stat"><span class="label" id="bestLabel" data-en="Best Streak">최고 연승</span><span class="value" id="best">0</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <p class="notice" id="notice" data-en="Win 2× · Tie returns 1× · Loss 0 · Pure random rival">승리 2× · 무승부 1× 반환 · 패배 0 · 상대 손은 순수 무작위</p>
+      <div class="buttons">
+        <button type="button" class="btn" id="resetBtn" data-en="Reset Round">라운드 초기화</button>
+        <button type="button" class="btn" id="pauseBtn" data-en="Pause">일시정지</button>
+        <button type="button" class="btn" id="muteBtn" aria-pressed="false" data-en="Sound On">소리 켬</button>
+      </div>
+    </div>
+
+    <section class="stage" id="stage" aria-label="Hand Duel 테이블" data-en-aria="Hand Duel table">
+      <div class="table" id="table">
+        <div class="arena">
+          <div class="fighter you" id="youSeat">
+            <div class="fighter-head">
+              <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M20 3l3.6 10.2L34 17l-10.4 3.8L20 31l-3.6-10.2L6 17l10.4-3.8z"/>
+                <circle cx="20" cy="34" r="2.4" fill="currentColor"/>
+              </svg>
+              <h2 class="fighter-name" id="youName" data-en="YOU">YOU <small>나</small></h2>
+            </div>
+            <div class="hand-frame" id="youHand" role="img" aria-label="내 손: 가위" data-en-aria="Your hand: Scissors">
+              <span class="hand-icon" id="youIcon"></span>
+            </div>
+          </div>
+
+          <div class="crest" id="crest" aria-hidden="true"><span>VS</span></div>
+
+          <div class="fighter rival" id="rivalSeat">
+            <div class="fighter-head">
+              <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M20 4l13 6v9c0 8-5.4 13.3-13 17C12.4 32.3 7 27 7 19v-9z"/>
+                <path fill="#1c1711" d="M14 18l4.5 2.5L14 23zM26 18l-4.5 2.5L26 23z"/>
+              </svg>
+              <h2 class="fighter-name" id="rivalName" data-en="RIVAL">RIVAL <small>상대</small></h2>
+            </div>
+            <div class="hand-frame hidden-hand" id="rivalHand" role="img" aria-label="상대 손: 공개 전" data-en-aria="Rival hand: hidden">
+              <span class="hand-icon" id="rivalIcon"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="message" id="message" role="status">
+          <strong data-en="Pick scissors, rock, or paper">가위 · 바위 · 보 중 하나를 고르세요</strong>
+          <span data-en="You can change your hand before the duel. Win pays 2×, tie returns 1×!">고른 손은 대결 전까지 바꿀 수 있습니다. 이기면 2×, 비기면 1× 반환!</span>
+        </div>
+
+        <p class="rule-strip" id="ruleStrip"><span data-en="Scissors › Paper › Rock › Scissors · Win 2× · Tie returns 1× · Loss 0">가위 › 보 › 바위 › 가위 · 승리 <b>2×</b> · 무승부 <b>1× 반환</b> · 패배 <b>0</b></span></p>
+      </div>
+
+      <div class="history-bar">
+        <div class="history-head">
+          <span class="history-title" id="historyTitle" data-en="Last 10 duels">최근 10판</span>
+          <span class="history-legend" id="historyLegend" data-en="Gold = win · Cream = tie · Red = loss">금색 = 승리 · 크림 = 무승부 · 붉은색 = 패배</span>
+        </div>
+        <div class="history" id="history" aria-label="최근 결과" data-en-aria="Recent results"></div>
+      </div>
+
+      <div class="overlay" id="overlay" hidden>
+        <h2 id="overlayTitle" data-en="Paused">일시정지</h2>
+        <p id="overlayText" data-en="Rival's hand is frozen too.">상대의 손도 잠시 멈췄습니다.</p>
+        <button type="button" class="btn primary" id="resumeBtn" data-en="Resume">계속하기</button>
+        <p class="hint" id="overlayHint" data-en="Press Esc or P to resume">Esc 또는 P로 돌아가기</p>
+      </div>
+    </section>
+
+    <section class="desk" aria-label="베팅 데스크" data-en-aria="Betting desk">
+      <div class="desk-play" id="betDesk">
+        <div class="hands" id="handList" role="group" aria-label="낼 손 선택" data-en-aria="Choose your hand"></div>
+
+        <div class="bet-row" id="betChips" role="group" aria-label="걸 칩 선택" data-en-aria="Pick a chip">
+          <button type="button" class="chip-btn" data-bet="10">10</button>
+          <button type="button" class="chip-btn active" data-bet="25">25</button>
+          <button type="button" class="chip-btn" data-bet="50">50</button>
+          <button type="button" class="chip-btn" data-bet="100">100</button>
+          <button type="button" class="chip-btn" data-bet="250">250</button>
+          <button type="button" class="chip-btn" data-bet="500">500</button>
+        </div>
+
+        <div class="deal-row">
+          <span class="bet-status" id="betStatus" data-en="Scissors · 25 chips">가위 · 25칩</span>
+          <button type="button" class="btn primary deal" id="dealBtn"><span data-en="Duel">대결</span> <kbd>Space</kbd></button>
+        </div>
+      </div>
+
+      <div class="desk-refill" id="refillDesk" hidden>
+        <strong class="refill-title" id="refillTitle" data-en="Not enough chips">보유 칩이 부족해요</strong>
+        <p class="refill-text" id="refillText" data-en="Take free chips or earn more at the lounge jobs.">무료 칩을 받거나, 라운지 일감에서 칩을 벌어 다시 도전하세요.</p>
+        <div class="refill-actions">
+          <button type="button" class="btn primary" id="refillBtn" data-en="Free chips (+500)">무료 칩 받기 (+500)</button>
+        </div>
+        <div class="job-links" aria-label="칩 벌기 게임" data-en-aria="Chip-earning games">
+          <a class="job-link" href="../ore-break/index.html" data-en="⛏ Ore Break">⛏ 광석 부수기</a>
+          <a class="job-link" href="../dish-wash/index.html" data-en="🫧 Dish Dash">🫧 설거지</a>
+          <a class="job-link" href="../parcel-sort/index.html" data-en="📦 Parcel Sort">📦 택배 분류</a>
+          <a class="job-link" href="../brew-stop/index.html" data-en="☕ Brew Stop">☕ 커피 추출</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <span><kbd>1</kbd> <span data-en="Scissors">가위</span> · <kbd>2</kbd> <span data-en="Rock">바위</span> · <kbd>3</kbd> <span data-en="Paper">보</span></span>
+      <span><kbd>Space</kbd> / <kbd>Enter</kbd> <span data-en="Duel">대결</span></span>
+      <span><kbd>R</kbd> <span data-en="Reset">초기화</span></span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> <span data-en="Pause">일시정지</span></span>
+      <span><kbd>M</kbd> <span data-en="Sound">소리</span></span>
+      <span><kbd>?</kbd> <span data-en="Guide">설명</span></span>
+    </footer>
+  </main>
+
+  <script src="../../shared/game-i18n-dict.js"></script>
+  <script src="../../shared/game-i18n.js"></script>
+  <script src="../../shared/chip-bank.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/betting-glossary.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+  <script src="../../shared/bet-multiplier.js"></script>
+</body>
+</html>

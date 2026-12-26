@@ -80,6 +80,21 @@
       'coin-flip': [
         ['앞 / 뒤', '1(앞) 또는 2(뒤)를 선택해 2× 배당과 연승에 도전하세요.'],
       ],
+      'peak-duel': [
+        ['해 (SUN) / 달 (MOON)', '더 높은 카드가 나올 쪽을 고릅니다. 적중 시 2× 배당, 무승부가 나오면 베팅액의 50%를 돌려받습니다.'],
+        ['무승부 (TIE)', '양쪽 카드 숫자가 똑같이 나오면 11× 배당을 받습니다.'],
+      ],
+      'tri-dice': [
+        ['소 (4~10) / 대 (11~17)', '주사위 3개 합이 소 또는 대이면 2× 배당입니다. 단, 트리플(세 눈 동일)은 제외됩니다.'],
+        ['트리플 (Triple)', '주사위 3개 눈이 모두 같으면 24× 고배당을 받습니다.'],
+      ],
+      'pin-drop': [
+        ['배율 슬롯', '8줄 핀을 통과한 공이 바닥 9개 슬롯 중 어디에 떨어지는지에 따라 0.5×~8× 배당이 정산됩니다.'],
+        ['투하 위치', '상단 5개 위치 중 원하는 곳에서 공을 떨어뜨릴 수 있으며 모든 반사는 물리 시뮬레이션과 순수 랜덤입니다.'],
+      ],
+      'hand-duel': [
+        ['가위 / 바위 / 보', '1(가위) · 2(바위) · 3(보)으로 대결해 승리 2×, 무승부 1×(전액 반환), 패배 0으로 정산됩니다.'],
+      ],
     },
     en: {
       'twenty-one': [
@@ -157,6 +172,21 @@
       ],
       'coin-flip': [
         ['Heads / Tails', 'Pick 1 (Heads) or 2 (Tails) for a quick 2× flip and streak.'],
+      ],
+      'peak-duel': [
+        ['SUN / MOON', 'Pick the higher card side for 2×. If it ties, 50% of your bet is refunded.'],
+        ['TIE', 'Both sides revealing the same rank pays 11×!'],
+      ],
+      'tri-dice': [
+        ['Small (4–10) / Big (11–17)', 'Pays 2× based on the three-dice sum. Triples count as a loss on Small/Big.'],
+        ['Triple', 'All three dice showing the same face pays 24×!'],
+      ],
+      'pin-drop': [
+        ['Slot Multipliers', 'The ball bounces through 8 peg rows into 9 slots paying 0.5× up to 8×.'],
+        ['Drop Lanes', 'Pick any of 5 top lanes; bounces use physics plus pure randomness with no rigging.'],
+      ],
+      'hand-duel': [
+        ['Scissors / Rock / Paper', 'Pick 1, 2, or 3: Win pays 2×, Tie refunds 1×, Loss pays 0.'],
       ],
     },
   };

@@ -11,6 +11,7 @@
     'odd-even', 'track-race', 'spin-wheel',
     'crash-rocket', 'mine-gems', 'triple-reels', 'shell-game',
     'step-tower', 'over-under-seven', 'penalty-shot', 'coin-flip',
+    'peak-duel', 'tri-dice', 'pin-drop', 'hand-duel',
   ]);
   const IS_BETTING = BETTING_IDS.has(GAME_ID);
 

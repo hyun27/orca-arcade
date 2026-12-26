@@ -1,19 +1,19 @@
-# Orca Arcade 전체 68종 게임 카탈로그
+# Orca Arcade 전체 76종 게임 카탈로그
 
-이 문서는 **Orca AI 테스트** 및 순수 재미/개인 연구 목적으로 제작된 `Orca Arcade`의 전체 **68종 게임** 공식 참조 목록입니다. `games.js`의 실제 메타데이터를 기준으로 생성되었습니다. **한국어 명칭**은 `game-names.js`의 값이며, 허브 KO 모드에서는 이 이름이 제목으로, 영문 게임명이 부제로 표시됩니다(EN 모드는 영문명만 표시).
+이 문서는 **Orca AI 테스트** 및 순수 재미/개인 연구 목적으로 제작된 `Orca Arcade`의 전체 **76종 게임** 공식 참조 목록입니다. `games.js`의 실제 메타데이터를 기준으로 생성되었습니다. **한국어 명칭**은 `game-names.js`의 값이며, 허브 KO 모드에서는 이 이름이 제목으로, 영문 게임명이 부제로 표시됩니다(EN 모드는 영문명만 표시).
 
 ## 구분 및 장르별 요약 (4배수 구성)
 
 | 구분 | 장르 | 게임 수 |
 | --- | --- | ---: |
-| 일반 | 액션 | 14종 |
+| 일반 | 액션 | 16종 |
 | 일반 | 슈팅 | 10종 |
-| 일반 | 퍼즐 | 21종 |
-| 일반 | 카드 | 3종 |
-| **일반 소계** | | **48종** |
-| 비밀 라운지 | 비밀 라운지 | 16종 |
+| 일반 | 퍼즐 | 22종 |
+| 일반 | 카드 | 4종 |
+| **일반 소계** | | **52종** |
+| 비밀 라운지 | 비밀 라운지 | 20종 |
 | 비밀 라운지 | 칩 벌기 | 4종 |
-| **전체 합계** | | **68종** |
+| **전체 합계** | | **76종** |
 
 ## 전체 게임 상세 목록
 
@@ -87,6 +87,14 @@
 | 66 | **Penalty Shot** | 승부차기 | 비밀 라운지 | 액션 | `games/penalty-shot/` | 1 좌 · 2 중 · 3 우 | `orcaArcade.penaltyShot.chips` (CHIP) | 골키퍼의 다이빙을 피해 3방향으로 차는 2× 승부차기 게임. |
 | 67 | **Coin Flip** | 동전 던지기 | 비밀 라운지 | 카드 | `games/coin-flip/` | 1 앞 · 2 뒤 | `orcaArcade.coinFlip.chips` (CHIP) | 앞/뒤를 골라 2× 배당과 연승에 도전하는 초스피드 동전 던지기. |
 | 68 | **Brew Stop** | 커피 내리기 | 칩 벌기 | 액션 | `games/brew-stop/` | Space / 클릭 멈추기 | `orcaArcade.earnedChips` (CHIP) | 추출 게이지를 황금 구간에 정확히 멈춰 칩을 버는 커피 내리기 게임. |
+| 69 | **Web Deck** | 스파이더 카드 | 일반 | 카드 | `games/web-deck/` | 드래그/클릭 · D 배분 · Z 되돌리기 | `orcaArcade.webDeck.best` (BEST) | 10열 카드를 같은 무늬 내림차순(K→A)으로 정리하는 1슈트/2슈트 스파이더 카드 게임. |
+| 70 | **Hex Link** | 육각 연결 | 일반 | 퍼즐 | `games/hex-link/` | 육각 칸 클릭 · T 1P/2P · Z 되돌리기 | `orcaArcade.hexLink.best` (AI승) | 7×7~11×11 육각 격자에서 양쪽 변을 먼저 잇는 전략 보드 게임(1P AI / 2P 로컬). |
+| 71 | **Bow Target** | 과녁 양궁 | 일반 | 액션 | `games/bow-target/` | 드래그 조준 · ↑↓/Space 발사 | `orcaArcade.bowTarget.best` (BEST) | 거리와 바람을 읽고 10발을 쏴 최고 합계를 노리는 야외 과녁 양궁 게임. |
+| 72 | **Beat Lane** | 리듬 레인 | 일반 | 액션 | `games/beat-lane/` | D·F·J·K / 1~4 / 클릭 | `orcaArcade.beatLane.best` (BEST) | Web Audio 합성 비트 3곡에 맞춰 4레인 노트를 치는 오리지널 리듬 게임. |
+| 73 | **Peak Duel** | 하이카드 대결 | 비밀 라운지 | 카드 | `games/peak-duel/` | 1 해 · 2 무승부 · 3 달 · Space 딜 | `orcaArcade.peakDuel.chips` (CHIP) | 양쪽 카드 1장씩 공개해 높은 쪽(2×)이나 무승부(11×)를 맞히는 하이카드 대결. |
+| 74 | **Tri Dice** | 주사위 3개 | 비밀 라운지 | 카드 | `games/tri-dice/` | 1 소 · 2 대 · 3 트리플 · Space | `orcaArcade.triDice.chips` (CHIP) | 주사위 3개 합으로 소/대(2×) 또는 트리플(24×)을 맞히는 다이스 테이블 게임. |
+| 75 | **Pin Drop** | 핀볼 낙하 | 비밀 라운지 | 액션 | `games/pin-drop/` | ←/→ 위치 · Space/클릭 투하 | `orcaArcade.pinDrop.chips` (CHIP) | 8줄 핀 격자 위로 공을 떨어뜨려 0.5×~8× 배율 슬롯을 노리는 물리 낙하 게임. |
+| 76 | **Hand Duel** | 가위바위보 | 비밀 라운지 | 카드 | `games/hand-duel/` | 1 가위 · 2 바위 · 3 보 · Space | `orcaArcade.handDuel.chips` (CHIP) | 승리 2×, 무승부 1× 반환, 연승 기록에 도전하는 초스피드 가위바위보. |
 
 ## 공통 규칙 및 안내
 

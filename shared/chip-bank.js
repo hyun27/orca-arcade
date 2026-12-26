@@ -19,6 +19,10 @@
     { id: 'over-under-seven', chipsKey: 'orcaArcade.overUnderSeven.chips', bestKey: 'orcaArcade.overUnderSeven.best', defaultChips: 500 },
     { id: 'penalty-shot', chipsKey: 'orcaArcade.penaltyShot.chips', bestKey: 'orcaArcade.penaltyShot.best', defaultChips: 500 },
     { id: 'coin-flip', chipsKey: 'orcaArcade.coinFlip.chips', bestKey: 'orcaArcade.coinFlip.best', defaultChips: 500 },
+    { id: 'peak-duel', chipsKey: 'orcaArcade.peakDuel.chips', bestKey: 'orcaArcade.peakDuel.best', defaultChips: 500 },
+    { id: 'tri-dice', chipsKey: 'orcaArcade.triDice.chips', bestKey: 'orcaArcade.triDice.best', defaultChips: 500 },
+    { id: 'pin-drop', chipsKey: 'orcaArcade.pinDrop.chips', bestKey: 'orcaArcade.pinDrop.best', defaultChips: 500 },
+    { id: 'hand-duel', chipsKey: 'orcaArcade.handDuel.chips', bestKey: 'orcaArcade.handDuel.best', defaultChips: 500 },
   ];
 
   const EARNED_KEY = 'orcaArcade.earnedChips';

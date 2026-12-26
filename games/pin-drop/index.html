@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pin Drop · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../shared/lounge-theme.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html" data-en="← Arcade">← 아케이드</a>
+      <h1 class="game-title">Pin Drop</h1>
+      <div class="stats">
+        <div class="stat"><span class="label" data-en="Chips">보유 칩</span><span class="value" id="chips">500</span></div>
+        <div class="stat"><span class="label" data-en="Best">최고 칩</span><span class="value" id="best">500</span></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <p class="notice" data-en="Free practice chips · bet × slot, fractions dropped">무료 연습 칩 · 건 칩 × 배율을 받고 소수점은 버립니다</p>
+      <div class="buttons">
+        <button type="button" class="btn" id="resetBtn">라운드 초기화</button>
+        <button type="button" class="btn" id="pauseBtn">일시정지</button>
+        <button type="button" class="btn" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </div>
+
+    <div class="table-row">
+    <section class="stage" id="stage" aria-label="핀볼 낙하판" data-en-aria="Pin board">
+      <div class="board" id="board">
+        <canvas id="view" role="img" aria-label="핀 8줄 아래로 공을 떨어뜨리는 판. 누르면 바로 투하합니다." data-en-aria="Eight rows of pins. Click to drop the ball."></canvas>
+        <div class="slots" id="slots" role="list" aria-label="배율 슬롯" data-en-aria="Multiplier slots"></div>
+        <div class="popup" id="popup" aria-hidden="true" hidden></div>
+      </div>
+
+      <div class="message" id="message" role="status"></div>
+
+      <div class="history-bar">
+        <span class="history-title" data-en="Last 10">최근 10판</span>
+        <div class="history" id="history" role="list" aria-label="최근 결과" data-en-aria="Recent results"></div>
+      </div>
+
+      <div class="overlay" id="overlay" hidden>
+        <h2 data-en="Paused">일시정지</h2>
+        <p data-en="The ball is frozen in place.">공도 그 자리에 멈췄습니다.</p>
+        <button type="button" class="btn primary" id="resumeBtn" data-en="Resume">계속하기</button>
+        <p class="hint" data-en="Press Esc or P to resume">Esc 또는 P로 돌아가기</p>
+      </div>
+    </section>
+
+    <section class="desk" aria-label="베팅 데스크" data-en-aria="Betting desk">
+      <div class="desk-play" id="betDesk">
+        <div class="aim">
+          <span class="desk-label" id="aimLabel" data-en="Drop point">투하 위치</span>
+          <div class="aim-row" id="aimRow" role="group" aria-labelledby="aimLabel"></div>
+        </div>
+
+        <div class="bet-row" id="betChips" role="group" aria-label="걸 칩 선택" data-en-aria="Pick a chip">
+          <button type="button" class="chip-btn" data-bet="10">10</button>
+          <button type="button" class="chip-btn active" data-bet="25">25</button>
+          <button type="button" class="chip-btn" data-bet="50">50</button>
+          <button type="button" class="chip-btn" data-bet="100">100</button>
+          <button type="button" class="chip-btn" data-bet="250">250</button>
+          <button type="button" class="chip-btn" data-bet="500">500</button>
+        </div>
+
+        <div class="drop-row">
+          <span class="bet-status" id="betStatus"></span>
+          <button type="button" class="btn primary" id="dropBtn"><span data-en="Drop">떨어뜨리기</span> <kbd>Space</kbd></button>
+        </div>
+      </div>
+
+      <div class="desk-refill" id="refillDesk" hidden>
+        <strong class="refill-title" id="refillTitle"></strong>
+        <p class="refill-text" data-en="Take free chips, or earn more at the lounge jobs and come back.">무료 칩을 받거나, 라운지 일감에서 칩을 벌어 다시 도전하세요.</p>
+        <button type="button" class="btn primary" id="refillBtn"></button>
+        <div class="job-links">
+          <a class="job-link" href="../ore-break/index.html" data-en="⛏ Ore Break">⛏ 광석 부수기</a>
+          <a class="job-link" href="../dish-wash/index.html" data-en="🫧 Dish Dash">🫧 설거지</a>
+          <a class="job-link" href="../parcel-sort/index.html" data-en="📦 Parcel Sort">📦 택배 분류</a>
+          <a class="job-link" href="../brew-stop/index.html" data-en="☕ Brew Stop">☕ 커피 추출</a>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>←</kbd> <kbd>→</kbd> <span data-en="Drop point">투하 위치</span></span>
+      <span><kbd>Space</kbd> / <kbd>Enter</kbd> <span data-en="Drop">떨어뜨리기</span></span>
+      <span><kbd>R</kbd> <span data-en="Reset">초기화</span></span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> <span data-en="Pause">일시정지</span></span>
+      <span><kbd>M</kbd> <span data-en="Sound">소리</span></span>
+      <span><kbd>?</kbd> <span data-en="Guide">설명</span></span>
+    </footer>
+  </main>
+
+  <script src="../../shared/game-i18n-dict.js"></script>
+  <script src="../../shared/game-i18n.js"></script>
+  <script src="../../shared/chip-bank.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/betting-glossary.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+  <script src="../../shared/bet-multiplier.js"></script>
+</body>
+</html>

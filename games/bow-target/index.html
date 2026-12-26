@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bow Target · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <div class="stat"><span class="label">합계</span><span class="value" id="total">0</span></div>
+      <div class="stat"><span class="label">연속</span><span class="value" id="streak">0</span></div>
+      <div class="stat"><span class="label">최고 점수</span><span class="value" id="best">0</span></div>
+      <div class="buttons">
+        <button type="button" class="btn" id="pauseBtn">일시정지</button>
+        <button type="button" class="btn" id="restartBtn">다시 시작</button>
+        <button type="button" class="btn" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <div class="readout">
+      <div class="read"><span class="label">거리</span><span class="value" id="range"></span></div>
+      <div class="read wind">
+        <svg viewBox="-12 -12 24 24" id="windArrow" aria-hidden="true"><path d="M-10 0H5M1 -6L9 0L1 6"/></svg>
+        <span><span class="label" id="windName">바람</span><span class="value" id="wind"></span></span>
+      </div>
+      <div class="read"><span class="label">각도</span><span class="value" id="angle"></span></div>
+      <div class="read"><span class="label">힘</span><span class="value" id="power"></span></div>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="view" role="img" aria-label="과녁 양궁장"></canvas>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <svg class="art" id="overlayArt" viewBox="0 0 150 104" aria-hidden="true">
+          <g stroke="#1d1a16" stroke-width="2.5">
+            <circle cx="92" cy="52" r="50" fill="#fffdf8"/><circle cx="92" cy="52" r="40" fill="#3f5660"/><circle cx="92" cy="52" r="30" fill="#7d98a1"/><circle cx="92" cy="52" r="20" fill="#c9432a"/><circle cx="92" cy="52" r="10" fill="#f2b632"/>
+          </g>
+          <path d="M8 24L92 52" stroke="#1d1a16" stroke-width="5" stroke-linecap="round"/>
+          <path d="M22 28.7L8 24L2 12L17 17Z" fill="#c9432a" stroke="#1d1a16" stroke-width="2"/>
+          <path d="M22 28.7L8 24L-1 33L13 38Z" fill="#f2b632" stroke="#1d1a16" stroke-width="2"/>
+        </svg>
+        <h1 id="overlayTitle">Bow Target</h1>
+        <div class="summary" id="summary" hidden></div>
+        <p id="overlayText"></p>
+        <button type="button" class="btn primary" id="overlayBtn">게임 시작</button>
+        <p class="hint" id="overlayHint"></p>
+      </section>
+    </div>
+
+    <ol class="card" id="card" aria-label="발별 점수"></ol>
+    <p class="sr-only" id="status" role="status"></p>
+
+    <footer class="controls">
+      <span>뒤로 당기거나 과녁 쪽으로 끌고 놓아 발사</span>
+      <span><kbd>↑</kbd> <kbd>↓</kbd> 각도</span>
+      <span><kbd>Space</kbd> 누르고 있다 떼기, 또는 두 번 누르기로 발사</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>R</kbd> 다시 시작</span>
+      <span><kbd>M</kbd> 음소거</span>
+    </footer>
+  </main>
+  <script src="../../shared/game-i18n-dict.js"></script>
+  <script src="../../shared/game-i18n.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>

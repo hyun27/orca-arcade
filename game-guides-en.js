@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // Orca Arcade English metadata & how-to-play guides for all 50 games
+  // Orca Arcade English metadata & how-to-play guides for all 76 games
   window.ORCA_GAME_GUIDES_EN = {
     'prism-breaker': {
       description: 'Break bricks with angled bounces, multiball, wide paddle, and slow-motion power-ups.',
@@ -936,6 +936,110 @@
       ],
       tips: [
         'Count the rhythm to chain back-to-back perfect brews.',
+      ],
+    },
+    'web-deck': {
+      description: '10-column Spider card puzzle with 1-suit and 2-suit modes, Undo, and hints.',
+      controls: 'Drag/Click · D Deal · Z Undo',
+      goal: 'Build 8 complete same-suit K-to-A sequences to clear the board.',
+      steps: [
+        'Pick 1-suit (beginner) or 2-suit (challenge) mode.',
+        'Stack cards descending by 1; move same-suit runs together.',
+        'Press D or click the stock pile to deal 10 new cards.',
+      ],
+      tips: [
+        'Opening empty columns early makes organizing long runs much easier.',
+      ],
+    },
+    'hex-link': {
+      description: 'Hexagonal connection board game (7×7 to 11×11) with 1P AI and 2P local modes.',
+      controls: 'Click Hex · T 1P/2P · Z Undo',
+      goal: 'Connect your two opposite borders with an unbroken chain before your opponent.',
+      steps: [
+        'Choose board size (7×7, 9×9, 11×11) and 1P AI or 2P local.',
+        'P1 connects Top ↔ Bottom; P2/AI connects Left ↔ Right.',
+        'Click empty hexes to place stones, block threats, and complete a path.',
+      ],
+      tips: [
+        'Controlling the center gives you flexible paths in both directions.',
+      ],
+    },
+    'bow-target': {
+      description: '10-arrow outdoor archery challenge with shifting wind, distance, and combos.',
+      controls: 'Drag Aim · ↑↓/Space Shoot',
+      goal: 'Read the wind and distance over 10 shots for the highest total score.',
+      steps: [
+        'Drag to aim or adjust angle with ↑/↓ (W/S) and fire with Space.',
+        'Distance, target height, and wind change on every shot.',
+        'Consecutive 8+ point hits award combo bonuses.',
+      ],
+      tips: [
+        'Aim slightly higher and add power when shooting into a headwind.',
+      ],
+    },
+    'beat-lane': {
+      description: '4-lane original Web Audio rhythm game with 3 synthesized tracks and grading.',
+      controls: 'D·F·J·K / 1–4 / Click',
+      goal: 'Hit falling notes on beat to build combos and earn an S–C grade.',
+      steps: [
+        'Select Easy, Normal, or Hard track and start.',
+        'Tap D·F·J·K, keys 1–4, or click each lane as notes cross the line.',
+        'Keep hitting PERFECT and GREAT to maximize accuracy and score.',
+      ],
+      tips: [
+        'Audio cues make timing the synthesized beats much easier.',
+      ],
+    },
+    'peak-duel': {
+      description: 'Fast 1-card showdown: call SUN (2×), MOON (2×), or TIE (11×).',
+      controls: '1 SUN · 2 TIE · 3 MOON · Space Deal',
+      goal: 'Predict which side reveals the higher card (or a tie).',
+      steps: [
+        'Choose your chip amount and multiplier (×1–×10).',
+        'Pick 1 (SUN), 2 (TIE), or 3 (MOON), then press Space or Deal.',
+        'SUN/MOON pay 2× (50% refunded on ties); TIE pays 11×.',
+      ],
+      tips: [
+        'Ace is low (1) and King is high (13). Results use pure Math.random().',
+      ],
+    },
+    'tri-dice': {
+      description: '3-dice table game: bet Small (2×), Big (2×), or Triple (24×).',
+      controls: '1 Small · 2 Big · 3 Triple · Space',
+      goal: 'Call the sum of three dice or hit a rare triple for 24×.',
+      steps: [
+        'Choose your chip amount and multiplier (×1–×10).',
+        'Select 1 (Small 4–10), 2 (Big 11–17), or 3 (Triple), then roll.',
+        'Triples lose on Small/Big bets and pay 24× on Triple.',
+      ],
+      tips: [
+        'Small and Big are steady 2× bets; Triple is rare with high payout.',
+      ],
+    },
+    'pin-drop': {
+      description: 'Physics peg-drop game with 8 rows and 0.5× to 8× payout slots.',
+      controls: '←/→ Lane · Space/Click Drop',
+      goal: 'Drop the ball through the peg pyramid into high-multiplier slots.',
+      steps: [
+        'Choose your chip amount, multiplier, and top drop lane (←/→).',
+        'Press Space or click the board to release the ball.',
+        'Payouts settle based on the exact slot the ball lands in.',
+      ],
+      tips: [
+        'Center slots are steadier; edge 8× slots are rare big hits.',
+      ],
+    },
+    'hand-duel': {
+      description: 'Quick Scissors-Rock-Paper lounge duel: 2× win, 1× tie refund, streak best.',
+      controls: '1 Scissors · 2 Rock · 3 Paper · Space',
+      goal: 'Beat the opponent’s hand for 2× payouts and build your streak.',
+      steps: [
+        'Choose your chip amount and multiplier (×1–×10).',
+        'Pick 1 (Scissors), 2 (Rock), or 3 (Paper), then press Space or the duel button.',
+        'Win pays 2×, Tie refunds 1×, Loss pays 0.',
+      ],
+      tips: [
+        'Each round uses pure Math.random() with no pattern or rigging.',
       ],
     },
   };

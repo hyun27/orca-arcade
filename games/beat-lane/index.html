@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beat Lane · Orca Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="hud">
+      <a class="back-link" href="../../index.html">← 아케이드</a>
+      <div class="stat score"><span class="label">점수</span><span class="value" id="score">0</span></div>
+      <div class="stat"><span class="label">콤보</span><span class="value" id="combo">0</span></div>
+      <div class="stat"><span class="label">정확도</span><span class="value" id="accuracy">–</span></div>
+      <div class="stat score"><span class="label">최고 점수</span><span class="value" id="best">0</span></div>
+      <div class="buttons">
+        <button type="button" class="btn" id="pauseBtn">일시정지</button>
+        <button type="button" class="btn" id="restartBtn">다시 시작</button>
+        <button type="button" class="btn" id="muteBtn" aria-pressed="false">소리 켬</button>
+      </div>
+    </header>
+
+    <div class="stage" id="stage">
+      <canvas id="view" role="img" aria-label="네 줄 리듬 게임판"></canvas>
+      <section class="overlay" id="overlay" aria-live="polite">
+        <h1 id="overlayTitle">Beat Lane</h1>
+        <p id="overlayText"></p>
+        <div class="songs" id="songs" role="group" aria-label="곡 선택"></div>
+        <div class="result" id="result" hidden>
+          <div class="grade" id="grade"></div>
+          <dl id="tally"></dl>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="overlayBtn">게임 시작</button>
+          <button type="button" class="btn" id="songsBtn">곡 선택</button>
+        </div>
+        <p class="hint" id="overlayHint"></p>
+      </section>
+    </div>
+
+    <footer class="controls">
+      <span><kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> / <kbd>1</kbd>–<kbd>4</kbd> / 레인 누르기</span>
+      <span><kbd>Esc</kbd> / <kbd>P</kbd> 일시정지</span>
+      <span><kbd>R</kbd> 다시 시작</span>
+      <span><kbd>M</kbd> 음소거</span>
+    </footer>
+  </main>
+  <script src="../../shared/game-i18n-dict.js"></script>
+  <script src="../../shared/game-i18n.js"></script>
+  <script src="game.js"></script>
+  <script src="../../game-guides.js"></script>
+  <script src="../../game-guides-en.js"></script>
+  <script src="../../shared/game-guide-modal.js"></script>
+</body>
+</html>

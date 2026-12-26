@@ -514,7 +514,7 @@
       genre: '카드',
       bg: '#efe3f2',
       url: 'games/point-nine/',
-      controls: '1·2·3 사이드 · Space 딜',
+      controls: '1·2·3 사이드 · 4~9 칩 · Space 딜',
       description: '플레이어와 뱅커의 카드 합(mod 10)으로 9에 가까운 쪽을 맞히는 카드 게임.',
       bestKey: 'orcaArcade.pointNine.best',
       bestLabel: 'CHIP',
@@ -748,6 +748,94 @@
       controls: 'Space / 클릭 멈추기',
       description: '추출 게이지를 황금 구간에 정확히 멈춰 칩을 버는 커피 내리기 게임.',
       bestKey: 'orcaArcade.earnedChips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'web-deck',
+      title: 'Web Deck',
+      genre: '카드',
+      bg: '#efe8d8',
+      url: 'games/web-deck/',
+      controls: '드래그/클릭 · D 배분 · Z 되돌리기',
+      description: '10열 카드를 같은 무늬 내림차순(K→A)으로 정리하는 1슈트/2슈트 스파이더 카드 게임.',
+      bestKey: 'orcaArcade.webDeck.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'hex-link',
+      title: 'Hex Link',
+      genre: '퍼즐',
+      bg: '#e2ece9',
+      url: 'games/hex-link/',
+      controls: '육각 칸 클릭 · T 1P/2P · Z 되돌리기',
+      description: '7×7~11×11 육각 격자에서 양쪽 변을 먼저 잇는 전략 보드 게임(1P AI / 2P 로컬).',
+      bestKey: 'orcaArcade.hexLink.best',
+      bestLabel: 'AI승',
+    },
+    {
+      id: 'bow-target',
+      title: 'Bow Target',
+      genre: '액션',
+      bg: '#e6eee0',
+      url: 'games/bow-target/',
+      controls: '드래그 조준 · ↑↓/Space 발사',
+      description: '거리와 바람을 읽고 10발을 쏴 최고 합계를 노리는 야외 과녁 양궁 게임.',
+      bestKey: 'orcaArcade.bowTarget.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'beat-lane',
+      title: 'Beat Lane',
+      genre: '액션',
+      bg: '#f2e6dc',
+      url: 'games/beat-lane/',
+      controls: 'D·F·J·K / 1~4 / 클릭',
+      description: 'Web Audio 합성 비트 3곡에 맞춰 4레인 노트를 치는 오리지널 리듬 게임.',
+      bestKey: 'orcaArcade.beatLane.best',
+      bestLabel: 'BEST',
+    },
+    {
+      id: 'peak-duel',
+      title: 'Peak Duel',
+      genre: '카드',
+      bg: '#f5ebd8',
+      url: 'games/peak-duel/',
+      controls: '1 해 · 2 무승부 · 3 달 · Space 딜',
+      description: '양쪽 카드 1장씩 공개해 높은 쪽(2×)이나 무승부(11×)를 맞히는 하이카드 대결.',
+      bestKey: 'orcaArcade.peakDuel.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'tri-dice',
+      title: 'Tri Dice',
+      genre: '카드',
+      bg: '#efe4d2',
+      url: 'games/tri-dice/',
+      controls: '1 소 · 2 대 · 3 트리플 · Space',
+      description: '주사위 3개 합으로 소/대(2×) 또는 트리플(24×)을 맞히는 다이스 테이블 게임.',
+      bestKey: 'orcaArcade.triDice.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'pin-drop',
+      title: 'Pin Drop',
+      genre: '액션',
+      bg: '#f0e5d5',
+      url: 'games/pin-drop/',
+      controls: '←/→ 위치 · Space/클릭 투하',
+      description: '8줄 핀 격자 위로 공을 떨어뜨려 0.5×~8× 배율 슬롯을 노리는 물리 낙하 게임.',
+      bestKey: 'orcaArcade.pinDrop.chips',
+      bestLabel: 'CHIP',
+    },
+    {
+      id: 'hand-duel',
+      title: 'Hand Duel',
+      genre: '카드',
+      bg: '#ece1d1',
+      url: 'games/hand-duel/',
+      controls: '1 가위 · 2 바위 · 3 보 · Space',
+      description: '승리 2×, 무승부 1× 반환, 연승 기록에 도전하는 초스피드 가위바위보.',
+      bestKey: 'orcaArcade.handDuel.chips',
       bestLabel: 'CHIP',
     },
   ];
@@ -1451,6 +1539,88 @@
         svgEl('rect', { x: 106, y: 114, width: 28, height: 14, fill: '#f5b82e' }, s);
         break;
       }
+      case 'web-deck': {
+        for (let i = 0; i < 6; i++) {
+          const x = 30 + i * 31;
+          svgEl('rect', { x, y: 24, width: 26, height: 36, rx: 3, fill: '#2b4f4a', stroke: '#141414', 'stroke-width': 2 }, s);
+          svgEl('rect', { x, y: 54 + (i % 3) * 14, width: 26, height: 38, rx: 3, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2 }, s);
+          const tx = svgEl('text', { x: x + 13, y: 78 + (i % 3) * 14, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 900, fill: i % 2 ? '#b3261e' : '#141414' }, s);
+          tx.textContent = i % 2 ? '♥' : '♠';
+        }
+        break;
+      }
+      case 'hex-link': {
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const cx = 74 + c * 26 + r * 11;
+            const cy = 38 + r * 23;
+            const fill = (r === 1 && c <= 2) ? '#0f766e' : (c === 2 && r >= 1) ? '#c2410c' : '#fffdf8';
+            svgEl('polygon', { points: `${cx},${cy - 11} ${cx + 10},${cy - 5} ${cx + 10},${cy + 5} ${cx},${cy + 11} ${cx - 10},${cy + 5} ${cx - 10},${cy - 5}`, fill, stroke: '#141414', 'stroke-width': 2 }, s);
+          }
+        }
+        break;
+      }
+      case 'bow-target': {
+        svgEl('circle', { cx: 148, cy: 76, r: 44, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        svgEl('circle', { cx: 148, cy: 76, r: 30, fill: '#1d4ed8', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 148, cy: 76, r: 18, fill: '#d93b2b', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('circle', { cx: 148, cy: 76, r: 8, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        svgEl('line', { x1: 42, y1: 102, x2: 146, y2: 76, stroke: '#141414', 'stroke-width': 3.5 }, s);
+        svgEl('polygon', { points: '148,76 135,72 138,83', fill: '#141414' }, s);
+        break;
+      }
+      case 'beat-lane': {
+        const lanes = ['#d93b2b', '#f5b82e', '#0f766e', '#1d4ed8'];
+        lanes.forEach((col, i) => {
+          const x = 52 + i * 36;
+          svgEl('rect', { x, y: 18, width: 28, height: 116, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 2 }, s);
+          svgEl('rect', { x: x + 2, y: 30 + ((i * 29) % 58), width: 24, height: 14, rx: 3, fill: col, stroke: '#141414', 'stroke-width': 2 }, s);
+        });
+        svgEl('line', { x1: 44, y1: 108, x2: 196, y2: 108, stroke: '#141414', 'stroke-width': 4 }, s);
+        break;
+      }
+      case 'peak-duel': {
+        svgEl('rect', { x: 46, y: 32, width: 58, height: 84, rx: 6, fill: '#fffdf8', stroke: '#d4a644', 'stroke-width': 3 }, s);
+        svgEl('rect', { x: 136, y: 32, width: 58, height: 84, rx: 6, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+        const ts = svgEl('text', { x: 75, y: 84, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#b45309' }, s);
+        ts.textContent = 'K';
+        const tm = svgEl('text', { x: 165, y: 84, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 900, fill: '#1e3a8a' }, s);
+        tm.textContent = 'Q';
+        const tv = svgEl('text', { x: 120, y: 80, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#141414' }, s);
+        tv.textContent = 'VS';
+        break;
+      }
+      case 'tri-dice': {
+        [[56, 56, '3'], [104, 42, '5'], [152, 56, '6']].forEach(([x, y, v]) => {
+          svgEl('rect', { x, y, width: 38, height: 38, rx: 6, fill: '#fffdf8', stroke: '#141414', 'stroke-width': 3 }, s);
+          const td = svgEl('text', { x: x + 19, y: y + 26, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 900, fill: '#141414' }, s);
+          td.textContent = v;
+        });
+        svgEl('rect', { x: 56, y: 112, width: 134, height: 18, rx: 4, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        break;
+      }
+      case 'pin-drop': {
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c <= r + 1; c++) {
+            const cx = 120 - (r + 1) * 16 + c * 32;
+            const cy = 34 + r * 22;
+            svgEl('circle', { cx, cy, r: 4, fill: '#141414' }, s);
+          }
+        }
+        svgEl('circle', { cx: 128, cy: 52, r: 8, fill: '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        [44, 80, 116, 152].forEach((x, i) => {
+          svgEl('rect', { x, y: 116, width: 32, height: 18, fill: i === 0 || i === 3 ? '#d93b2b' : '#f5b82e', stroke: '#141414', 'stroke-width': 2 }, s);
+        });
+        break;
+      }
+      case 'hand-duel': {
+        [[64, '#f5b82e', 'V'], [120, '#d93b2b', 'O'], [176, '#1d4ed8', '□']].forEach(([cx, col, ch]) => {
+          svgEl('circle', { cx, cy: 76, r: 24, fill: col, stroke: '#141414', 'stroke-width': 3 }, s);
+          const th = svgEl('text', { x: cx, y: 84, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 900, fill: '#fffdf8' }, s);
+          th.textContent = ch;
+        });
+        break;
+      }
       default:
         break;
     }
@@ -1473,7 +1643,7 @@
   const I18N = {
     ko: {
       title: 'Orca Arcade — 고전 미니게임 모음집',
-      metaCatalog: '오리지널 아케이드 카탈로그 · 총 68종',
+      metaCatalog: '오리지널 아케이드 카탈로그 · 총 76종',
       loungeBtn: '비밀 라운지',
       loungeTitle: '비밀 라운지',
       loungeDesc: '기본 500칩 제공. 게임을 진행하여 칩을 벌고 테이블에 앉으세요!',
@@ -1524,7 +1694,7 @@
     },
     en: {
       title: 'Orca Arcade — Classic Minigame Collection',
-      metaCatalog: 'Original Arcade Catalog · 68 Games',
+      metaCatalog: 'Original Arcade Catalog · 76 Games',
       loungeBtn: 'Secret Lounge',
       loungeTitle: 'Secret Lounge',
       loungeDesc: 'Start with 500 chips. Play games to earn more and take a seat!',
@@ -1610,6 +1780,7 @@
     'odd-even', 'track-race', 'spin-wheel',
     'crash-rocket', 'mine-gems', 'triple-reels', 'shell-game',
     'step-tower', 'over-under-seven', 'penalty-shot', 'coin-flip',
+    'peak-duel', 'tri-dice', 'pin-drop', 'hand-duel',
   ]);
   const CHIP_JOB_IDS = new Set(['ore-break', 'dish-wash', 'parcel-sort', 'brew-stop']);
   const HIDDEN_BY_DEFAULT = new Set([...BETTING_IDS, ...CHIP_JOB_IDS]);

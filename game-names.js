@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // 68종 게임의 대중적 한국어 명칭 (상표권 침해 없는 일반 명사 중심)
+  // 76종 게임의 대중적 한국어 명칭 (상표권 침해 없는 일반 명사 중심)
   window.ORCA_GAME_NAMES_KO = {
     'prism-breaker': '벽돌깨기',
     'grid-serpent': '스네이크',
@@ -71,5 +71,13 @@
     'penalty-shot': '승부차기',
     'coin-flip': '동전 던지기',
     'brew-stop': '커피 내리기',
+    'web-deck': '스파이더 카드',
+    'hex-link': '육각 연결',
+    'bow-target': '과녁 양궁',
+    'beat-lane': '리듬 레인',
+    'peak-duel': '하이카드 대결',
+    'tri-dice': '주사위 3개',
+    'pin-drop': '핀볼 낙하',
+    'hand-duel': '가위바위보',
   };
 })();
