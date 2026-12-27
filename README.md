@@ -54,7 +54,7 @@
 | [docs/games-catalog.md](docs/games-catalog.md) | **전체 76종 게임 상세 카탈로그** (한국어 명칭, 경로, 조작법, 저장 키, 설명) |
 | [docs/pr-16-76-games.md](docs/pr-16-76-games.md) | PR #16 머지 리퀘스트 문서 (4배수 76종 배치, Claude + OpenCode 2 분업, 검증) |
 | [docs/pr-15-lounge-polish-and-names.md](docs/pr-15-lounge-polish-and-names.md) | PR #15 머지 리퀘스트 문서 (베팅 배수·칩 그래픽·대비 개선·한국어 게임명, 결함 수정) |
-| [docs/backroom-lounge-and-jobs.md](docs/backroom-lounge-and-jobs.md) | 비밀 라운지 16종·칩 벌기 4종, 공용 칩 지갑, 베팅 배수 설계·검증 기록 |
+| [docs/backroom-lounge-and-jobs.md](docs/backroom-lounge-and-jobs.md) | 비밀 라운지 20종·칩 벌기 4종, 공용 칩 지갑, 베팅 배수 설계·검증 기록 |
 | [docs/pr-14-68-games.md](docs/pr-14-68-games.md) | PR #14 머지 리퀘스트 문서 (4배수 68종 배치, 병렬 분업, 검증) |
 | [docs/game-guides-feature.md](docs/game-guides-feature.md) | 허브 매뉴얼 모달 및 `KO / EN` 언어 전환 설계·검증 기록 (PR #12) |
 | [docs/games-i18n-architecture.md](docs/games-i18n-architecture.md) | 개별 게임 35종 공통 한→영(i18n) 런타임·사전 아키텍처 및 검증 기록 |
@@ -78,7 +78,7 @@ orca-arcade/
 │   ├── game-i18n.js, game-i18n-dict.js   # 한→영 전환 런타임·사전
 │   ├── game-guide-modal.js               # 인게임 설명 모달
 │   ├── betting-glossary.js               # 비밀 라운지 용어 해설
-│   ├── chip-bank.js                      # 비밀 라운지 16종 공용 칩 지갑
+│   ├── chip-bank.js                      # 비밀 라운지 20종 공용 칩 지갑
 │   ├── bet-multiplier.js                 # 베팅 배수(×1/×2/×5/×10)·원형 칩 그래픽 (11종)
 │   └── lounge-theme.css                  # 라운지 갈색·브라스 테마 (카드 5종 + 칩 벌기 4종)
 ├── DESIGN.md           # 디자인 시스템 계약서
