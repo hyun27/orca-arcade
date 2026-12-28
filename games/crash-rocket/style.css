@@ -43,7 +43,8 @@ canvas { display: block; width: 100%; height: auto; }
   text-shadow: 0 3px 0 #141414;
 }
 .mult-display.crashed { color: var(--red); }
-.mult-display.cashed { color: var(--green); }
+/* 탈출 후 관전: 그래프의 초록 탈출 표시를 가리지 않도록 빈 왼쪽 위로 옮긴다 */
+.mult-display.cashed { place-items: start; padding: 8px 16px; font-size: clamp(26px, 6vw, 44px); }
 
 .status-msg { min-height: 24px; font-size: 15px; font-weight: 800; text-align: center; }
 .status-msg.win { color: var(--green); }

@@ -788,8 +788,9 @@
       goal: 'Lock in a multiplier before the rocket crashes.',
       steps: [
         'Select a bet amount (10–100) and press Launch! or Space.',
-        'Watch the multiplier climb from 1.00× in real time.',
+        'Watch the multiplier climb from 1.00× in real time (MAX 15×).',
         'Press Space or Cash Out before it crashes to claim your payout.',
+        'Chips are paid right away while the rocket keeps climbing to its real crash point. You can relaunch without waiting.',
       ],
       tips: [
         'Taking steady early cash-outs beats waiting too long.',

@@ -53,8 +53,8 @@
         ['0 (골드)', '가장 좁은 황금 칸에 멈추면 10배(10×) 대박 배당을 받습니다!'],
       ],
       'crash-rocket': [
-        ['배율 곡선', '1.00×부터 계속 올라가다가 랜덤한 시점에 폭발합니다.'],
-        ['탈출 (Cash Out)', '폭발하기 전에 Space 또는 탈출 버튼으로 현재 배율을 확정합니다.'],
+        ['배율 곡선', '1.00×부터 계속 올라가다가 랜덤한 시점에 폭발합니다. (최대 15×)'],
+        ['탈출 (Cash Out)', '폭발하기 전에 Space 또는 탈출 버튼으로 현재 배율을 확정합니다. 정산 후에도 실제 폭발 지점까지 지켜볼 수 있습니다.'],
       ],
       'mine-gems': [
         ['보석(◆) / 폭탄(×)', '5×5 칸 중 폭탄 4개를 피해 보석을 열 때마다 배율이 올라갑니다.'],
@@ -146,8 +146,8 @@
         ['0 (Gold)', 'Landing on the gold 0 pocket pays 10×!'],
       ],
       'crash-rocket': [
-        ['Multiplier Curve', 'Climbs from 1.00× until a random crash point.'],
-        ['Cash Out', 'Press Space or click Cash Out before it crashes to lock in your win.'],
+        ['Multiplier Curve', 'Climbs from 1.00× until a random crash point (MAX 15×).'],
+        ['Cash Out', 'Press Space or click Cash Out before it crashes to lock in your win. The rocket keeps flying to its real crash point.'],
       ],
       'mine-gems': [
         ['Gems (◆) / Bombs (×)', 'Avoid 4 hidden bombs on the 5×5 grid to grow your multiplier.'],
