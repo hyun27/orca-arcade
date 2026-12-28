@@ -2,7 +2,7 @@
   'use strict';
 
   const MUTE_KEY = 'orcaArcade.muted';
-  const CHIPS_KEY = 'orcaArcade.stepTower.chips';
+  const BANK = window.ORCA_CHIP_BANK;
   const FLOORS = 6;
   const COLS = 3;
   const MULTIPLIERS = [1.3, 1.8, 2.6, 3.8, 5.5, 8.0];
@@ -70,13 +70,7 @@
     } catch { /* ignore */ }
   }
 
-  let chips = (() => {
-    try {
-      const r = localStorage.getItem(CHIPS_KEY);
-      if (r !== null && r !== '') return Math.max(0, Number(r) || 0);
-    } catch { /* ignore */ }
-    return 500;
-  })();
+  let chips = BANK.getBalance();
   let bet = BET_OPTIONS[1];
   let streak = 0;
 
@@ -88,7 +82,7 @@
   let activeBet = 0;
 
   function saveChips() {
-    try { localStorage.setItem(CHIPS_KEY, String(chips)); } catch { /* ignore */ }
+    BANK.setBalance(chips);
   }
 
   function currentPayout() {
@@ -277,5 +271,6 @@
     }
   });
 
+  BANK.onChange((balance) => { chips = balance; render(); });
   render();
 })();

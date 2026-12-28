@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const CHIPS_KEY = 'orcaArcade.trackRace.chips';
+  const BANK = window.ORCA_CHIP_BANK;
   const LANG = (() => { try { return localStorage.getItem('orcaArcade.lang') === 'en' ? 'en' : 'ko'; } catch { return 'ko'; } })();
   const isEn = LANG === 'en';
   document.documentElement.lang = LANG;
@@ -37,13 +37,7 @@
     ui.hint.textContent = 'Higher odds runners are slower—but pay big!';
   }
 
-  let chips = (() => {
-    try {
-      const r = localStorage.getItem(CHIPS_KEY);
-      if (r !== null && r !== '') return Math.max(0, Number(r) || 0);
-    } catch { /* ignore */ }
-    return 500;
-  })();
+  let chips = BANK.getBalance();
   let wins = 0;
   let selected = 0;
   let bet = 25;
@@ -51,7 +45,7 @@
   let timer = null;
 
   function saveChips() {
-    try { localStorage.setItem(CHIPS_KEY, String(chips)); } catch { /* ignore */ }
+    BANK.setBalance(chips);
   }
 
   function render() {
@@ -136,5 +130,6 @@
     b.addEventListener('click', () => { bet = Number(b.dataset.bet); render(); });
   });
   ui.startBtn.addEventListener('click', startRace);
+  BANK.onChange((balance) => { chips = balance; render(); });
   render();
 })();

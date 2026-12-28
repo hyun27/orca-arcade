@@ -17,8 +17,8 @@
     ochre: '#f5b82e', cobalt: '#1d4ed8', forest: '#166534',
   };
   const CHIP_TONES = [PALETTE.cobalt, PALETTE.forest, PALETTE.red, PALETTE.ink];
+  const BANK = window.ORCA_CHIP_BANK;
   const KEYS = {
-    chips: 'orcaArcade.highLow.chips',
     best: 'orcaArcade.highLow.best',
     bestStreak: 'orcaArcade.highLow.bestStreak',
     muted: 'orcaArcade.muted',
@@ -153,7 +153,7 @@
   const state = {
     phase: 'betting',   // betting | guess | reveal
     paused: false,
-    chips: Store.loadCount(KEYS.chips, CONFIG.startChips),
+    chips: BANK.getBalance(),
     best: 0,
     bestStreak: Store.loadCount(KEYS.bestStreak, 0),
     stake: MIN_STAKE,
@@ -171,7 +171,7 @@
   function setChips(value) {
     state.chips = value;
     state.best = Math.max(state.best, value);
-    Store.save(KEYS.chips, state.chips);
+    BANK.setBalance(state.chips);
     Store.save(KEYS.best, state.best);
   }
 
@@ -639,6 +639,11 @@
   document.addEventListener('keydown', onKeyDown);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state.phase !== 'betting') setPaused(true);
+  });
+  BANK.onChange((balance) => {
+    state.chips = balance;
+    if (state.phase === 'betting') fitStake();
+    render();
   });
   render();
 })();

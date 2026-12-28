@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const BANK = window.ORCA_CHIP_BANK;
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const MUTE_KEY = 'orcaArcade.muted';
   const LANG = (() => {
@@ -20,10 +21,10 @@
 
   const ui = {
     backLink: document.getElementById('backLink'),
-    earnedLabel: document.getElementById('earnedLabel'),
+    chipsLabel: document.getElementById('chipsLabel'),
     comboLabel: document.getElementById('comboLabel'),
     perfectLabel: document.getElementById('perfectLabel'),
-    earned: document.getElementById('earned'),
+    chips: document.getElementById('chips'),
     combo: document.getElementById('combo'),
     perfect: document.getElementById('perfect'),
     notice: document.getElementById('notice'),
@@ -48,7 +49,7 @@
 
   if (isEn) {
     ui.backLink.textContent = '← Arcade';
-    ui.earnedLabel.textContent = 'Earned';
+    ui.chipsLabel.textContent = 'Chips';
     ui.comboLabel.textContent = 'Combo';
     ui.perfectLabel.textContent = 'Perfect';
     ui.notice.textContent = 'Stop the brew gauge inside the gold zone!';
@@ -195,8 +196,7 @@
   }
 
   function renderHud() {
-    const earned = window.ORCA_CHIP_BANK ? window.ORCA_CHIP_BANK.getEarned() : 0;
-    ui.earned.textContent = String(earned);
+    ui.chips.textContent = String(BANK.getBalance());
     ui.combo.textContent = String(state.combo);
     ui.perfect.textContent = String(state.perfect);
     ui.muteBtn.textContent = isEn ? (muted ? 'Sound Off' : 'Sound On') : (muted ? '소리 끔' : '소리 켬');
@@ -248,7 +248,7 @@
       beep(190, 0.18, 'sawtooth', 0.08);
     }
 
-    if (window.ORCA_CHIP_BANK) window.ORCA_CHIP_BANK.addChips(delta);
+    BANK.addChips(delta);
     renderHud();
 
     nextTimer = setTimeout(() => {
@@ -314,4 +314,5 @@
   setupRound();
   renderHud();
   requestAnimationFrame(tick);
+  BANK.onChange(renderHud);
 })();

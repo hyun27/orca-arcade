@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const CHIPS_KEY = 'orcaArcade.mineGems.chips';
+  const BANK = window.ORCA_CHIP_BANK;
   const MUTE_KEY = 'orcaArcade.muted';
   const SIZE = 25;
   const BOMBS = 4;
@@ -39,10 +39,7 @@
     ui.parcelLink.textContent = 'Parcel Sort';
   }
 
-  let chips = (() => {
-    try { const r = localStorage.getItem(CHIPS_KEY); if (r !== null && r !== '') return Math.max(0, Number(r) || 0); } catch { /* ignore */ }
-    return 500;
-  })();
+  let chips = BANK.getBalance();
   let muted = false;
   try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch { muted = false; }
 
@@ -54,7 +51,7 @@
   let mult = 1.0;
 
   function saveChips() {
-    try { localStorage.setItem(CHIPS_KEY, String(Math.floor(chips))); } catch { /* ignore */ }
+    BANK.setBalance(chips);
   }
 
   function calcMult(found) {
@@ -165,5 +162,6 @@
     render();
   });
 
+  BANK.onChange((balance) => { chips = balance; render(); });
   render();
 })();

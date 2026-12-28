@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const BANK = window.ORCA_CHIP_BANK;
   const MUTE_KEY = 'orcaArcade.muted';
   const LANG = (() => {
     try { return localStorage.getItem('orcaArcade.lang') === 'en' ? 'en' : 'ko'; }
@@ -19,10 +20,10 @@
 
   const ui = {
     backLink: document.getElementById('backLink'),
-    earnedLabel: document.getElementById('earnedLabel'),
+    chipsLabel: document.getElementById('chipsLabel'),
     roundLabel: document.getElementById('roundLabel'),
     missLabel: document.getElementById('missLabel'),
-    earned: document.getElementById('earned'),
+    chips: document.getElementById('chips'),
     round: document.getElementById('round'),
     miss: document.getElementById('miss'),
     notice: document.getElementById('notice'),
@@ -44,7 +45,7 @@
 
   if (isEn) {
     ui.backLink.textContent = '← Arcade';
-    ui.earnedLabel.textContent = 'Earned';
+    ui.chipsLabel.textContent = 'Chips';
     ui.roundLabel.textContent = 'Dish';
     ui.missLabel.textContent = 'Misses';
     ui.notice.textContent = 'Enter arrows, then press Space to rinse!';
@@ -101,8 +102,7 @@
   }
 
   function render() {
-    const earned = window.ORCA_CHIP_BANK ? window.ORCA_CHIP_BANK.getEarned() : 0;
-    ui.earned.textContent = String(earned);
+    ui.chips.textContent = String(BANK.getBalance());
     ui.round.textContent = String(state.round);
     ui.miss.textContent = String(state.misses);
     ui.rewardTag.textContent = isEn ? `Base +${state.baseReward} chips` : `기본 보상 +${state.baseReward} 칩`;
@@ -190,7 +190,7 @@
     }
 
     const net = state.baseReward - state.misses * state.penaltyPerMiss;
-    if (window.ORCA_CHIP_BANK) window.ORCA_CHIP_BANK.addChips(net);
+    BANK.addChips(net);
     if (net >= 0) {
       state.msg = isEn
         ? `Sparkling clean! +${net} chips (Misses: ${state.misses})`
@@ -262,4 +262,5 @@
 
   generateDish();
   render();
+  BANK.onChange(render);
 })();

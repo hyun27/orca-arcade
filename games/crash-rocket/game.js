@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const CHIPS_KEY = 'orcaArcade.crashRocket.chips';
+  const BANK = window.ORCA_CHIP_BANK;
   const BEST_KEY = 'orcaArcade.crashRocket.bestMult';
   const MUTE_KEY = 'orcaArcade.muted';
   const LANG = (() => { try { return localStorage.getItem('orcaArcade.lang') === 'en' ? 'en' : 'ko'; } catch { return 'ko'; } })();
@@ -40,10 +40,7 @@
   }
 
   const ctx = ui.canvas.getContext('2d');
-  let chips = (() => {
-    try { const r = localStorage.getItem(CHIPS_KEY); if (r !== null && r !== '') return Math.max(0, Number(r) || 0); } catch { /* ignore */ }
-    return 500;
-  })();
+  let chips = BANK.getBalance();
   let bestMult = (() => {
     try { return Math.max(1, Number(localStorage.getItem(BEST_KEY)) || 1); } catch { return 1; }
   })();
@@ -59,8 +56,8 @@
   let points = [];
 
   function saveState() {
+    BANK.setBalance(chips);
     try {
-      localStorage.setItem(CHIPS_KEY, String(Math.floor(chips)));
       localStorage.setItem(BEST_KEY, bestMult.toFixed(2));
     } catch { /* ignore */ }
   }
@@ -205,5 +202,6 @@
   });
 
   drawGraph(false);
+  BANK.onChange((balance) => { chips = balance; render(); });
   render();
 })();

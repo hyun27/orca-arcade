@@ -2,7 +2,7 @@
   'use strict';
 
   const MUTE_KEY = 'orcaArcade.muted';
-  const CHIPS_KEY = 'orcaArcade.oddEven.chips';
+  const BANK = window.ORCA_CHIP_BANK;
   const LANG = (() => { try { return localStorage.getItem('orcaArcade.lang') === 'en' ? 'en' : 'ko'; } catch { return 'ko'; } })();
   const isEn = LANG === 'en';
   document.documentElement.lang = LANG;
@@ -45,20 +45,14 @@
 
   let muted = false;
   try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch { muted = false; }
-  let chips = (() => {
-    try {
-      const r = localStorage.getItem(CHIPS_KEY);
-      if (r !== null && r !== '') return Math.max(0, Number(r) || 0);
-    } catch { /* ignore */ }
-    return 500;
-  })();
+  let chips = BANK.getBalance();
   let bet = 25;
   let streak = 0;
   let busy = false;
   const hist = [];
 
   function saveChips() {
-    try { localStorage.setItem(CHIPS_KEY, String(chips)); } catch { /* ignore */ }
+    BANK.setBalance(chips);
   }
 
   function render() {
@@ -156,5 +150,6 @@
     else if (e.code === 'KeyM') ui.muteBtn.click();
   });
 
+  BANK.onChange((balance) => { chips = balance; render(); });
   render();
 })();

@@ -25,7 +25,8 @@
     noise: 16,
     bigStrong: 0.55, bigBluff: 0.35,
   };
-  const KEYS = { chips: 'orcaArcade.blindDuel.chips', best: 'orcaArcade.blindDuel.best', muted: 'orcaArcade.muted' };
+  const BANK = window.ORCA_CHIP_BANK;
+  const KEYS = { best: 'orcaArcade.blindDuel.best', muted: 'orcaArcade.muted' };
   const PALETTE = {
     ink: '#141414', card: '#fffdf8', parchment: '#ebe3d3',
     vermilion: '#d93b2b', cobalt: '#1d4ed8', ochre: '#f5b82e',
@@ -163,8 +164,8 @@
   const state = {
     phase: 'ready',      // ready | me | ai | result | broke
     paused: false,
-    chips: Store.number(KEYS.chips, CONFIG.startChips),
-    best: Store.number(KEYS.best, CONFIG.startChips),
+    chips: BANK.getBalance(),
+    best: Math.max(BANK.getBalance(), Store.number(KEYS.best, CONFIG.startChips)),
     deck: Deck.shuffle(Deck.create()),
     discards: [],
     round: 0,
@@ -186,7 +187,7 @@
 
   function setChips(value) {
     state.chips = value;
-    Store.save(KEYS.chips, value);
+    BANK.setBalance(value);
   }
   function pay(who, amount) {
     state.bets[who] += amount;
@@ -565,6 +566,7 @@
 
   renderStatic();
   renderMute();
+  BANK.onChange((balance) => { state.chips = balance; render(); });
   render();
   showOverlay('ready');
 })();

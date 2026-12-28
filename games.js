@@ -560,7 +560,7 @@
       url: 'games/ore-break/',
       controls: '마우스 클릭 (3×3 격자)',
       description: '3×3 격자의 암석(화강암~다이아)을 클릭해 부수며 칩을 모으는 채굴 게임.',
-      bestKey: 'orcaArcade.earnedChips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -571,7 +571,7 @@
       url: 'games/dish-wash/',
       controls: '←↑↓→ 조합 · Space 헹구기',
       description: '5~10개 랜덤 방향키 조합을 순서대로 입력하고 Space로 헹궈 연습 칩을 버는 설거지 게임입니다.',
-      bestKey: 'orcaArcade.earnedChips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -582,7 +582,7 @@
       url: 'games/odd-even/',
       controls: '1 홀 · 2 짝 · 3 더블',
       description: '주사위 두 개의 합이 홀인지 짝인지 더블인지 맞히는 게임.',
-      bestKey: 'orcaArcade.oddEven.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -593,7 +593,7 @@
       url: 'games/track-race/',
       controls: '러너 클릭 · 출발!',
       description: '배당률이 다른 5마리 러너 중 우승자를 맞히는 미니 경마.',
-      bestKey: 'orcaArcade.trackRace.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -604,7 +604,7 @@
       url: 'games/spin-wheel/',
       controls: '베팅 선택 · 돌리기!',
       description: '12칸 휠에서 빨강·검정·홀짝·0(골드 10×)을 맞히는 미니 룰렛.',
-      bestKey: 'orcaArcade.spinWheel.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -615,7 +615,7 @@
       url: 'games/parcel-sort/',
       controls: '← / ↓ / → 분류',
       description: '상자 색과 기호에 맞춰 좌·하·우로 빠르게 분류해 칩을 버는 게임.',
-      bestKey: 'orcaArcade.earnedChips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -626,7 +626,7 @@
       url: 'games/crash-rocket/',
       controls: 'Space 발사 / 탈출',
       description: '1.00×부터 치솟는 배율이 폭발하기 전에 탈출하는 타이밍 게임.',
-      bestKey: 'orcaArcade.crashRocket.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -637,7 +637,7 @@
       url: 'games/mine-gems/',
       controls: '타일 클릭 · 챙기기',
       description: '5×5 판에 숨은 폭탄 4개를 피해 보석을 열고 배율을 챙기는 게임.',
-      bestKey: 'orcaArcade.mineGems.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -648,7 +648,7 @@
       url: 'games/triple-reels/',
       controls: 'Space / 돌리기!',
       description: '기호 2~3개를 맞춰 2×~20× 배당을 노리는 3릴 레트로 슬롯.',
-      bestKey: 'orcaArcade.tripleReels.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -659,7 +659,7 @@
       url: 'games/shell-game/',
       controls: '컵 클릭 / 1~3 키',
       description: '섞이는 3개 컵 중 공이 숨은 컵을 찾아내는 3× 야바위 게임.',
-      bestKey: 'orcaArcade.shellGame.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -703,7 +703,7 @@
       url: 'games/step-tower/',
       controls: '1·2·3 칸 · Space 챙기기',
       description: '6층×3칸 탑에서 폭탄 1칸을 피해 올라가 최대 8× 배율을 노리는 게임.',
-      bestKey: 'orcaArcade.stepTower.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -714,7 +714,7 @@
       url: 'games/over-under-seven/',
       controls: '1 미만 · 2 딱7 · 3 초과',
       description: '주사위 두 개 합이 7 미만(2×), 딱 7(5×), 7 초과(2×)인지 맞히는 게임.',
-      bestKey: 'orcaArcade.overUnderSeven.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -725,7 +725,7 @@
       url: 'games/penalty-shot/',
       controls: '1 좌 · 2 중 · 3 우',
       description: '골키퍼의 다이빙을 피해 3방향으로 차는 2× 승부차기 게임.',
-      bestKey: 'orcaArcade.penaltyShot.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -736,7 +736,7 @@
       url: 'games/coin-flip/',
       controls: '1 앞 · 2 뒤',
       description: '앞/뒤를 골라 2× 배당과 연승에 도전하는 초스피드 동전 던지기.',
-      bestKey: 'orcaArcade.coinFlip.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -747,7 +747,7 @@
       url: 'games/brew-stop/',
       controls: 'Space / 클릭 멈추기',
       description: '추출 게이지를 황금 구간에 정확히 멈춰 칩을 버는 커피 내리기 게임.',
-      bestKey: 'orcaArcade.earnedChips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -802,7 +802,7 @@
       url: 'games/peak-duel/',
       controls: '1 해 · 2 무승부 · 3 달 · Space 딜',
       description: '양쪽 카드 1장씩 공개해 높은 쪽(2×)이나 무승부(11×)를 맞히는 하이카드 대결.',
-      bestKey: 'orcaArcade.peakDuel.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -813,7 +813,7 @@
       url: 'games/tri-dice/',
       controls: '1 소 · 2 대 · 3 트리플 · Space',
       description: '주사위 3개 합으로 소/대(2×) 또는 트리플(24×)을 맞히는 다이스 테이블 게임.',
-      bestKey: 'orcaArcade.triDice.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -824,7 +824,7 @@
       url: 'games/pin-drop/',
       controls: '←/→ 위치 · Space/클릭 투하',
       description: '8줄 핀 격자 위로 공을 떨어뜨려 0.5×~8× 배율 슬롯을 노리는 물리 낙하 게임.',
-      bestKey: 'orcaArcade.pinDrop.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
     {
@@ -835,7 +835,7 @@
       url: 'games/hand-duel/',
       controls: '1 가위 · 2 바위 · 3 보 · Space',
       description: '승리 2×, 무승부 1× 반환, 연승 기록에 도전하는 초스피드 가위바위보.',
-      bestKey: 'orcaArcade.handDuel.chips',
+      bestKey: 'orcaArcade.chips',
       bestLabel: 'CHIP',
     },
   ];
@@ -2323,4 +2323,5 @@
     setLoungeMode(true);
   }
   applyLanguage();
+  if (window.ORCA_CHIP_BANK) window.ORCA_CHIP_BANK.onChange(renderGrid); // 카드의 CHIP 배지를 현재 보유 칩으로 갱신
 })();

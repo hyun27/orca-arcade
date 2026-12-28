@@ -69,32 +69,32 @@
 | 48 | **Five Line** | 오목 | 일반 | 퍼즐 | `games/five-line/` | 교차점 클릭 · Z 되돌리기 | `orcaArcade.fiveLine.best` (AI승) | 15×15 격자에서 먼저 5목을 완성하는 전략 보드 게임(1P AI / 2P 로컬, Undo)입니다. |
 | 49 | **Ring Jump** | 링 점프 | 일반 | 액션 | `games/ring-jump/` | Space / ↑ / 클릭 점프 | `orcaArcade.ringJump.best` (BEST) | 원형 트랙 위를 돌며 가시를 더블점프로 넘는 원버튼 리듬 액션 게임입니다. |
 | 50 | **Wave Bouncer** | 구슬 쪼개기 | 일반 | 슈팅 | `games/wave-bouncer/` | ←→ 이동 · Space 작살 | `orcaArcade.waveBouncer.best` (BEST) | 수직 작살로 튕기는 구슬을 대→중→소로 분열시켜 정리하는 5스테이지 슈팅 게임입니다. |
-| 51 | **Ore Break** | 광석 부수기 | 칩 벌기 | 액션 | `games/ore-break/` | 마우스 클릭 (3×3 격자) | `orcaArcade.earnedChips` (CHIP) | 3×3 격자의 암석(화강암~다이아)을 클릭해 부수며 칩을 모으는 채굴 게임. |
-| 52 | **Dish Dash** | 설거지 | 칩 벌기 | 액션 | `games/dish-wash/` | ←↑↓→ 조합 · Space 헹구기 | `orcaArcade.earnedChips` (CHIP) | 5~10개 랜덤 방향키 조합을 순서대로 입력하고 Space로 헹궈 연습 칩을 버는 설거지 게임입니다. |
-| 53 | **Odd-Even** | 홀짝 | 비밀 라운지 | 카드 | `games/odd-even/` | 1 홀 · 2 짝 · 3 더블 | `orcaArcade.oddEven.chips` (CHIP) | 주사위 두 개의 합이 홀인지 짝인지 더블인지 맞히는 게임. |
-| 54 | **Track Race** | 미니 경마 | 비밀 라운지 | 액션 | `games/track-race/` | 러너 클릭 · 출발! | `orcaArcade.trackRace.chips` (CHIP) | 배당률이 다른 5마리 러너 중 우승자를 맞히는 미니 경마. |
-| 55 | **Spin Wheel** | 룰렛 | 비밀 라운지 | 카드 | `games/spin-wheel/` | 베팅 선택 · 돌리기! | `orcaArcade.spinWheel.chips` (CHIP) | 12칸 휠에서 빨강·검정·홀짝·0(골드 10×)을 맞히는 미니 룰렛. |
-| 56 | **Parcel Sort** | 택배 분류 | 칩 벌기 | 액션 | `games/parcel-sort/` | ← / ↓ / → 분류 | `orcaArcade.earnedChips` (CHIP) | 상자 색과 기호에 맞춰 좌·하·우로 빠르게 분류해 칩을 버는 게임. |
-| 57 | **Crash Rocket** | 배율 탈출 | 비밀 라운지 | 액션 | `games/crash-rocket/` | Space 발사 / 탈출 | `orcaArcade.crashRocket.chips` (CHIP) | 1.00×부터 치솟는 배율이 폭발하기 전에 탈출하는 타이밍 게임. |
-| 58 | **Mine Gems** | 보석 지뢰 | 비밀 라운지 | 퍼즐 | `games/mine-gems/` | 타일 클릭 · 챙기기 | `orcaArcade.mineGems.chips` (CHIP) | 5×5 판에 숨은 폭탄 4개를 피해 보석을 열고 배율을 챙기는 게임. |
-| 59 | **Triple Reels** | 3릴 슬롯 | 비밀 라운지 | 카드 | `games/triple-reels/` | Space / 돌리기! | `orcaArcade.tripleReels.chips` (CHIP) | 기호 2~3개를 맞춰 2×~20× 배당을 노리는 3릴 레트로 슬롯. |
-| 60 | **Shell Game** | 컵 야바위 | 비밀 라운지 | 액션 | `games/shell-game/` | 컵 클릭 / 1~3 키 | `orcaArcade.shellGame.chips` (CHIP) | 섞이는 3개 컵 중 공이 숨은 컵을 찾아내는 3× 야바위 게임. |
+| 51 | **Ore Break** | 광석 부수기 | 칩 벌기 | 액션 | `games/ore-break/` | 마우스 클릭 (3×3 격자) | `orcaArcade.chips` (CHIP) | 3×3 격자의 암석(화강암~다이아)을 클릭해 부수며 칩을 모으는 채굴 게임. |
+| 52 | **Dish Dash** | 설거지 | 칩 벌기 | 액션 | `games/dish-wash/` | ←↑↓→ 조합 · Space 헹구기 | `orcaArcade.chips` (CHIP) | 5~10개 랜덤 방향키 조합을 순서대로 입력하고 Space로 헹궈 연습 칩을 버는 설거지 게임입니다. |
+| 53 | **Odd-Even** | 홀짝 | 비밀 라운지 | 카드 | `games/odd-even/` | 1 홀 · 2 짝 · 3 더블 | `orcaArcade.chips` (CHIP) | 주사위 두 개의 합이 홀인지 짝인지 더블인지 맞히는 게임. |
+| 54 | **Track Race** | 미니 경마 | 비밀 라운지 | 액션 | `games/track-race/` | 러너 클릭 · 출발! | `orcaArcade.chips` (CHIP) | 배당률이 다른 5마리 러너 중 우승자를 맞히는 미니 경마. |
+| 55 | **Spin Wheel** | 룰렛 | 비밀 라운지 | 카드 | `games/spin-wheel/` | 베팅 선택 · 돌리기! | `orcaArcade.chips` (CHIP) | 12칸 휠에서 빨강·검정·홀짝·0(골드 10×)을 맞히는 미니 룰렛. |
+| 56 | **Parcel Sort** | 택배 분류 | 칩 벌기 | 액션 | `games/parcel-sort/` | ← / ↓ / → 분류 | `orcaArcade.chips` (CHIP) | 상자 색과 기호에 맞춰 좌·하·우로 빠르게 분류해 칩을 버는 게임. |
+| 57 | **Crash Rocket** | 배율 탈출 | 비밀 라운지 | 액션 | `games/crash-rocket/` | Space 발사 / 탈출 | `orcaArcade.chips` (CHIP) | 1.00×부터 치솟는 배율이 폭발하기 전에 탈출하는 타이밍 게임. |
+| 58 | **Mine Gems** | 보석 지뢰 | 비밀 라운지 | 퍼즐 | `games/mine-gems/` | 타일 클릭 · 챙기기 | `orcaArcade.chips` (CHIP) | 5×5 판에 숨은 폭탄 4개를 피해 보석을 열고 배율을 챙기는 게임. |
+| 59 | **Triple Reels** | 3릴 슬롯 | 비밀 라운지 | 카드 | `games/triple-reels/` | Space / 돌리기! | `orcaArcade.chips` (CHIP) | 기호 2~3개를 맞춰 2×~20× 배당을 노리는 3릴 레트로 슬롯. |
+| 60 | **Shell Game** | 컵 야바위 | 비밀 라운지 | 액션 | `games/shell-game/` | 컵 클릭 / 1~3 키 | `orcaArcade.chips` (CHIP) | 섞이는 3개 컵 중 공이 숨은 컵을 찾아내는 3× 야바위 게임. |
 | 61 | **Maze Escape** | 미로 탈출 | 일반 | 퍼즐 | `games/maze-escape/` | ←↑↓→ / WASD | `orcaArcade.mazeEscape.best` (SEC) | 매 판 새로 생성되는 미로(11×11~19×19)를 빠져나오는 최단 시간 퍼즐. |
 | 62 | **Lake Cast** | 낚시 타이밍 | 일반 | 액션 | `games/lake-cast/` | Space / 클릭 | `orcaArcade.lakeCast.best` (BEST) | 찌가 물에 잠길 때 맞춰 낚아채 다양한 어종을 낚는 타이밍 게임. |
 | 63 | **Word Sprint** | 타자 속도전 | 일반 | 액션 | `games/word-sprint/` | 타자 입력 · Enter | `orcaArcade.wordSprint.best` (BEST) | 45초 동안 한국어/영어 단어를 빠르고 정확하게 입력하는 타자 속도전. |
-| 64 | **Step Tower** | 안전 칸 오르기 | 비밀 라운지 | 퍼즐 | `games/step-tower/` | 1·2·3 칸 · Space 챙기기 | `orcaArcade.stepTower.chips` (CHIP) | 6층×3칸 탑에서 폭탄 1칸을 피해 올라가 최대 8× 배율을 노리는 게임. |
-| 65 | **Over Under 7** | 주사위 7 | 비밀 라운지 | 카드 | `games/over-under-seven/` | 1 미만 · 2 딱7 · 3 초과 | `orcaArcade.overUnderSeven.chips` (CHIP) | 주사위 두 개 합이 7 미만(2×), 딱 7(5×), 7 초과(2×)인지 맞히는 게임. |
-| 66 | **Penalty Shot** | 승부차기 | 비밀 라운지 | 액션 | `games/penalty-shot/` | 1 좌 · 2 중 · 3 우 | `orcaArcade.penaltyShot.chips` (CHIP) | 골키퍼의 다이빙을 피해 3방향으로 차는 2× 승부차기 게임. |
-| 67 | **Coin Flip** | 동전 던지기 | 비밀 라운지 | 카드 | `games/coin-flip/` | 1 앞 · 2 뒤 | `orcaArcade.coinFlip.chips` (CHIP) | 앞/뒤를 골라 2× 배당과 연승에 도전하는 초스피드 동전 던지기. |
-| 68 | **Brew Stop** | 커피 내리기 | 칩 벌기 | 액션 | `games/brew-stop/` | Space / 클릭 멈추기 | `orcaArcade.earnedChips` (CHIP) | 추출 게이지를 황금 구간에 정확히 멈춰 칩을 버는 커피 내리기 게임. |
+| 64 | **Step Tower** | 안전 칸 오르기 | 비밀 라운지 | 퍼즐 | `games/step-tower/` | 1·2·3 칸 · Space 챙기기 | `orcaArcade.chips` (CHIP) | 6층×3칸 탑에서 폭탄 1칸을 피해 올라가 최대 8× 배율을 노리는 게임. |
+| 65 | **Over Under 7** | 주사위 7 | 비밀 라운지 | 카드 | `games/over-under-seven/` | 1 미만 · 2 딱7 · 3 초과 | `orcaArcade.chips` (CHIP) | 주사위 두 개 합이 7 미만(2×), 딱 7(5×), 7 초과(2×)인지 맞히는 게임. |
+| 66 | **Penalty Shot** | 승부차기 | 비밀 라운지 | 액션 | `games/penalty-shot/` | 1 좌 · 2 중 · 3 우 | `orcaArcade.chips` (CHIP) | 골키퍼의 다이빙을 피해 3방향으로 차는 2× 승부차기 게임. |
+| 67 | **Coin Flip** | 동전 던지기 | 비밀 라운지 | 카드 | `games/coin-flip/` | 1 앞 · 2 뒤 | `orcaArcade.chips` (CHIP) | 앞/뒤를 골라 2× 배당과 연승에 도전하는 초스피드 동전 던지기. |
+| 68 | **Brew Stop** | 커피 내리기 | 칩 벌기 | 액션 | `games/brew-stop/` | Space / 클릭 멈추기 | `orcaArcade.chips` (CHIP) | 추출 게이지를 황금 구간에 정확히 멈춰 칩을 버는 커피 내리기 게임. |
 | 69 | **Web Deck** | 스파이더 카드 | 일반 | 카드 | `games/web-deck/` | 드래그/클릭 · D 배분 · Z 되돌리기 | `orcaArcade.webDeck.best` (BEST) | 10열 카드를 같은 무늬 내림차순(K→A)으로 정리하는 1슈트/2슈트 스파이더 카드 게임. |
 | 70 | **Hex Link** | 육각 연결 | 일반 | 퍼즐 | `games/hex-link/` | 육각 칸 클릭 · T 1P/2P · Z 되돌리기 | `orcaArcade.hexLink.best` (AI승) | 7×7~11×11 육각 격자에서 양쪽 변을 먼저 잇는 전략 보드 게임(1P AI / 2P 로컬). |
 | 71 | **Bow Target** | 과녁 양궁 | 일반 | 액션 | `games/bow-target/` | 드래그 조준 · ↑↓/Space 발사 | `orcaArcade.bowTarget.best` (BEST) | 거리와 바람을 읽고 10발을 쏴 최고 합계를 노리는 야외 과녁 양궁 게임. |
 | 72 | **Beat Lane** | 리듬 레인 | 일반 | 액션 | `games/beat-lane/` | D·F·J·K / 1~4 / 클릭 | `orcaArcade.beatLane.best` (BEST) | Web Audio 합성 비트 3곡에 맞춰 4레인 노트를 치는 오리지널 리듬 게임. |
-| 73 | **Peak Duel** | 하이카드 대결 | 비밀 라운지 | 카드 | `games/peak-duel/` | 1 해 · 2 무승부 · 3 달 · Space 딜 | `orcaArcade.peakDuel.chips` (CHIP) | 양쪽 카드 1장씩 공개해 높은 쪽(2×)이나 무승부(11×)를 맞히는 하이카드 대결. |
-| 74 | **Tri Dice** | 주사위 3개 | 비밀 라운지 | 카드 | `games/tri-dice/` | 1 소 · 2 대 · 3 트리플 · Space | `orcaArcade.triDice.chips` (CHIP) | 주사위 3개 합으로 소/대(2×) 또는 트리플(24×)을 맞히는 다이스 테이블 게임. |
-| 75 | **Pin Drop** | 핀볼 낙하 | 비밀 라운지 | 액션 | `games/pin-drop/` | ←/→ 위치 · Space/클릭 투하 | `orcaArcade.pinDrop.chips` (CHIP) | 8줄 핀 격자 위로 공을 떨어뜨려 0.5×~8× 배율 슬롯을 노리는 물리 낙하 게임. |
-| 76 | **Hand Duel** | 가위바위보 | 비밀 라운지 | 카드 | `games/hand-duel/` | 1 가위 · 2 바위 · 3 보 · Space | `orcaArcade.handDuel.chips` (CHIP) | 승리 2×, 무승부 1× 반환, 연승 기록에 도전하는 초스피드 가위바위보. |
+| 73 | **Peak Duel** | 하이카드 대결 | 비밀 라운지 | 카드 | `games/peak-duel/` | 1 해 · 2 무승부 · 3 달 · Space 딜 | `orcaArcade.chips` (CHIP) | 양쪽 카드 1장씩 공개해 높은 쪽(2×)이나 무승부(11×)를 맞히는 하이카드 대결. |
+| 74 | **Tri Dice** | 주사위 3개 | 비밀 라운지 | 카드 | `games/tri-dice/` | 1 소 · 2 대 · 3 트리플 · Space | `orcaArcade.chips` (CHIP) | 주사위 3개 합으로 소/대(2×) 또는 트리플(24×)을 맞히는 다이스 테이블 게임. |
+| 75 | **Pin Drop** | 핀볼 낙하 | 비밀 라운지 | 액션 | `games/pin-drop/` | ←/→ 위치 · Space/클릭 투하 | `orcaArcade.chips` (CHIP) | 8줄 핀 격자 위로 공을 떨어뜨려 0.5×~8× 배율 슬롯을 노리는 물리 낙하 게임. |
+| 76 | **Hand Duel** | 가위바위보 | 비밀 라운지 | 카드 | `games/hand-duel/` | 1 가위 · 2 바위 · 3 보 · Space | `orcaArcade.chips` (CHIP) | 승리 2×, 무승부 1× 반환, 연승 기록에 도전하는 초스피드 가위바위보. |
 
 ## 공통 규칙 및 안내
 

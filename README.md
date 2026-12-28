@@ -30,6 +30,7 @@
 - **언어 전환 (`KO / EN`)**: 허브(한국어 대중적 게임명 + 영문 부제 / 영문명 전환)와 76종 개별 게임 화면(한글 포함 35종 공통 i18n 런타임 연동)을 한국어/영어로 전환 (`orcaArcade.lang`)
 - **비밀 라운지 (`비밀 라운지` 버튼 / `VOL. 01` 3회 클릭)**: 기본 화면(52종)에서 숨겨진 게임 20종과 하단 **칩 벌기** 4종(`Ore Break`, `Dish Dash`, `Parcel Sort`, `Brew Stop`)을 해금하며, 상태가 `localStorage`(`orcaArcade.lounge`)에 유지됩니다.
 - **비밀 라운지 베팅 배수 (`×1` / `×2` / `×5` / `×10`)**: 11종에 공통 배수 버튼(`shared/bet-multiplier.js`, 저장 키 `orcaArcade.betMult`)과 원형 카지노 칩 그래픽을 적용했습니다. 기본 `10/25/50/100` 칩에 배수를 곱해 베팅하며, `Twenty-One`·`High-Low`·`Point Nine`은 배수 대신 `250`·`500` 칩을 추가로 제공합니다.
+- **단일 공용 칩 지갑**: 비밀 라운지 20종과 칩 벌기 4종이 `orcaArcade.chips`(기본 500칩) 하나를 함께 쓰므로, 어느 게임에서든 같은 `보유 칩`(EN `Chips`)이 표시됩니다. 게임별로 따로 저장하던 기존 칩은 최고값으로 한 번만 이전됩니다.
 - **칩 벌기 4열 그리드**: 칩 벌기 4종을 넓은 화면에서 한 줄(4열)로 표시합니다 (980px 이하 2열, 560px 이하 1열).
 - **비밀 라운지 대비 개선**: `Blind Duel`의 폴드 버튼·판돈·카드 집계 패널과 `Draw Poker` 배당표를 어두운 테마에 맞는 고대비 색으로 조정했습니다 (`shared/lounge-theme.css`).
 - **최근 플레이**: 최근 실행한 최대 6개 게임(`orcaArcade.recent`) 상단 바로가기 바
@@ -78,7 +79,7 @@ orca-arcade/
 │   ├── game-i18n.js, game-i18n-dict.js   # 한→영 전환 런타임·사전
 │   ├── game-guide-modal.js               # 인게임 설명 모달
 │   ├── betting-glossary.js               # 비밀 라운지 용어 해설
-│   ├── chip-bank.js                      # 비밀 라운지 20종 공용 칩 지갑
+│   ├── chip-bank.js                      # 비밀 라운지 20종 + 칩 벌기 4종 단일 공용 칩 지갑 (orcaArcade.chips)
 │   ├── bet-multiplier.js                 # 베팅 배수(×1/×2/×5/×10)·원형 칩 그래픽 (11종)
 │   └── lounge-theme.css                  # 라운지 갈색·브라스 테마 (카드 5종 + 칩 벌기 4종)
 ├── DESIGN.md           # 디자인 시스템 계약서

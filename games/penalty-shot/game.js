@@ -3,7 +3,7 @@
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const MUTE_KEY = 'orcaArcade.muted';
-  const CHIPS_KEY = 'orcaArcade.penaltyShot.chips';
+  const BANK = window.ORCA_CHIP_BANK;
   const MAX_HISTORY = 12;
   const LANG = (() => {
     try { return localStorage.getItem('orcaArcade.lang') === 'en' ? 'en' : 'ko'; }
@@ -162,13 +162,7 @@
     svgEl('polygon', { points: '0,-6 6,-2 4,5 -4,5 -6,-2', fill: '#1f1b17' }, ball);
   }
 
-  let chips = (() => {
-    try {
-      const r = localStorage.getItem(CHIPS_KEY);
-      if (r !== null && r !== '') return Math.max(0, Number(r) || 0);
-    } catch { /* ignore */ }
-    return 500;
-  })();
+  let chips = BANK.getBalance();
   let bet = 25;
   let streak = 0;
   let busy = false;
@@ -176,7 +170,7 @@
   const hist = [];
 
   function saveChips() {
-    try { localStorage.setItem(CHIPS_KEY, String(chips)); } catch { /* ignore */ }
+    BANK.setBalance(chips);
   }
 
   function render() {
@@ -292,5 +286,6 @@
   });
 
   buildPitch();
+  BANK.onChange((balance) => { chips = balance; render(); });
   render();
 })();

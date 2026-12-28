@@ -3,8 +3,8 @@
   'use strict';
 
   /* ===== 1. 설정 ===== */
+  const BANK = window.ORCA_CHIP_BANK;
   const KEYS = {
-    chips: 'orcaArcade.pinDrop.chips',
     best: 'orcaArcade.pinDrop.best',
     muted: 'orcaArcade.muted',
     lang: 'orcaArcade.lang',
@@ -215,7 +215,7 @@
     phase: 'ready',        // ready | falling | result
     paused: false,
     pausedByGuide: false,  // 설명 창 때문에 멈췄으면 창을 닫을 때 이어서 진행한다
-    chips: Store.loadCount(KEYS.chips, CONFIG.startChips),
+    chips: BANK.getBalance(),
     best: 0,
     aim: Math.floor(AIMS.length / 2),
     bet: CONFIG.defaultBet,
@@ -434,11 +434,11 @@
   /* ===== 8. 칩과 선택 ===== */
   /** 다른 탭의 일감 게임에서 번 칩을 덮어쓰지 않도록 저장된 값에 더하고 뺀다 */
   function changeChips(delta) {
-    state.chips = Math.max(0, Store.loadCount(KEYS.chips, state.chips) + delta);
-    Store.save(KEYS.chips, state.chips);
+    state.chips = Math.max(0, BANK.getBalance() + delta);
+    BANK.setBalance(state.chips);
   }
   function syncChips() {
-    state.chips = Store.loadCount(KEYS.chips, state.chips);
+    state.chips = BANK.getBalance();
     render();
   }
 
@@ -459,7 +459,7 @@
   function drop() {
     if (!can.drop()) return;
     const { bet: stake, aim } = state; // 차감·정산·표시는 모두 이 값만 쓴다
-    if (Store.loadCount(KEYS.chips, state.chips) < stake) { syncChips(); return; } // 다른 탭에서 이미 써 버린 경우
+    if (BANK.getBalance() < stake) { syncChips(); return; } // 다른 탭에서 이미 써 버린 경우
     clearTable();
     changeChips(-stake); // 먼저 차감해 새로고침으로 패배를 무를 수 없게 한다
     state.round = { stake, aim };
@@ -621,8 +621,7 @@
 
   window.addEventListener('blur', autoPause);
   document.addEventListener('visibilitychange', () => { if (document.hidden) autoPause(); });
-  window.addEventListener('storage', (event) => { if (event.key === KEYS.chips) syncChips(); });
-  window.addEventListener('pageshow', (event) => { if (event.persisted) syncChips(); });
+  BANK.onChange(syncChips);
   new MutationObserver(followGuide).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 
   /* ===== 12. 시작 ===== */

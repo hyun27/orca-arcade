@@ -4,14 +4,13 @@
 
   /* ===== 1. 설정 ===== */
   const SVG_NS = 'http://www.w3.org/2000/svg'; // SVG 요소 생성용 XML 네임스페이스 (네트워크 요청 아님)
+  const BANK = window.ORCA_CHIP_BANK;
   const KEYS = {
-    chips: 'orcaArcade.handDuel.chips',
     best: 'orcaArcade.handDuel.best',
     muted: 'orcaArcade.muted',
     lang: 'orcaArcade.lang',
   };
   const CONFIG = {
-    startChips: 500,
     refillChips: 500,       // 파산 시 무료 리필 (최고 연승 기록에는 넣지 않음)
     minBaseBet: 10,         // ×1 배수에서 고를 수 있는 가장 작은 칩 (index.html의 첫 칩과 동일)
     defaultBet: 25,
@@ -188,7 +187,7 @@
   const state = {
     phase: 'ready',           // ready | dealing | result
     paused: false,
-    chips: Store.loadCount(KEYS.chips, CONFIG.startChips),
+    chips: BANK.getBalance(),
     best: Math.max(0, Store.loadCount(KEYS.best, 0)), // 최고 연승 기록
     hand: 'scissors',
     bet: CONFIG.defaultBet,   // 지금 고른 칩. 라운드 중에는 round.stake 스냅샷만 사용한다
@@ -309,7 +308,7 @@
 
   function setChips(value) {
     state.chips = Math.max(0, Math.floor(value));
-    Store.save(KEYS.chips, state.chips);
+    BANK.setBalance(state.chips);
   }
 
   function renderFighters() {
@@ -763,5 +762,6 @@
   });
 
   fitBet();
+  BANK.onChange((balance) => { state.chips = balance; fitBet(); render(); });
   render();
 })();

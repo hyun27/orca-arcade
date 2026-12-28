@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const BANK = window.ORCA_CHIP_BANK;
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const MUTE_KEY = 'orcaArcade.muted';
   const GRID_SIZE = 9;
@@ -20,9 +21,9 @@
 
   const ui = {
     backLink: document.getElementById('backLink'),
-    earnedLabel: document.getElementById('earnedLabel'),
+    chipsLabel: document.getElementById('chipsLabel'),
     brokenLabel: document.getElementById('brokenLabel'),
-    earned: document.getElementById('earned'),
+    chips: document.getElementById('chips'),
     broken: document.getElementById('broken'),
     notice: document.getElementById('notice'),
     refreshBtn: document.getElementById('refreshBtn'),
@@ -39,7 +40,7 @@
 
   if (isEn) {
     ui.backLink.textContent = '← Arcade';
-    ui.earnedLabel.textContent = 'Earned';
+    ui.chipsLabel.textContent = 'Chips';
     ui.brokenLabel.textContent = 'Broken';
     ui.notice.textContent = 'Click rocks in the 3×3 grid!';
     ui.refreshBtn.textContent = 'Respawn All';
@@ -139,8 +140,7 @@
   }
 
   function renderHud() {
-    const earned = window.ORCA_CHIP_BANK ? window.ORCA_CHIP_BANK.getEarned() : 0;
-    ui.earned.textContent = String(earned);
+    ui.chips.textContent = String(BANK.getBalance());
     ui.broken.textContent = String(state.broken);
     ui.muteBtn.textContent = isEn ? (muted ? 'Sound Off' : 'Sound On') : (muted ? '소리 끔' : '소리 켬');
     ui.muteBtn.setAttribute('aria-pressed', String(muted));
@@ -199,7 +199,7 @@
     if (cell.hp <= 0) {
       const gain = cell.ore.reward;
       state.broken += 1;
-      if (window.ORCA_CHIP_BANK) window.ORCA_CHIP_BANK.addChips(gain);
+      BANK.addChips(gain);
       state.cells[index] = makeCell();
       renderCell(index);
       showFloat(btn, `+${gain}`);
@@ -255,4 +255,5 @@
 
   buildGrid();
   renderHud();
+  BANK.onChange(renderHud);
 })();

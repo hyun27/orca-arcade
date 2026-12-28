@@ -709,7 +709,7 @@
       steps: [
         'Click any of the 9 rocks in the 3×3 grid to crack it open.',
         'Higher tiers require more clicks (Granite 3 · Iron 5 · Gold 8 · Diamond 12).',
-        'Each broken rock adds free practice chips directly to all five betting games.',
+        'Each broken rock adds free practice chips directly to your shared chip wallet.',
         'Click-only gameplay—holding Space does not mine.',
       ],
       tips: [
@@ -724,7 +724,7 @@
         'Press the displayed 5–10 random arrows in exact order.',
         'After the final arrow, press Space to rinse the dish.',
         'Every wrong key press counts as a miss and subtracts from your payout.',
-        'Net gain or loss is applied directly to all betting games.',
+        'Net gain or loss is applied directly to your shared chip wallet.',
       ],
       tips: [
         'Accuracy beats speed—mistakes can turn a dish negative!',

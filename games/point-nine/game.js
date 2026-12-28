@@ -34,8 +34,8 @@
   };
   const BANKER_ALWAYS_DRAWS_MAX = 2;
   const CHIP_TONES = [PALETTE.cobalt, PALETTE.forest, PALETTE.red, PALETTE.ink];
+  const BANK = window.ORCA_CHIP_BANK;
   const KEYS = {
-    chips: 'orcaArcade.pointNine.chips',
     best: 'orcaArcade.pointNine.best',
     muted: 'orcaArcade.muted',
   };
@@ -166,7 +166,7 @@
   const state = {
     dealing: false,
     paused: false,
-    chips: Store.loadCount(KEYS.chips, CONFIG.startChips),
+    chips: BANK.getBalance(),
     best: 0,
     side: 'player',
     stake: MIN_STAKE,   // 고른 칩 (라운드가 시작되면 이미 차감된 칩)
@@ -180,7 +180,7 @@
 
   function setChips(value) {
     state.chips = value;
-    Store.save(KEYS.chips, value);
+    BANK.setBalance(value);
   }
 
   function recordBest() {
@@ -602,5 +602,10 @@
   window.addEventListener('blur', () => setPaused(true));
   document.addEventListener('visibilitychange', () => { if (document.hidden) setPaused(true); });
   fitStake();
+  BANK.onChange((balance) => {
+    state.chips = balance;
+    if (!state.dealing) fitStake();
+    render();
+  });
   render();
 })();

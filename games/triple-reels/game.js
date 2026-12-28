@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const CHIPS_KEY = 'orcaArcade.tripleReels.chips';
+  const BANK = window.ORCA_CHIP_BANK;
   const BEST_KEY = 'orcaArcade.tripleReels.best';
   const MUTE_KEY = 'orcaArcade.muted';
   const LANG = (() => { try { return localStorage.getItem('orcaArcade.lang') === 'en' ? 'en' : 'ko'; } catch { return 'ko'; } })();
@@ -48,10 +48,7 @@
     ui.parcelLink.textContent = 'Parcel Sort';
   }
 
-  let chips = (() => {
-    try { const r = localStorage.getItem(CHIPS_KEY); if (r !== null && r !== '') return Math.max(0, Number(r) || 0); } catch { /* ignore */ }
-    return 500;
-  })();
+  let chips = BANK.getBalance();
   let best = (() => {
     try { return Math.max(chips, Number(localStorage.getItem(BEST_KEY)) || 500); } catch { return chips; }
   })();
@@ -63,8 +60,8 @@
 
   function saveState() {
     if (chips > best) best = chips;
+    BANK.setBalance(chips);
     try {
-      localStorage.setItem(CHIPS_KEY, String(chips));
       localStorage.setItem(BEST_KEY, String(best));
     } catch { /* ignore */ }
   }
@@ -146,5 +143,6 @@
     else if (e.code === 'KeyM') ui.muteBtn.click();
   });
 
+  BANK.onChange((balance) => { chips = balance; render(); });
   render();
 })();

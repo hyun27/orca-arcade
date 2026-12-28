@@ -20,8 +20,8 @@
     ochre: '#f5b82e', cobalt: '#1d4ed8', forest: '#166534',
   };
   const CHIP_TONES = [PALETTE.cobalt, PALETTE.forest, PALETTE.red, PALETTE.ink];
+  const BANK = window.ORCA_CHIP_BANK;
   const KEYS = {
-    chips: 'orcaArcade.twentyOne.chips',
     best: 'orcaArcade.twentyOne.best',
     muted: 'orcaArcade.muted',
   };
@@ -150,7 +150,7 @@
   const state = {
     phase: 'betting',   // betting | dealing | player | dealer
     paused: false,
-    chips: Store.loadCount(KEYS.chips, CONFIG.startChips),
+    chips: BANK.getBalance(),
     best: 0,
     bet: 0,             // 선택한 기본 베팅
     stake: 0,           // 이번 라운드에 실제로 건 칩 (더블 다운 포함)
@@ -165,7 +165,7 @@
   function setChips(value) {
     state.chips = value;
     state.best = Math.max(state.best, value);
-    Store.save(KEYS.chips, state.chips);
+    BANK.setBalance(state.chips);
     Store.save(KEYS.best, state.best);
   }
 
@@ -621,6 +621,11 @@
   document.addEventListener('keydown', onKeyDown);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && state.phase !== 'betting') setPaused(true);
+  });
+  BANK.onChange((balance) => {
+    state.chips = balance;
+    if (state.phase === 'betting') state.bet = Math.min(state.bet, balance);
+    render();
   });
   render();
 })();

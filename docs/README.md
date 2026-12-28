@@ -9,7 +9,7 @@
 - **[../game-names.js](../game-names.js)** — 76종 한국어 대중적 게임명·영문 부제 매핑(상표 클린 명칭, KO/EN 전환 및 통합 검색 지원)
 - **[games-i18n-architecture.md](games-i18n-architecture.md)** — 개별 게임 35종 공통 한→영(i18n) 런타임·사전 아키텍처 및 35종 전수 검증 기록
 - **[pr-12-guides-and-i18n.md](pr-12-guides-and-i18n.md)** — PR #12 머지 리퀘스트 문서 (배경/변경/검증/리스크)
-- **[backroom-lounge-and-jobs.md](backroom-lounge-and-jobs.md)** — 인게임 매뉴얼, 배팅 용어 해설, 비밀 라운지(20종) 및 칩 벌기(4종), 베팅 배수·원형 칩 그래픽 설계·검증 기록
+- **[backroom-lounge-and-jobs.md](backroom-lounge-and-jobs.md)** — 인게임 매뉴얼, 배팅 용어 해설, 비밀 라운지(20종) 및 칩 벌기(4종), 단일 공용 칩 지갑(`orcaArcade.chips`), 베팅 배수·원형 칩 그래픽 설계·검증 기록
 - **[pr-13-secret-lounge-and-60-games.md](pr-13-secret-lounge-and-60-games.md)** — PR #13 머지 리퀘스트 문서 (배경/변경/검증/안내)
 - **[pr-14-68-games.md](pr-14-68-games.md)** — PR #14 머지 리퀘스트 문서 (4배수 68종 배치, 병렬 분업, 검증)
 - **[pr-15-lounge-polish-and-names.md](pr-15-lounge-polish-and-names.md)** — PR #15 머지 리퀘스트 문서 (베팅 배수, 칩 그래픽, 대비 개선, 68종 한국어 게임명, 결함 수정)

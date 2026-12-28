@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const CHIPS_KEY = 'orcaArcade.spinWheel.chips';
+  const BANK = window.ORCA_CHIP_BANK;
   const LANG = (() => { try { return localStorage.getItem('orcaArcade.lang') === 'en' ? 'en' : 'ko'; } catch { return 'ko'; } })();
   const isEn = LANG === 'en';
   document.documentElement.lang = LANG;
@@ -55,20 +55,14 @@
   }
 
   const ctx = ui.canvas.getContext('2d');
-  let chips = (() => {
-    try {
-      const r = localStorage.getItem(CHIPS_KEY);
-      if (r !== null && r !== '') return Math.max(0, Number(r) || 0);
-    } catch { /* ignore */ }
-    return 500;
-  })();
+  let chips = BANK.getBalance();
   let bet = 25;
   let pick = 'red';
   let angle = 0;
   let spinning = false;
 
   function saveChips() {
-    try { localStorage.setItem(CHIPS_KEY, String(chips)); } catch { /* ignore */ }
+    BANK.setBalance(chips);
   }
 
   function drawWheel() {
@@ -185,5 +179,6 @@
     b.addEventListener('click', () => { pick = b.dataset.pick; render(); });
   });
   ui.spinBtn.addEventListener('click', spin);
+  BANK.onChange((balance) => { chips = balance; render(); });
   render();
 })();

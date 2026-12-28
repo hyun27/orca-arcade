@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const CHIPS_KEY = 'orcaArcade.shellGame.chips';
+  const BANK = window.ORCA_CHIP_BANK;
   const MUTE_KEY = 'orcaArcade.muted';
   const LANG = (() => { try { return localStorage.getItem('orcaArcade.lang') === 'en' ? 'en' : 'ko'; } catch { return 'ko'; } })();
   const isEn = LANG === 'en';
@@ -39,10 +39,7 @@
     ui.parcelLink.textContent = 'Parcel Sort';
   }
 
-  let chips = (() => {
-    try { const r = localStorage.getItem(CHIPS_KEY); if (r !== null && r !== '') return Math.max(0, Number(r) || 0); } catch { /* ignore */ }
-    return 500;
-  })();
+  let chips = BANK.getBalance();
   let muted = false;
   try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch { muted = false; }
 
@@ -52,7 +49,7 @@
   let phase = 'idle'; // idle | shuffling | pick
 
   function saveChips() {
-    try { localStorage.setItem(CHIPS_KEY, String(chips)); } catch { /* ignore */ }
+    BANK.setBalance(chips);
   }
 
   function render() {
@@ -148,5 +145,6 @@
     else if (e.code === 'KeyM') ui.muteBtn.click();
   });
 
+  BANK.onChange((balance) => { chips = balance; render(); });
   render();
 })();

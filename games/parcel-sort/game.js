@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const BANK = window.ORCA_CHIP_BANK;
   const MUTE_KEY = 'orcaArcade.muted';
   const LANG = (() => { try { return localStorage.getItem('orcaArcade.lang') === 'en' ? 'en' : 'ko'; } catch { return 'ko'; } })();
   const isEn = LANG === 'en';
@@ -14,10 +15,10 @@
 
   const ui = {
     backLink: document.getElementById('backLink'),
-    earnedLabel: document.getElementById('earnedLabel'),
+    chipsLabel: document.getElementById('chipsLabel'),
     sortedLabel: document.getElementById('sortedLabel'),
     comboLabel: document.getElementById('comboLabel'),
-    earned: document.getElementById('earned'),
+    chips: document.getElementById('chips'),
     sorted: document.getElementById('sorted'),
     combo: document.getElementById('combo'),
     notice: document.getElementById('notice'),
@@ -41,7 +42,7 @@
 
   if (isEn) {
     ui.backLink.textContent = '← Arcade';
-    ui.earnedLabel.textContent = 'Earned';
+    ui.chipsLabel.textContent = 'Chips';
     ui.sortedLabel.textContent = 'Sorted';
     ui.comboLabel.textContent = 'Combo';
     ui.notice.textContent = 'Sort parcels left / down / right!';
@@ -86,8 +87,7 @@
   };
 
   function render() {
-    const earned = window.ORCA_CHIP_BANK ? window.ORCA_CHIP_BANK.getEarned() : 0;
-    ui.earned.textContent = String(earned);
+    ui.chips.textContent = String(BANK.getBalance());
     ui.sorted.textContent = String(state.sorted);
     ui.combo.textContent = String(state.combo);
     ui.muteBtn.textContent = isEn ? (muted ? 'Sound Off' : 'Sound On') : (muted ? '소리 끔' : '소리 켬');
@@ -117,7 +117,7 @@
       state.sorted += 1;
       state.combo += 1;
       const gain = 6 + Math.min(10, Math.floor((state.combo - 1) / 3) * 2);
-      if (window.ORCA_CHIP_BANK) window.ORCA_CHIP_BANK.addChips(gain);
+      BANK.addChips(gain);
       state.queue.shift();
       state.queue.push(pick());
       ui.statusMsg.className = 'status-msg gain';
@@ -129,7 +129,7 @@
       beep(520 + Math.min(300, state.combo * 20), 0.06, 'triangle', 0.1);
     } else {
       state.combo = 0;
-      if (window.ORCA_CHIP_BANK) window.ORCA_CHIP_BANK.addChips(-4);
+      BANK.addChips(-4);
       ui.statusMsg.className = 'status-msg loss';
       ui.statusMsg.textContent = isEn ? 'Wrong bin! -4 chips' : '잘못 분류했어요! -4 칩';
       ui.parcelBox.classList.remove('bad');
@@ -165,4 +165,5 @@
   });
 
   render();
+  BANK.onChange(render);
 })();
