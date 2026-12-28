@@ -319,7 +319,7 @@
       controls: 'Space 딜 · 1 히트 · 2 스탠드 · 3 더블',
       description: 'Hit/Stand/Double Down과 내추럴 21(3:2)을 지원하는 클래식 21 카드 게임.',
       bestKey: 'orcaArcade.twentyOne.best',
-      bestLabel: 'CHIP',
+      bestLabel: 'BEST',
     },
     {
       id: 'blind-duel',
@@ -330,7 +330,7 @@
       controls: '1 콜 · 2·3 레이즈 · 4 폴드',
       description: '상대 카드 1장만 보고 베팅하는 심리전 듀얼. 10 폴드 벌칙과 블러핑 AI 포함.',
       bestKey: 'orcaArcade.blindDuel.best',
-      bestLabel: 'CHIP',
+      bestLabel: 'BEST',
     },
     {
       id: 'draw-poker',
@@ -341,7 +341,7 @@
       controls: '1~5 홀드 · Space 드로우',
       description: '5장 중 원하는 카드를 홀드해 1회 교체하는 5카드 드로우 포커입니다. 로열 플러시~원페어 판정.',
       bestKey: 'orcaArcade.drawPoker.best',
-      bestLabel: 'CHIP',
+      bestLabel: 'BEST',
     },
     {
       id: 'high-low',
@@ -352,7 +352,7 @@
       controls: '↑/1 높음 · ↓/2 낮음 · 3 캐시아웃',
       description: '다음 카드가 높을지 낮을지 맞히며 잔여 덱 확률 기반 배율을 쌓는 연속 예측 카드 게임입니다.',
       bestKey: 'orcaArcade.highLow.best',
-      bestLabel: 'CHIP',
+      bestLabel: 'BEST',
     },
     {
       id: 'sky-shield',
@@ -517,7 +517,7 @@
       controls: '1·2·3 사이드 · 4~9 칩 · Space 딜',
       description: '플레이어와 뱅커의 카드 합(mod 10)으로 9에 가까운 쪽을 맞히는 카드 게임.',
       bestKey: 'orcaArcade.pointNine.best',
-      bestLabel: 'CHIP',
+      bestLabel: 'BEST',
     },
     {
       id: 'five-line',
@@ -1652,6 +1652,7 @@
       loungeParcel: '📦 택배 분류',
       loungeBrew: '☕ 커피 내리기',
       loungeExit: '나가기',
+      loungeChips: '보유 칩',
       alleyCategory: '비밀 라운지',
       chipJobsTitle: '칩 벌기',
       chipJobsDesc: '칩이 부족하면 여기서 채워 가세요.',
@@ -1703,6 +1704,7 @@
       loungeParcel: '📦 Parcel Sort',
       loungeBrew: '☕ Brew Stop',
       loungeExit: 'Exit',
+      loungeChips: 'Chips',
       alleyCategory: 'Secret Lounge',
       chipJobsTitle: 'Earn Chips',
       chipJobsDesc: 'Running low? Fill your stack here.',
@@ -1769,6 +1771,9 @@
   const loungeParcelLink = document.getElementById('loungeParcelLink');
   const loungeBrewLink = document.getElementById('loungeBrewLink');
   const loungeExitBtn = document.getElementById('loungeExitBtn');
+  const loungeChips = document.getElementById('loungeChips');
+  const loungeChipsLabel = document.getElementById('loungeChipsLabel');
+  const loungeChipsValue = document.getElementById('loungeChipsValue');
   const chipJobsSection = document.getElementById('chipJobsSection');
   const chipJobsTitle = document.getElementById('chipJobsTitle');
   const chipJobsDesc = document.getElementById('chipJobsDesc');
@@ -1866,6 +1871,15 @@
     el.append(` ${dict.keyMute}`);
   }
 
+  /** 비밀 라운지 배너의 공용 보유 칩 배지. 배너와 함께 숨겨지므로 일반 모드에서는 보이지 않는다 */
+  function renderLoungeChips() {
+    const bank = window.ORCA_CHIP_BANK;
+    if (!loungeChips || !bank) return;
+    loungeChipsLabel.textContent = t().loungeChips;
+    loungeChipsValue.textContent = String(bank.getBalance());
+    loungeChips.hidden = false;
+  }
+
   function applyLanguage() {
     const dict = t();
     document.documentElement.lang = currentLang;
@@ -1918,6 +1932,7 @@
     if (activeGuideGame && guideModal && !guideModal.hidden) {
       populateGuide(activeGuideGame);
     }
+    renderLoungeChips();
     renderRecent();
     renderFilters();
     renderGrid();
@@ -2168,7 +2183,8 @@
     }
     titleRow.appendChild(title);
 
-    const bestVal = loadBest(game.bestKey);
+    // 라운지·칩 벌기 24종은 공용 지갑을 쓰므로 카드 배지 대신 배너의 보유 칩 배지 하나로 표시한다
+    const bestVal = HIDDEN_BY_DEFAULT.has(game.id) ? null : loadBest(game.bestKey);
     if (bestVal !== null) {
       const pill = document.createElement('span');
       pill.className = 'best-pill';
@@ -2293,6 +2309,7 @@
     document.body.classList.toggle('lounge-mode', loungeMode);
     if (loungeBanner) loungeBanner.hidden = !loungeMode;
     if (loungeBtn) loungeBtn.setAttribute('aria-pressed', String(loungeMode));
+    renderLoungeChips();
     if (loungeMode) activeGenre = ALLEY_KEY;
     else if (activeGenre === ALLEY_KEY) activeGenre = '전체';
     renderFilters();
@@ -2323,5 +2340,7 @@
     setLoungeMode(true);
   }
   applyLanguage();
-  if (window.ORCA_CHIP_BANK) window.ORCA_CHIP_BANK.onChange(renderGrid); // 카드의 CHIP 배지를 현재 보유 칩으로 갱신
+  if (window.ORCA_CHIP_BANK) window.ORCA_CHIP_BANK.onChange(renderLoungeChips); // 다른 탭 변경·뒤로 가기 복원
+  // 뒤로 가기로 복원되면 일반 게임 카드의 최고 기록 배지도 다시 읽는다
+  window.addEventListener('pageshow', (event) => { if (event.persisted) renderGrid(); });
 })();

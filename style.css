@@ -98,11 +98,35 @@ body {
 }
 .lounge-banner[hidden] { display: none; }
 
+.lounge-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+
 .lounge-banner-text strong {
-  display: block;
   font-size: 15px;
   color: #f6d57a;
-  margin-bottom: 4px;
+}
+
+.lounge-chips {
+  padding: 3px 11px;
+  border: 1.5px solid #d4a644;
+  border-radius: 999px;
+  background: #3a2f22;
+  color: #f5efe2;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.lounge-chips[hidden] { display: none; }
+
+.lounge-chips-value {
+  color: #f6d57a;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 .lounge-banner-text p {
